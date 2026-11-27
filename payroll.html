@@ -249,7 +249,7 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 <button id="dStock">Load stock in shop</button>
 </div>
 <div class="muted" id="dMsg" style="margin:-4px 0 8px"></div>
-<div class="muted" style="margin:0 0 8px">Counted on the <b>actual dispatch date</b> &mdash; the <i>Dispatch Date</i> field on the invoice in Zoho Books. Leave that field blank when goods go out the same day as the invoice; fill it in only when they go out later. An invoice date shown in amber below means the two differ.</div>
+<div class="muted" style="margin:0 0 8px">Counted on the <b>actual dispatch date</b> &mdash; the <i>Dispatch Date</i> field on the invoice in Zoho Books. From 27 Nov 2026 an invoice with a blank Dispatch Date is NOT counted as dispatched &mdash; it stays in <i>Stock in shop</i> until you fill the date in. (Invoices before that date keep the old rule.) An invoice date shown in amber below means it differs from the dispatch date.</div>
 <div class="cards">
 <div class="card"><div class="label">Dispatched weight</div><div class="value c-blue" id="dKg">-</div></div>
 <div class="card"><div class="label">Pieces dispatched</div><div class="value c-green" id="dPc">-</div></div>
@@ -258,14 +258,14 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 </div>
 <div class="rh"><h1 id="dTitle">Dispatch</h1><div class="sp"></div><button class="exp" data-export="dBody" data-title="Dispatch" data-name="dispatch">&#8681; Export CSV</button><button class="pdf" data-pdf="dBody" data-title="Dispatch" data-name="dispatch">&#128438; PDF</button></div>
 <table>
-<thead id="dHead"><tr><th>Invoice</th><th>Inv. date</th><th>PO</th><th>Part</th><th>Name</th><th>Material</th><th>Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr></thead>
-<tbody id="dBody"><tr><td colspan="11" style="text-align:center;color:#9ca3af">Pick a date above and press &ldquo;Load dispatch&rdquo;</td></tr></tbody>
+<thead id="dHead"><tr><th>Invoice</th><th>Inv. date</th><th>PO</th><th>Part</th><th>Name</th><th>Pattern</th><th>Material</th><th>Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr></thead>
+<tbody id="dBody"><tr><td colspan="12" style="text-align:center;color:#9ca3af">Pick a date above and press &ldquo;Load dispatch&rdquo;</td></tr></tbody>
 </table>
 <div class="rh"><h1>Stock in shop &mdash; ordered but not yet dispatched</h1><div class="sp"></div><button class="exp" data-export="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">&#8681; Export CSV</button><button class="pdf" data-pdf="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">&#128438; PDF</button></div>
-<div class="muted" style="margin-bottom:8px">Taken from open, draft and part-invoiced POs in Zoho Books. Pending = ordered quantity minus invoiced quantity. Dispatched means invoiced.</div>
+<div class="muted" style="margin-bottom:8px">Taken from open, draft and part-invoiced POs in Zoho Books. Pending = ordered quantity minus quantity dispatched. Dispatched means the invoice has a Dispatch Date; invoices with a blank Dispatch Date (from 27 Nov 2026) still count as in the shop.</div>
 <table>
-<thead><tr><th>PO</th><th>Date</th><th>Part</th><th>Name</th><th>Material</th><th>Ordered</th><th>Dispatched</th><th>Pending</th><th>Wt/pc</th><th>Pending kg</th></tr></thead>
-<tbody id="sBody"><tr><td colspan="10" style="text-align:center;color:#9ca3af">Press &ldquo;Load stock in shop&rdquo; to read this from Zoho Books</td></tr></tbody>
+<thead><tr><th>PO</th><th>Date</th><th>Part</th><th>Name</th><th>Pattern</th><th>Material</th><th>Ordered</th><th>Dispatched</th><th>Pending</th><th>Wt/pc</th><th>Pending kg</th></tr></thead>
+<tbody id="sBody"><tr><td colspan="11" style="text-align:center;color:#9ca3af">Press &ldquo;Load stock in shop&rdquo; to read this from Zoho Books</td></tr></tbody>
 </table>
 </div>
 <!-- ============ PO AUTOMATION ============ -->
@@ -967,7 +967,7 @@ const t0 = Date.now();
 if (msgEl) msgEl.textContent = "Loading " + label + "...";
 const first = await fetchPage(params, 1);
 const rows = (first.rows || []).slice();
-const pages = first.more ? Math.max(1, Math.min(40, Math.ceil((first.total || 0) / PER_PAGE))) : 1;
+const pages = first.more ? Math.max(1, Math.min(40, Math.ceil((first.total || 0) / (first.per || PER_PAGE)))) : 1;
 if (pages > 1) {
 const nums = [];
 for (let p = 2; p <= pages; p++) nums.push(p);
@@ -1008,14 +1008,14 @@ $("dKg").textContent = fmtKg(tkg); $("dPc").textContent = num(tpc); $("dVal").te
 let h = "";
 if (mode === "day") {
 $("dTitle").textContent = "Dispatched on " + from;
-$("dHead").innerHTML = `<tr><th>Invoice</th><th>Inv. date</th><th>PO</th><th>Part</th><th>Name</th><th>Material</th><th>Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr>`;
+$("dHead").innerHTML = `<tr><th>Invoice</th><th>Inv. date</th><th>PO</th><th>Part</th><th>Name</th><th>Pattern</th><th>Material</th><th>Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr>`;
 const sorted = dispRows.slice().sort((a, b) => String(a.inv).localeCompare(String(b.inv)));
 for (const r of sorted) {
 const idc = (r.idate && r.idate !== r.date) ? `<td style="color:#b45309">${esc(r.idate)}</td>` : `<td class="muted">${esc(r.idate || r.date)}</td>`;
-h += `<tr><td>${esc(r.inv)}</td>${idc}<td style="text-align:left">${esc(r.po)}</td><td style="text-align:left">${esc(r.pn)}</td><td style="text-align:left">${esc(r.nm)}</td><td style="text-align:left">${esc(r.mat)}</td><td style="text-align:left">${esc(r.pr)}</td><td>${num(r.q)}</td><td>${(r.wt || 0).toFixed(2)}</td><td><b>${fmtKg(lineKg(r))}</b></td><td>${fmt(r.amt)}</td></tr>`;
+h += `<tr><td>${esc(r.inv)}</td>${idc}<td style="text-align:left">${esc(r.po)}</td><td style="text-align:left">${esc(r.pn)}</td><td style="text-align:left">${esc(r.nm)}</td><td style="text-align:left">${esc(r.pat)}</td><td style="text-align:left">${esc(r.mat)}</td><td style="text-align:left">${esc(r.pr)}</td><td>${num(r.q)}</td><td>${(r.wt || 0).toFixed(2)}</td><td><b>${fmtKg(lineKg(r))}</b></td><td>${fmt(r.amt)}</td></tr>`;
 }
-if (!dispRows.length) h = `<tr><td colspan="11" style="text-align:center;color:#9ca3af">Nothing dispatched on this date</td></tr>`;
-else h += `<tr class="total-row"><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td></td><td>${num(tpc)}</td><td></td><td>${fmtKg(tkg)}</td><td>${fmt(tval)}</td></tr>`;
+if (!dispRows.length) h = `<tr><td colspan="12" style="text-align:center;color:#9ca3af">Nothing dispatched on this date</td></tr>`;
+else h += `<tr class="total-row"><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>${num(tpc)}</td><td></td><td>${fmtKg(tkg)}</td><td>${fmt(tval)}</td></tr>`;
 } else {
 $("dTitle").textContent = "Daily totals — " + from + " to " + to;
 $("dHead").innerHTML = `<tr><th>Date</th><th>Invoices</th><th>Lines</th><th>Pieces</th><th>Total kg</th><th>Value</th></tr>`;
@@ -1042,10 +1042,10 @@ let tkg = 0, tpc = 0, h = "";
 for (const r of rows) {
 const pk = (r.wt || 0) * (r.rem || 0);
 tkg += pk; tpc += r.rem || 0;
-h += `<tr><td>${esc(r.po)}</td><td style="text-align:left">${r.date}</td><td style="text-align:left">${esc(r.pn)}</td><td style="text-align:left">${esc(r.nm)}</td><td style="text-align:left">${esc(r.mat)}</td><td>${num(r.q)}</td><td>${num(r.qi)}</td><td><b>${num(r.rem)}</b></td><td>${(r.wt || 0).toFixed(2)}</td><td><b>${fmtKg(pk)}</b></td></tr>`;
+h += `<tr><td>${esc(r.po)}</td><td style="text-align:left">${r.date}</td><td style="text-align:left">${esc(r.pn)}</td><td style="text-align:left">${esc(r.nm)}</td><td style="text-align:left">${esc(r.pat)}</td><td style="text-align:left">${esc(r.mat)}</td><td>${num(r.q)}</td><td>${num(r.qi)}</td><td><b>${num(r.rem)}</b></td><td>${(r.wt || 0).toFixed(2)}</td><td><b>${fmtKg(pk)}</b></td></tr>`;
 }
-if (!rows.length) h = `<tr><td colspan="10" style="text-align:center;color:#9ca3af">Nothing pending — everything ordered has been dispatched</td></tr>`;
-else h += `<tr class="total-row"><td>TOTAL (${rows.length} lines)</td><td></td><td></td><td></td><td></td><td></td><td></td><td>${num(tpc)}</td><td></td><td>${fmtKg(tkg)}</td></tr>`;
+if (!rows.length) h = `<tr><td colspan="11" style="text-align:center;color:#9ca3af">Nothing pending — everything ordered has been dispatched</td></tr>`;
+else h += `<tr class="total-row"><td>TOTAL (${rows.length} lines)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>${num(tpc)}</td><td></td><td>${fmtKg(tkg)}</td></tr>`;
 $("sBody").innerHTML = h;
 $("sKg").textContent = fmtKg(tkg);
 $("sPc").textContent = num(tpc) + " pieces · " + rows.length + " lines";
