@@ -1042,7 +1042,7 @@ let tkg = 0, tpc = 0, h = "";
 for (const r of rows) {
 const pk = (r.wt || 0) * (r.rem || 0);
 tkg += pk; tpc += r.rem || 0;
-h += `<tr><td>${esc(r.po)}</td><td style="text-align:left">${r.date}</td><td style="text-align:left">${esc(r.pn)}</td><td style="text-align:left">${esc(r.nm)}</td><td style="text-align:left">${esc(r.pat)}</td><td style="text-align:left">${esc(r.mat)}</td><td>${num(r.q)}</td><td>${num(r.qi)}</td><td><b>${num(r.rem)}</b></td><td>${(r.wt || 0).toFixed(2)}</td><td><b>${fmtKg(pk)}</b></td></tr>`;
+h += `<tr${r.hq > 0 ? ' style="background:#dcfce7" title="' + num(r.hq) + ' pc already invoiced — still in shop"' : ""}><td>${esc(r.po)}</td><td style="text-align:left">${r.date}</td><td style="text-align:left">${esc(r.pn)}</td><td style="text-align:left">${esc(r.nm)}</td><td style="text-align:left">${esc(r.pat)}</td><td style="text-align:left">${esc(r.mat)}</td><td>${num(r.q)}</td><td>${num(r.qi)}</td><td><b>${num(r.rem)}</b>${r.hq > 0 ? ' <span class="badge sal" style="background:#bbf7d0;color:#166534">' + num(r.hq) + ' invoiced</span>' : ""}</td><td>${(r.wt || 0).toFixed(2)}</td><td><b>${fmtKg(pk)}</b></td></tr>`;
 }
 if (!rows.length) h = `<tr><td colspan="11" style="text-align:center;color:#9ca3af">Nothing pending — everything ordered has been dispatched</td></tr>`;
 else h += `<tr class="total-row"><td>TOTAL (${rows.length} lines)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>${num(tpc)}</td><td></td><td>${fmtKg(tkg)}</td></tr>`;
