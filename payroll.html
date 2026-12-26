@@ -78,7 +78,14 @@ body{padding:0;background:#fff;font-size:11px;}
 table{border:1px solid #999;}
 thead th{position:static;background:#eee;}
 tbody tr:nth-child(even){background:#fff;}
-}</style>
+}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:14px}
+.dbox{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;min-width:0}.dbox h3{font-size:14px;margin:0 0 2px}.dbox .muted{margin-bottom:8px}
+.dbox svg{width:100%;height:auto;display:block}.dbox svg text{font-size:11px;fill:#4b5563}.dbox svg .hit{fill:transparent}.dbox svg g:hover .hit{fill:rgba(16,24,40,.05)}
+.dkey{display:flex;gap:14px;font-size:12px;color:#4b5563;margin-bottom:6px}.dkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;font-size:12.5px;padding:4px 0}.hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb div{height:12px}.hb i{display:block;height:100%;background:#257de0;border-radius:0 4px 4px 0;min-width:2px}.hb b{font-weight:600;font-variant-numeric:tabular-nums}
+#dashTip{position:fixed;z-index:50;pointer-events:none;background:#1a1d21;color:#fff;font-size:12px;line-height:1.5;padding:7px 10px;border-radius:7px;display:none;white-space:pre-line}
+.dscroll{overflow-x:auto}</style>
 <script src="data.js"></script>
 </head>
 <body>
@@ -86,6 +93,7 @@ tbody tr:nth-child(even){background:#fff;}
 <aside class="side">
 <div class="brand"><svg class="logo" viewBox="0 0 280 412" role="img" aria-label="The Balaji Industries logo"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f4f51"/><stop offset="15%" stop-color="#88888b"/><stop offset="33%" stop-color="#cccccf"/><stop offset="50%" stop-color="#939396"/><stop offset="70%" stop-color="#c8c8cb"/><stop offset="100%" stop-color="#5e5e61"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d1a13"/><stop offset="35%" stop-color="#da3a2b"/><stop offset="62%" stop-color="#c22a1e"/><stop offset="100%" stop-color="#8a1710"/></linearGradient><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a2a2a5"/><stop offset="100%" stop-color="#5c5c5f"/></linearGradient></defs><path fill="url(#lgA)" d="M2,60 L110,60 C112,150 122,232 140,286 C158,232 168,150 170,60 L278,60 C276,150 268,235 254,290 C250,301 244,304 240,297 C214,330 180,344 140,344 C100,344 66,330 40,297 C36,304 30,301 26,290 C12,235 4,150 2,60 Z"/><path fill="url(#lgB)" d="M140,4 C145,90 152,205 154,265 C154,278 148,284 140,284 C132,284 126,278 126,265 C128,205 135,90 140,4 Z"/><circle cx="140" cy="390" r="19" fill="url(#lgC)"/></svg><div><div class="bn">The Balaji</div><div class="bs">Industries</div></div></div>
 <nav class="nav">
+<button id="tabDash"><span class="ic">&#128200;</span>Dashboard</button>
 <button id="tabDisp" class="on"><span class="ic">&#128230;</span>Dispatch &amp; Stock</button>
 <button id="tabPay"><span class="ic">&#8377;</span>Monthly Payroll</button>
 <button id="tabOv"><span class="ic">&#128202;</span>All-time Overview</button>
@@ -104,6 +112,22 @@ tbody tr:nth-child(even){background:#fff;}
 <button id="btnRefresh" class="primary" title="Fetch the latest data from Zoho Books">&#8635; Refresh</button>
 </header>
 <div class="page">
+<!-- ============ DASHBOARD ============ -->
+<div id="dashView" style="display:none">
+<div class="toolbar">
+<label style="font-size:12px;color:#6b7280;font-weight:600">Period
+<select id="dbPer"><option value="fy">This financial year</option><option value="12">Last 12 months</option><option value="m">This month</option><option value="lfy">Last financial year</option><option value="all">All dates</option></select></label>
+<button class="primary" id="dbNow">Update now</button>
+<span class="muted" id="dbMsg"></span>
+</div>
+<div id="dbBody"></div>
+<div id="dbAll" style="display:none">
+<div class="rh"><h1>All Zoho data</h1><div class="sp"></div><button class="exp" id="dbCsv">&#8681; Export CSV</button></div>
+<div class="toolbar"><select id="dbSet"></select><input id="dbQ" placeholder="Search this list"><span class="muted" id="dbCnt"></span></div>
+<div class="dscroll"><table><thead id="dbHead"></thead><tbody id="dbRows"></tbody></table></div>
+</div>
+<div id="dashTip"></div>
+</div>
 <!-- ============ MONTHLY PAYROLL ============ -->
 <div id="payView" style="display:none">
 <div class="toolbar">
@@ -568,6 +592,203 @@ function dueKey(m) { return "payroll_due_" + m; }
 function actKey(m) { return "payroll_actual_" + m; }
 function dedKey(m) { return "payroll_ded_" + m; }
 function putLocal(k, v) { localStorage.setItem(k, v); DRIVE.entriesSoon(); }
+// ---------- Dashboard, read from Google Drive ----------
+const D_SETS = {
+invoices: ["Invoices", [["no","Invoice"],["d","Date"],["cust","Customer"],["po","PO"],["st","Status"],["due","Due"],["dd","Dispatched"],["tot","Total",1],["bal","Balance",1]]],
+salesorders: ["Sales orders", [["no","Order"],["d","Date"],["cust","Customer"],["st","Status"],["tot","Total",1],["inv","Invoiced",1]]],
+payments: ["Payments received", [["no","Payment"],["d","Date"],["cust","Customer"],["mode","Mode"],["ac","Account"],["amt","Amount",1]]],
+expenses: ["Expenses", [["d","Date"],["ac","Account"],["ven","Vendor"],["desc","Note"],["via","Paid through"],["amt","Amount",1]]],
+bills: ["Bills", [["no","Bill"],["d","Date"],["ven","Vendor"],["st","Status"],["due","Due"],["tot","Total",1],["bal","Balance",1]]],
+vendorpayments: ["Payments made", [["no","Payment"],["d","Date"],["ven","Vendor"],["mode","Mode"],["via","Paid through"],["amt","Amount",1]]],
+creditnotes: ["Credit notes", [["no","Credit note"],["d","Date"],["cust","Customer"],["st","Status"],["tot","Total",1],["bal","Balance",1]]],
+contacts: ["Customers and vendors", [["name","Name"],["type","Type"],["st","Status"],["rec","To receive",1],["pay","To pay",1]]],
+items: ["Items", [["name","Part"],["part","Name"],["pat","Pattern"],["mat","Material"],["pr","Process"],["wt","Wt/pc",1],["rate","Rate",1]]],
+bank: ["Bank and cash", [["name","Account"],["type","Type"],["bal","Balance in Zoho",1]]]
+};
+const isoLocal = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const short = n => { const a = Math.abs(n); return "₹" + (a >= 1e7 ? (n / 1e7).toFixed(2) + " Cr" : a >= 1e5 ? (n / 1e5).toFixed(2) + " L" : NF0.format(n)); };
+const DASH = {
+d: {}, t: {}, st: null, timer: 0, busy: false, err: "",
+async open() {
+if (!$("dbSet").options.length) $("dbSet").innerHTML = Object.keys(D_SETS).map(k => `<option value="${k}">${D_SETS[k][0]}</option>`).join("");
+if (!Object.keys(this.d).length) {
+$("dbBody").innerHTML = '<div class="muted">Loading…</div>';
+for (const m of [...Object.keys(D_SETS), "lines"]) { const g = await SAVED.get("z-" + m); if (g && !this.d[m]) { this.d[m] = g.v.v; this.t[m] = g.v.t; } }
+}
+this.draw(); this.refresh();
+clearInterval(this.timer);
+this.timer = setInterval(() => { if (curTab !== "dash") clearInterval(this.timer); else if (!document.hidden) this.refresh(); }, 60000);
+},
+async refresh(now) {
+if (this.busy) return;
+this.busy = true; this.msg(now ? "Fetching the latest from Zoho…" : "Checking Google Drive…");
+try {
+await DRIVE.ready;
+if (!DRIVE.cfg) { this.st = null; this.err = ""; return; }
+const s = await DRIVE.call({ action: now ? "syncnow" : "status" });
+if (!s.stamp) throw new Error("the Google script needs the new version");
+this.st = s; this.err = "";
+const want = Object.keys(s.stamp).filter(m => (D_SETS[m] || m === "lines") && s.stamp[m] !== this.t[m]);
+const got = await Promise.all(want.map(async m => [m, await DRIVE.call({ action: "get", name: "z-" + m })]));
+for (const [m, g] of got) if (!g.none) { this.d[m] = g.v; this.t[m] = g.t; SAVED.set("z-" + m, { t: g.t, v: g.v }); }
+if (want.length) this.draw();
+} catch (e) { this.err = e.message; }
+finally { this.busy = false; if (!this.d.invoices) this.draw(); this.msg(); }
+},
+msg(t) {
+const s = this.st, e = $("dbMsg");
+if (t) { e.textContent = t; return; }
+if (this.err) { e.textContent = "Could not reach Google Drive: " + this.err + (this.d.invoices ? " — showing the last copy." : ""); return; }
+if (!s) { e.textContent = ""; return; }
+const mins = s.last ? Math.round((Date.now() - s.last) / 60000) : null;
+e.textContent = (mins === null ? "" : mins < 1 ? "Zoho checked just now" : "Zoho checked " + (mins < 90 ? mins + " min ago" : "at " + whenTxt(s.last))) +
+(s.loading.length ? " · still loading: " + s.loading.map(m => D_SETS[m] ? D_SETS[m][0] : m).join(", ") : "") +
+(s.skipped && s.skipped.length ? " · not available: " + s.skipped.map(m => D_SETS[m][0]).join(", ") : "") + (s.err ? " · " + s.err : "");
+},
+range() {
+const n = new Date(), v = $("dbPer").value, fy = n.getMonth() >= 3 ? n.getFullYear() : n.getFullYear() - 1;
+if (v === "fy") return [fy + "-04-01", (fy + 1) + "-03-31"];
+if (v === "lfy") return [(fy - 1) + "-04-01", fy + "-03-31"];
+if (v === "m") return monthBounds(isoLocal(n).slice(0, 7));
+if (v === "12") return [isoLocal(new Date(n.getFullYear(), n.getMonth() - 11, 1)), "9999"];
+return ["0000", "9999"];
+},
+draw() {
+const D = this.d, box = $("dbBody");
+$("dbAll").style.display = D.invoices ? "" : "none";
+if (!D.invoices) {
+box.innerHTML = '<div class="dbox"><h3>No Zoho data yet</h3><div class="muted">' + (!DRIVE.cfg ? "Connect this browser first on the Google Drive copy screen." : this.st && !this.st.ready ? "The Google script is not connected to Zoho yet. Run connectZoho in Apps Script." : "Waiting for the first copy from Google Drive.") + "</div></div>";
+return;
+}
+const [a, z] = this.range(), today = isoLocal(new Date()), inP = d => d >= a && d <= z, sum = (l, f) => l.reduce((s, x) => s + (f(x) || 0), 0);
+const inv = D.invoices.filter(r => r.st !== "void" && r.st !== "draft"), pays = D.payments || [], SAL = /^(salaries and employee wages|employee advance)$/i;
+const exp = (D.expenses || []), spend = exp.filter(r => !SAL.test(r.ac)), wages = exp.filter(r => SAL.test(r.ac));
+const bills = (D.bills || []).filter(r => !/^(void|draft)$/.test(r.st));
+const iP = inv.filter(r => inP(r.d)), due = inv.filter(r => r.bal >= 1), late = due.filter(r => r.due && r.due < today);
+const so = (D.salesorders || []).filter(r => !/^(void|invoiced|closed|cancelled)$/.test(r.st));
+const L = D.lines || { inv: {}, so: {} };
+let oKg = 0, oPc = 0;
+for (const r of so) for (const l of (L.so[r.id] || { l: [] }).l) { const q = Math.max(0, l[4] - l[7]); oPc += q; oKg += q * l[5]; }
+const soKnown = so.filter(r => L.so[r.id]).length;
+// month columns for the chosen period
+const ms = new Set(); for (const r of [...iP, ...pays.filter(x => inP(x.d)), ...exp.filter(x => inP(x.d))]) ms.add(r.d.slice(0, 7));
+const months = [...ms].sort().slice(-24), by = (l, f, k) => { const o = {}; for (const r of l) { const m = (k ? k(r) : r.d).slice(0, 7); o[m] = (o[m] || 0) + (f(r) || 0); } return months.map(m => o[m] || 0); };
+const group = (l, k, f) => { const o = {}; for (const r of l) { const n = k(r) || "(no name)"; o[n] = (o[n] || 0) + (f(r) || 0); } return Object.entries(o).sort((x, y) => y[1] - x[1]); };
+const dis = r => r.dd || (r.d < "2026-11-27" ? r.d : "");
+const kg = r => sum(L.inv[r.id].l, l => l[4] * l[5]);
+this.ship = {};                              // kg by dispatch day; k of n invoices have their weights read
+for (const r of inv) { const x = dis(r); if (!x) continue; const c = this.ship[x] || (this.ship[x] = { n: 0, k: 0, kg: 0 }); c.n++; if (L.inv[r.id]) { c.k++; c.kg += kg(r); } }
+const age = [["Not due yet", 0], ["1–30 days late", 0], ["31–60 days late", 0], ["61–90 days late", 0], ["Over 90 days late", 0]];
+for (const r of due) { const n = r.due ? Math.floor((new Date(today) - new Date(r.due)) / 864e5) : 0; age[n <= 0 ? 0 : n <= 30 ? 1 : n <= 60 ? 2 : n <= 90 ? 3 : 4][1] += r.bal; }
+const tile = (l, v, s, c) => `<div class="card"><div class="label">${l}</div><div class="value ${c || ""}" style="font-size:19px">${v}</div><div class="split">${s || "&nbsp;"}</div></div>`;
+const per = esc($("dbPer").selectedOptions[0].textContent.toLowerCase()), tm = today.slice(0, 7), mInv = inv.filter(r => r.d.slice(0, 7) === tm);
+let h = '<div class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,185px),1fr))">' +
+tile("Sales", short(sum(iP, r => r.tot)), per + ", " + num(iP.length) + " invoices, with GST") +
+tile("Sales this month", short(sum(mInv, r => r.tot)), num(mInv.length) + " invoices") +
+tile("Received", short(sum(pays.filter(r => inP(r.d)), r => r.amt)), per, "c-green") +
+tile("To collect", short(sum(due, r => r.bal)), num(due.length) + " unpaid invoices" + (inv.some(r => r.bal > 0 && r.bal < 1) ? ", ignoring under ₹1" : ""), "c-amber") +
+tile("Overdue", short(sum(late, r => r.bal)), num(late.length) + " past due date", late.length ? "c-red" : "c-green") +
+tile("Open orders", short(sum(so, r => r.tot - (r.inv || 0))), num(so.length) + " orders" + (soKnown ? ", " + num(oPc) + " pcs, " + fmtKg(oKg) + (soKnown < so.length ? " so far" : "") : "")) +
+tile("Other expenses", short(sum(spend.filter(r => inP(r.d)), r => r.amt)), per + ", includes GST paid") +
+tile("Purchases", short(sum(bills.filter(r => inP(r.d)), r => r.tot)), per + ", vendor bills") +
+tile("To pay vendors", short(sum(bills, r => r.bal)), num(bills.filter(r => r.bal > 0).length) + " unpaid bills", "c-amber") +
+tile("Salary and advance", short(sum(wages.filter(r => inP(r.d)), r => r.amt)), per) +
+"</div>";
+const cust = group(iP, r => r.cust, r => r.tot), owed = group(due, r => r.cust, r => r.bal);
+const box2 = (t, s, b) => `<div class="dbox"><h3>${t}</h3><div class="muted">${s}</div>${b}</div>`;
+h += '<div class="dbox" id="dbShip" style="margin-bottom:14px"></div><div class="dgrid">' +
+box2("Invoiced and received", "By month, with GST", this.cols(months, [["Invoiced", "#257de0", by(iP, r => r.tot)], ["Received", "#f47230", by(pays.filter(r => inP(r.d)), r => r.amt)]], short)) +
+(cust.length > 1 ? box2("Sales by customer", "Invoiced, " + per, this.bars(cust, 8)) : "") +
+box2("Money to collect by age", "Unpaid balance today", this.bars(age, 5)) +
+(owed.length > 1 ? box2("Unpaid by customer", "Balance today", this.bars(owed, 8)) : "") +
+box2("Purchases by vendor", "Vendor bills, " + per, this.bars(group(bills.filter(r => inP(r.d)), r => r.ven, r => r.tot), 8)) +
+box2("Other expenses by type", "Without salary and advance, includes GST paid, " + per, this.bars(group(spend.filter(r => inP(r.d)), r => r.ac, r => r.amt), 10)) +
+box2("Salary and advance paid", "By month, from Zoho expenses", this.cols(months, [["Salary", "#257de0", by(wages.filter(r => /salar/i.test(r.ac) && inP(r.d)), r => r.amt)], ["Advance", "#f47230", by(wages.filter(r => /advance/i.test(r.ac) && inP(r.d)), r => r.amt)]], short)) +
+box2("Bank and cash", "Balance as recorded in Zoho Books", this.table(["Account", "Balance"], (D.bank || []).map(r => [esc(r.name), fmt(r.bal)]))) +
+"</div>";
+const days = r => Math.floor((new Date(today) - new Date(r.due)) / 864e5);
+h += '<div class="dgrid">' +
+box2("Oldest overdue invoices", late.length ? "Longest late first" : "Nothing is overdue", this.table(["Invoice", "Customer", "Days late", "Balance"], late.slice().sort((x, y) => x.due < y.due ? -1 : 1).slice(0, 10).map(r => [esc(r.no), esc(r.cust), num(days(r)), fmt(r.bal)]))) +
+box2("Oldest open orders", "Ordered but not fully invoiced", this.table(["Order", "Date", "Status", "Still to invoice"], so.slice().sort((x, y) => x.d < y.d ? -1 : 1).slice(0, 10).map(r => [esc(r.no), r.d, esc(r.st.replace(/_/g, " ")), fmt(r.tot - (r.inv || 0))]))) + "</div>";
+box.innerHTML = h; this.shipDraw(); this.list();
+},
+// Daily dispatch, with drill-up to months. Clicking a month opens its days.
+shipDraw() {
+const S = this.ship, box = $("dbShip"), days = Object.keys(S).sort(), today = isoLocal(new Date()), t = n => n >= 1000 ? (n / 1000).toFixed(2) + " t" : fmtKg(n);
+if (!box) return;
+if (!days.length) { box.innerHTML = '<h3>Dispatch</h3><div class="muted">Nothing dispatched yet</div>'; return; }
+const mon = {}; for (const d of days) { const m = mon[d.slice(0, 7)] || (mon[d.slice(0, 7)] = { n: 0, k: 0, kg: 0, d: 0 }); m.n += S[d].n; m.k += S[d].k; m.kg += S[d].kg; m.d++; }
+const ml = Object.keys(mon).sort(), nm = m => MONTH_FULL[+m.slice(5) - 1].replace(/^./, c => c.toUpperCase()) + " " + m.slice(0, 4);
+if (this.sm === undefined) this.sm = ml.includes(today.slice(0, 7)) ? today.slice(0, 7) : ml[ml.length - 1];
+let keys, at, head, sum;
+if (this.sm) {
+const [y, mo] = this.sm.split("-").map(Number), last = this.sm === today.slice(0, 7) ? +today.slice(8) : new Date(y, mo, 0).getDate();
+keys = Array.from({ length: last }, (_, i) => this.sm + "-" + String(i + 1).padStart(2, "0"));
+for (const d of days) if (d.slice(0, 7) === this.sm && !keys.includes(d)) keys.push(d);
+at = k => S[k] || { n: 0, k: 0, kg: 0 }; head = "Daily dispatch, " + nm(this.sm); sum = mon[this.sm] || { n: 0, k: 0, kg: 0, d: 0 };
+} else {
+keys = ml.slice(-24); at = k => mon[k]; head = "Monthly dispatch";
+sum = keys.reduce((a, k) => ({ n: a.n + mon[k].n, k: a.k + mon[k].k, kg: a.kg + mon[k].kg, d: a.d + mon[k].d }), { n: 0, k: 0, kg: 0, d: 0 });
+}
+const i = ml.indexOf(this.sm), soft = keys.some(k => at(k).k < at(k).n);
+const info = t(sum.kg) + (sum.k < sum.n ? " so far, from " + num(sum.k) + " of " + num(sum.n) + " invoices. The rest are still being counted." : " from " + num(sum.n) + " invoices on " + num(sum.d) + " dispatch days") + (this.sm ? "" : " Click a month to see its days.");
+box.innerHTML = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><h3 style="margin:0 auto 0 0">${head}</h3>` + (this.sm
+? `<button data-ship="${ml[i - 1] || ""}"${i > 0 ? "" : " disabled"} aria-label="Previous month">&#8249;</button><button data-ship="${ml[i + 1] || ""}"${i >= 0 && i < ml.length - 1 ? "" : " disabled"} aria-label="Next month">&#8250;</button><button data-ship="all">&#8593; Show months</button>`
+: `<button data-ship="${ml[ml.length - 1]}">&#8595; Show days</button>`) + `</div><div class="muted">${info}</div>` +
+(soft ? '<div class="dkey"><span><i style="background:#257de0"></i>Fully counted</span><span><i style="background:#b5d2f6"></i>Still counting, will grow (… = not started)</span></div>' : "") +
+this.cols(keys, [["Dispatched", "#257de0", keys.map(k => at(k).kg)]], n => n >= 1000 ? (n / 1000).toFixed(1) + " t" : fmtKg(n), {
+w: Math.max(360, Math.min(1080, box.clientWidth - 28)), soft: k => at(k).k < at(k).n, val: v => (v / 1000).toFixed(1), click: !this.sm,
+tip: k => (this.sm ? k.slice(8) + " " : "") + nm(k.slice(0, 7)) + "\n" + (at(k).n ? t(at(k).kg) + "\n" + (at(k).k < at(k).n ? num(at(k).k) + " of " + num(at(k).n) + " invoices counted" : num(at(k).n) + " invoices") : "No dispatch") });
+},
+table(head, rows) { return rows.length ? '<div class="dscroll"><table><thead><tr>' + head.map(x => `<th>${x}</th>`).join("") + "</tr></thead><tbody>" + rows.map(r => "<tr>" + r.map((c, i) => `<td${i && i < r.length - 1 ? ' style="text-align:left"' : ""}>${c}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>" : '<div class="muted">Nothing to show</div>'; },
+bars(l, n) {
+let r = l.filter(x => x[1] > 0); if (!r.length) return '<div class="muted">Nothing to show</div>';
+if (r.length > n) r = [...r.slice(0, n - 1), ["Others (" + (r.length - n + 1) + ")", r.slice(n - 1).reduce((s, x) => s + x[1], 0)]];
+const mx = Math.max(...r.map(x => x[1]));
+return r.map(x => `<div class="hb" data-tip="${esc(x[0])}\n${fmt(x[1])}"><span>${esc(x[0])}</span><div><i style="width:${x[1] / mx * 100}%"></i></div><b>${short(x[1])}</b></div>`).join("");
+},
+cols(months, ser, f, o2 = {}) {
+if (!months.length || !ser.some(s => s[2].some(v => v > 0)) && !(o2.soft && months.some(o2.soft))) return '<div class="muted">Nothing to show</div>';
+const W = o2.w || 520, H = 210, l = 62, b = 24, t = o2.val ? 18 : 8, mx = Math.max(...ser.flatMap(s => s[2])) || 1000, p = Math.pow(10, Math.floor(Math.log10(mx / 4))), step = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k * 4 >= mx), top = step * 4;
+const y = v => t + (H - t - b) * (1 - Math.max(0, v) / top), g = (W - l) / months.length, w = Math.min(24, (g * .72 - 2 * (ser.length - 1)) / ser.length), nm = m => m.length > 7 ? String(+m.slice(8)) : MONTH_FULL[+m.slice(5) - 1].slice(0, 3).replace(/^./, c => c.toUpperCase());
+let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ser.map(s => s[0]).join(" and ")}, ${months[0]} to ${months[months.length - 1]}">`;
+for (let i = 0; i <= 4; i++) o += `<line x1="${l}" x2="${W}" y1="${y(i * step)}" y2="${y(i * step)}" stroke="${i ? "#eef0f3" : "#cbd0d8"}"/><text x="${l - 6}" y="${y(i * step) + 4}" text-anchor="end">${i ? f(i * step) : 0}</text>`;
+months.forEach((m, i) => {
+const x0 = l + i * g, full = w * ser.length + 2 * (ser.length - 1);
+o += `<g data-tip="${o2.tip ? o2.tip(m) : nm(m) + " " + m.slice(0, 4) + ser.map(s => "\n" + s[0] + ": " + f(s[2][i])).join("")}"${o2.click ? ` data-ship="${m}" style="cursor:pointer"` : ""}><rect class="hit" x="${x0}" y="${t}" width="${g}" height="${H - t - b}"/>`;
+ser.forEach((s, k) => { const v = s[2][i], hh = y(0) - y(v), x = x0 + (g - full) / 2 + k * (w + 2), r = Math.min(4, hh, w / 2); if (!(hh > 0) && o2.soft && o2.soft(m)) o += `<text x="${x + w / 2}" y="${y(0) - 5}" text-anchor="middle">…</text>`; if (hh > 0 && o2.val && g > 24) o += `<text x="${x + w / 2}" y="${y(v) - 4}" text-anchor="middle">${o2.val(v)}</text>`; if (hh > 0) o += `<path fill="${o2.soft && o2.soft(m) ? "#b5d2f6" : s[1]}" d="M${x},${y(0)}V${y(v) + r}q0,${-r} ${r},${-r}H${x + w - r}q${r},0 ${r},${r}V${y(0)}Z"/>`; });
+if (g > 22 || i % 2 === 0) o += `<text x="${x0 + g / 2}" y="${H - 8}" text-anchor="middle">${nm(m)}</text>`;
+o += "</g>";
+});
+return (ser.length > 1 ? '<div class="dkey">' + ser.map(s => `<span><i style="background:${s[1]}"></i>${s[0]}</span>`).join("") + "</div>" : "") + o + "</svg>";
+},
+rowsNow() { const k = $("dbSet").value, q = $("dbQ").value.trim().toLowerCase(), c = D_SETS[k][1]; return [c, (this.d[k] || []).filter(r => !q || c.some(x => String(r[x[0]] ?? "").toLowerCase().includes(q)))]; },
+list() {
+const [c, l] = this.rowsNow();
+$("dbHead").innerHTML = "<tr>" + c.map(x => `<th>${x[1]}</th>`).join("") + "</tr>";
+$("dbRows").innerHTML = l.slice(0, 50).map(r => "<tr>" + c.map((x, i) => `<td${x[2] || !i ? "" : ' style="text-align:left"'}>${x[2] ? fmt2(r[x[0]] || 0).slice(/wt/.test(x[0]) ? 1 : 0) : esc(r[x[0]] ?? "")}</td>`).join("") + "</tr>").join("") || `<tr><td colspan="${c.length}">Nothing found</td></tr>`;
+$("dbCnt").textContent = num(l.length) + " entries" + (l.length > 50 ? ", first 50 shown. Export CSV gives all." : "");
+}
+};
+$("dbPer").addEventListener("change", () => DASH.draw());
+$("dbNow").addEventListener("click", () => DASH.refresh(true));
+$("dbBody").addEventListener("click", e => {
+const b = e.target.closest("[data-ship]"); if (!b || b.disabled || !b.dataset.ship) return;
+DASH.sm = b.dataset.ship === "all" ? null : b.dataset.ship; $("dashTip").style.display = "none"; DASH.shipDraw();
+});
+$("dbSet").addEventListener("change", () => DASH.list());
+$("dbQ").addEventListener("input", later(() => DASH.list()));
+$("dbCsv").addEventListener("click", () => {
+const [c, l] = DASH.rowsNow();
+downloadCsv($("dbSet").value, [c.map(x => x[1]), ...l.map(r => c.map(x => r[x[0]] ?? ""))].map(r => r.map(csvCell).join(",")).join("\r\n"), D_SETS[$("dbSet").value][0]);
+});
+$("dashView").addEventListener("mousemove", e => {
+const g = e.target.closest("[data-tip]"), t = $("dashTip");
+if (!g) { t.style.display = "none"; return; }
+t.textContent = g.dataset.tip; t.style.display = "block";
+t.style.left = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8) + "px"; t.style.top = Math.max(8, e.clientY - t.offsetHeight - 10) + "px";
+});
+$("dashView").addEventListener("mouseleave", () => { $("dashTip").style.display = "none"; });
 // ---------- Google Drive copy ----------
 const driveName = p => p.disp ? "dispatch-" + p.from + "-" + p.to : "stock";
 const ENTRY_KEY = /^(payroll_(due|actual|ded)_.+|payroll_cut_day|emp_status|partner_ledger)$/;
@@ -1380,8 +1601,9 @@ $("dLoad").addEventListener("click", busy("dLoad", loadDispatch));
 $("dStock").addEventListener("click", busy("dStock", loadStock));
 $("dDay").value = new Date().toISOString().slice(0, 10);
 $("dMon").value = new Date().toISOString().slice(0, 7);
-const TAB_TITLES = { pay: "Monthly Payroll", ov: "All-time Overview", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation", drive: "Google Drive copy" };
+const TAB_TITLES = { dash: "Dashboard", pay: "Monthly Payroll", ov: "All-time Overview", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation", drive: "Google Drive copy" };
 const TAB_SUBS = {
+dash: "Your whole Zoho Books, read from Google Drive",
 drive: "A second copy of your data in your own Google Drive",
 pay: "Salary due, actual paid and advance recovery, month by month",
 ov: "Every salary and advance entry ever recorded, per employee",
@@ -1390,7 +1612,7 @@ disp: "What left the works, and what is ordered but still in the shop",
 auto: "Turn the KSB PO mail into sales order lines, ready to check"
 };
 function showTab(which) {
-const tabs = { pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"], drive: ["tabDrive", "driveView"] };
+const tabs = { dash: ["tabDash", "dashView"], pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"], drive: ["tabDrive", "driveView"] };
 for (const k in tabs) {
 $(tabs[k][0]).classList.toggle("on", k === which);
 $(tabs[k][1]).style.display = k === which ? "" : "none";
@@ -1400,6 +1622,7 @@ $("pageSub").textContent = TAB_SUBS[which] || "";
 curTab = which; drawTab();
 stampPrintMeta();
 }
+$("tabDash").addEventListener("click", () => { showTab("dash"); DASH.open(); });
 $("tabPay").addEventListener("click", () => showTab("pay"));
 $("tabOv").addEventListener("click", () => showTab("ov"));
 $("tabPart").addEventListener("click", () => { showTab("part"); renderLedger(); });
