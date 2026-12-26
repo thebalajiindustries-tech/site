@@ -182,7 +182,7 @@ body{padding:0}.page td:first-child,.page th:first-child{min-width:104px;max-wid
 tr.total-row td.cm+td.cm{flex-basis:45%}.wwarn button{min-height:34px}.rh h1{font-size:14.5px}
 }
 </style>
-<script src="data.js?v=12"></script>
+<script src="data.js?v=13"></script>
 </head>
 <body>
 <div id="dashTip"></div>
@@ -519,7 +519,7 @@ catch (x) { err.textContent = "Please enter your password."; await this.clear();
 }
 };
 // Tells an open page that a newer version of the app has been uploaded.
-const APP_VER = "26 Dec 2026, v12";
+const APP_VER = "26 Dec 2026, v13";
 async function checkVersion() {
 try {
 const m = (await (await fetch(location.pathname, { cache: "no-store" })).text()).match(/const APP_VER = "([^"]+)"/);
@@ -790,7 +790,7 @@ draw() {
 const D = this.d, box = $("dbBody");
 $("dbAll").style.display = D.invoices ? "" : "none";
 if (!D.invoices) {
-box.innerHTML = '<div class="dbox"><h3>No Zoho data yet</h3><div class="muted">' + (!DRIVE.cfg ? "The Google Drive setting did not load. Close this page and open it again." : this.st && !this.st.ready ? "The Google script is not connected to Zoho yet. Run connectZoho in Apps Script." : "Waiting for the first copy from Google Drive.") + "</div></div>";
+box.innerHTML = '<div class="dbox"><h3>No Zoho data yet</h3><div class="muted">' + (!DRIVE.cfg ? "This login is not connected to Google Drive yet. Ask the owner to open the menu, choose New passwords for everyone and put the new login file on the website." : this.st && !this.st.ready ? "The Google script is not connected to Zoho yet. Run connectZoho in Apps Script." : "Waiting for the first copy from Google Drive.") + "</div></div>";
 return;
 }
 const [a, z] = this.range(), today = isoLocal(new Date()), inP = d => d >= a && d <= z, sum = (l, f) => l.reduce((s, x) => s + (f(x) || 0), 0);
@@ -1947,7 +1947,7 @@ this.msg();
 draw() {
 const ms = this.months();
 $("wkNone").style.display = ms.length ? "none" : ""; $("wkBox").style.display = ms.length ? "" : "none";
-$("wkNone").textContent = DRIVE.cfg ? "Reading your invoices from Google Drive…" : "The Google Drive setting did not load. Close this page and open it again.";
+$("wkNone").textContent = DRIVE.cfg ? "Reading your invoices from Google Drive…" : "This login is not connected to Google Drive yet. Ask the owner to open the menu, choose New passwords for everyone and put the new login file on the website.";
 if (!ms.length) return;
 if (!this.m) this.m = ms[0];
 if ($("wkMon").options.length !== ms.length || $("wkMon").value !== this.m) $("wkMon").innerHTML = ms.map(m => `<option value="${m}"${m === this.m ? " selected" : ""}>${this.label(m)}</option>`).join("");
