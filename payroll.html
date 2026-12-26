@@ -91,6 +91,7 @@ tbody tr:nth-child(even){background:#fff;}
 <button id="tabOv"><span class="ic">&#128202;</span>All-time Overview</button>
 <button id="tabPart"><span class="ic">&#129309;</span>Partners</button>
 <button id="tabAuto"><span class="ic">&#128229;</span>PO Automation</button>
+<button id="tabDrive"><span class="ic">&#9729;&#65039;</span>Google Drive copy</button>
 </nav>
 <div class="sidefoot">Live from Zoho Books</div>
 </aside>
@@ -298,6 +299,31 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 <tbody id="aBody"><tr><td colspan="13" style="text-align:center;color:#9ca3af">Press &ldquo;Fetch from mail&rdquo;, or paste a mail above</td></tr></tbody>
 </table>
 </div>
+<!-- ============ GOOGLE DRIVE COPY ============ -->
+<div id="driveView" style="display:none">
+<div class="cards">
+<div class="card"><div class="label">Google Drive copy</div><div class="value" id="gdState" style="font-size:16px">&ndash;</div><div class="split" id="gdDev"></div></div>
+<div class="card"><div class="label">Last copied</div><div class="value" id="gdLast" style="font-size:16px">&ndash;</div><div class="split" id="gdWhat"></div></div>
+</div>
+<div id="gdSetup">
+<div class="muted" style="margin-bottom:8px">Enter the web app address and secret key from the Google Apps Script. This is needed once in each browser, and is stored encrypted.</div>
+<div class="toolbar">
+<input id="gdUrl" placeholder="Web app address (ends in /exec)" style="flex:1;min-width:240px" autocomplete="off">
+<input id="gdKey" type="password" placeholder="Secret key" autocomplete="new-password">
+<input id="gdName" placeholder="Name of this device, e.g. Office PC" maxlength="30">
+<button class="primary" id="gdConnect">Connect</button>
+</div></div>
+<div id="gdOn" style="display:none">
+<div class="toolbar">
+<button class="primary" id="gdNow">Copy now</button>
+<select id="gdFrom"></select>
+<button id="gdRestore" title="Adds figures missing on this device. Never changes a figure already here.">Bring in missing figures</button>
+<button id="gdOff">Disconnect this browser</button>
+</div>
+<div class="muted">Zoho data is copied when it changes, and figures typed in Payroll and Partners a few seconds after you save them. Zoho Books stays the main record: nothing in Drive is written back to it.</div>
+</div>
+<div class="muted" id="gdMsg" style="margin-top:8px"></div>
+</div>
 <datalist id="empNames"></datalist>
 <div id="status">Loading…</div>
 </div>
@@ -348,33 +374,96 @@ const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 try {
 const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
 let key = null, who = null;
-for (const u of window.ENC.users) {
 try {
+[key, who] = await Promise.any(window.ENC.users.map(async u => {
 const kek = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b(u.s), iterations:200000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
 const raw = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(u.i)}, kek, b(u.k));
-key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-who = u.u; break;
+return [await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]), u.u];
+}));
 } catch (e) {}
-}
 if (!key) { err.textContent = "Wrong password. Try again."; return; }
 const cfgRaw = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(window.ENC.iv)}, key, b(window.ENC.ct));
 window.CFG = JSON.parse(new TextDecoder().decode(cfgRaw));
 window.WHO = who;
-err.textContent = "Loading live data from Zoho Books...";
-await fetchLive();
+SAVED.key = key;
+const old = await SAVED.get("live");
 document.getElementById("pwGate").remove();
+if (old) applyLive(old.v, old.t);
+refreshLive();
+DRIVE.start();
 } catch (e) { err.textContent = "Could not open: " + e.message; }
+}
+// Last loaded data, kept in this browser so screens open at once. Encrypted with
+// the key that only a correct password unlocks. Never used for salary entries.
+const SAVED = {
+key: null, db: null,
+open() {
+return this.db || (this.db = new Promise((ok, no) => {
+const q = indexedDB.open("balaji_saved", 1);
+q.onupgradeneeded = () => q.result.createObjectStore("d");
+q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error);
+}));
+},
+async run(mode, fn) {
+const db = await this.open();
+return new Promise((ok, no) => {
+const tx = db.transaction("d", mode), q = fn(tx.objectStore("d"));
+tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error);
+});
+},
+async get(k) {
+try {
+const e = await this.run("readonly", o => o.get(k));
+if (!e) return null;
+const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: e.iv }, this.key, e.ct);
+return { t: e.t, v: JSON.parse(new TextDecoder().decode(raw)) };
+} catch (e) { return null; }
+},
+async set(k, v) {
+try {
+const iv = crypto.getRandomValues(new Uint8Array(12));
+const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, this.key, new TextEncoder().encode(JSON.stringify(v)));
+await this.run("readwrite", o => o.put({ t: Date.now(), iv: iv, ct: ct }, k));
+await this.run("readwrite", o => {           // drop anything older than 30 days
+o.openCursor().onsuccess = ev => { const c = ev.target.result; if (c) { if (c.key !== "drive" && Date.now() - c.value.t > 30 * 864e5) c.delete(); c.continue(); } };
+});
+} catch (e) {}
+}
+};
+const whenTxt = t => new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function applyLive(d, savedAt) {
+window.EMB_ROWS = d.rows; window.EMB_PART = d.part; window.EMB_BAL = d.bal; window.FETCHED = d.fetched;
+loadAll();
+const st = document.getElementById("status"), n = (d.rows || []).length;
+st.className = "";
+st.textContent = savedAt
+? "SAVED COPY from " + whenTxt(savedAt) + " \u2014 " + n + " entries \u2014 updating from Zoho Books..."
+: "LIVE from Zoho Books \u2014 " + n + " entries \u2014 fetched " + (d.fetched ? new Date(d.fetched).toLocaleString("en-IN") : "just now") + " \u2014 signed in as " + window.WHO;
 }
 async function fetchLive() {
 const r = await fetch(window.CFG.url, { headers: { "x-app-key": window.CFG.key } });
 if (!r.ok) throw new Error("Data service returned " + r.status);
 const d = await r.json();
 if (d.error) throw new Error(d.error);
-window.EMB_ROWS = d.rows; window.EMB_PART = d.part; window.EMB_BAL = d.bal; window.FETCHED = d.fetched;
-loadAll();
-if (typeof partLoaded !== "undefined") { partLoaded = false; }
-const when = d.fetched ? new Date(d.fetched).toLocaleString("en-IN") : "just now";
-document.getElementById("status").textContent = "LIVE from Zoho Books \u2014 " + (d.rows||[]).length + " entries \u2014 fetched " + when + " \u2014 signed in as " + window.WHO;
+applyLive(d);
+SAVED.set("live", d);
+DRIVE.push("live", d);
+}
+async function refreshLive() {
+const s = document.getElementById("status"), b = document.getElementById("btnRefresh");
+b.disabled = true;
+if (!dataReady) { s.className = ""; s.textContent = "Loading payroll from Zoho Books..."; }
+try { await fetchLive(); }
+catch (e) {
+let from = "the last successful load";
+if (!dataReady) {
+const g = await DRIVE.get("live");
+if (g && !dataReady) { applyLive(g.v, g.t); from = "the Google Drive copy of " + whenTxt(g.t); }
+}
+s.className = "err";
+s.textContent = "Could not update from Zoho Books: " + e.message + (dataReady ? " \u2014 figures shown are from " + from + "." : " \u2014 press Refresh to try again.");
+}
+b.disabled = false;
 }
 document.getElementById("pwBtn").addEventListener("click", pwUnlock);
 document.getElementById("pwIn").addEventListener("keydown", e => { if (e.key === "Enter") pwUnlock(); });</script>
@@ -386,20 +475,24 @@ advance: { name: "Employee Advance",            id: "2826739000000000570" }
 };
 const MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
 const MONTH_FULL = ["january","february","march","april","may","june","july","august","september","october","november","december"];
-let rows = [];
+let rows = [], dataReady = false, curTab = "disp";
+const dirty = { pay: true, ov: true };
 let sortKey = "tot", sortDir = -1;
 let pEmp = null, pType = "all";
-const fmt = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 0});
-function mode(r) {
+const NF0 = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 0}), NF1 = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 1});
+const NF2 = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 2}), NF = new Intl.NumberFormat("en-IN");
+const fmt = n => "₹" + NF0.format(Number(n));
+function mode(r) { return r.md || (r.md = modeOf(r)); }
+function modeOf(r) {
 const p = (r.paidThrough || "").toLowerCase();
 if (p.includes("petty") || p.includes("cash")) return "cash";
 if (p.includes("balaji")) return "online";           // The Balaji Industries (Axis Bank)
 return "other";                                       // Ganesh / Sagar / etc.
 }
 const splitTxt = s => `💵 ${fmt(s.cash || 0)} · 🏦 ${fmt(s.online || 0)}` + (s.other ? ` · 👤 ${fmt(s.other)}` : "");
-const fmt2 = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 2});
-const fmtKg = n => Number(n).toLocaleString("en-IN", {maximumFractionDigits: 1}) + " kg";
-const num = n => Number(n).toLocaleString("en-IN");
+const fmt2 = n => "₹" + NF2.format(Number(n));
+const fmtKg = n => NF1.format(Number(n)) + " kg";
+const num = n => NF.format(Number(n));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 function parse(r) {
@@ -449,9 +542,22 @@ rec.name = ((e.n || "").trim() || rec.desc.replace(/\s*\[for \d{4}-\d{2}\]\s*/i,
 rec.month = payMonth(rec);
 return rec;
 });
-
-buildNameList(); render(); renderPayroll();
+dataReady = true; partLoaded = false; dirty.pay = dirty.ov = true;
+buildNameList(); drawTab();
+if (pEmp) renderDetail();
 }
+// Draw a tab only when it is on screen and its data has changed.
+function drawTab() {
+if (curTab === "ov" && dirty.ov) render();
+else if (curTab === "part" && dataReady && !partLoaded) loadPartners();
+else if (curTab === "pay" && dirty.pay) {
+const a = document.activeElement;             // never redraw under a figure being typed
+if (a && a.closest && a.closest("#pBody") && a.tagName === "INPUT")
+a.addEventListener("blur", () => setTimeout(drawTab), { once: true });
+else renderPayroll();
+}
+}
+function later(fn) { let t; return () => { clearTimeout(t); t = setTimeout(fn, 150); }; }
 function allNames() {
 return [...new Set(rows.map(r => r.name))].filter(n => n !== "(no name)").sort();
 }
@@ -461,6 +567,126 @@ $("empNames").innerHTML = allNames().map(n => `<option value="${esc(n)}">`).join
 function dueKey(m) { return "payroll_due_" + m; }
 function actKey(m) { return "payroll_actual_" + m; }
 function dedKey(m) { return "payroll_ded_" + m; }
+function putLocal(k, v) { localStorage.setItem(k, v); DRIVE.entriesSoon(); }
+// ---------- Google Drive copy ----------
+const driveName = p => p.disp ? "dispatch-" + p.from + "-" + p.to : "stock";
+const ENTRY_KEY = /^(payroll_(due|actual|ded)_.+|payroll_cut_day|emp_status|partner_ledger)$/;
+const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return t.length + "-" + h; };
+const DRIVE = {
+cfg: null, ready: null, chain: Promise.resolve(), timer: 0, err: "",
+start() {
+this.ready = (async () => { const c = await SAVED.get("drive"); this.cfg = c && c.v; })();
+this.ready.then(() => { this.pushEntries(); this.show(); });
+},
+async call(body, cfg) {
+cfg = cfg || this.cfg;
+const c = new AbortController(), t = setTimeout(() => c.abort(), 90000);
+try {
+const r = await fetch(cfg.url, { method: "POST", signal: c.signal, headers: { "content-type": "text/plain" }, body: JSON.stringify(Object.assign({ key: cfg.key, by: window.WHO }, body)) });
+if (!r.ok) throw new Error("Google returned " + r.status);
+let d; try { d = JSON.parse(await r.text()); } catch (e) { throw new Error("Google did not accept the request. Check the address and that access is set to Anyone."); }
+if (d.error) throw new Error(d.error);
+return d;
+} finally { clearTimeout(t); }
+},
+async get(name) {
+try { await this.ready; if (!this.cfg) return null; const d = await this.call({ action: "get", name: name }); return d.none ? null : d; } catch (e) { return null; }
+},
+// One upload at a time, and only when the data differs from the last copy.
+push(name, data) {
+return this.chain = this.chain.then(async () => {
+await this.ready;
+if (!this.cfg) return;
+const cfg = this.cfg, v = name === "live" ? Object.assign({}, data, { fetched: 0 }) : data, h = hash(JSON.stringify(v));
+if (cfg.sent[name] === h) return;
+await this.call({ action: "save", name: name, data: data });
+if (this.cfg !== cfg) return;
+cfg.sent[name] = h; cfg.last = Date.now(); cfg.what = name; this.err = "";
+await SAVED.set("drive", cfg);
+}).catch(e => { this.err = e.message; }).then(() => this.show());
+},
+entries() {
+const o = {};
+for (const k of Object.keys(localStorage).sort()) if (ENTRY_KEY.test(k)) o[k] = localStorage.getItem(k);
+return o;
+},
+entriesSoon() { clearTimeout(this.timer); this.timer = setTimeout(() => this.pushEntries(), 4000); },
+pushEntries() {
+if (!this.cfg) return;
+const e = this.entries();
+if (Object.keys(e).length) return this.push("entries-" + this.cfg.dev, e);
+},
+async connect() {
+const msg = $("gdMsg"), cfg = { url: $("gdUrl").value.trim(), key: $("gdKey").value.trim(), sent: {} };
+if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url)) { msg.textContent = "The address should start with https://script.google.com/ and end in /exec."; return; }
+if (!cfg.key) { msg.textContent = "Enter the secret key."; return; }
+const base = $("gdName").value.replace(/[^A-Za-z0-9 _-]/g, "").trim() || "Device";
+msg.textContent = "Connecting to Google Drive…";
+try {
+const used = (await this.call({ action: "list" }, cfg)).devices.map(d => d.name.toLowerCase());
+let n = base, i = 2;
+while (used.includes(n.toLowerCase())) n = base + " " + i++;     // never write over another device's copy
+cfg.dev = n;
+await SAVED.set("drive", cfg);
+this.cfg = cfg; $("gdKey").value = "";
+msg.textContent = "Connected. Making the first copy…";
+this.show();
+await this.copyNow();
+} catch (e) { msg.textContent = "Could not connect: " + e.message; }
+},
+async copyNow() {
+this.cfg.sent = {};
+this.pushEntries();
+const l = await SAVED.get("live");
+if (l) this.push("live", l.v);
+const st = cacheGet(JSON.stringify({ pend: 1 }));
+if (st) this.push("stock", st);
+await this.chain;
+$("gdMsg").textContent = this.err ? "Copy failed: " + this.err : "Copied to Google Drive.";
+this.devices();
+},
+async devices() {
+try {
+const d = (await this.call({ action: "list" })).devices;
+$("gdFrom").innerHTML = d.length ? d.map(x => '<option value="' + esc(x.name) + '">' + esc(x.name) + " — " + whenTxt(x.t) + "</option>").join("") : "<option value=''>No device copies yet</option>";
+} catch (e) {}
+},
+// Fill gaps only: a figure already on this device always wins.
+async restore() {
+const dev = $("gdFrom").value, msg = $("gdMsg");
+if (!dev) return;
+msg.textContent = "Reading the copy from " + dev + "…";
+try {
+const g = await this.call({ action: "get", name: "entries-" + dev });
+if (g.none) throw new Error("no copy found");
+let n = 0;
+for (const k in g.v) {
+if (!ENTRY_KEY.test(k)) continue;
+const here = localStorage.getItem(k);
+if (k === "payroll_cut_day" || k === "partner_ledger") {
+if (here === null || here === "[]") { putLocal(k, g.v[k]); n++; }
+continue;
+}
+const a = getStore(k), b = JSON.parse(g.v[k]);
+let c = 0;
+for (const x in b) if (a[x] === undefined) { a[x] = b[x]; c++; }
+if (c) { putLocal(k, JSON.stringify(a)); n += c; }
+}
+$("cutDay").value = getCutDay(); recomputeMonths(); dirty.pay = true;
+msg.textContent = n ? n + " missing item" + (n === 1 ? "" : "s") + " brought in from " + dev + "." : "Nothing was missing on this device.";
+} catch (e) { msg.textContent = "Could not read the copy: " + e.message; }
+},
+show() {
+const c = this.cfg;
+$("gdSetup").style.display = c ? "none" : ""; $("gdOn").style.display = c ? "" : "none";
+$("gdState").textContent = !c ? "Not connected" : this.err ? "Last copy failed" : "Connected";
+$("gdState").className = "value " + (!c ? "" : this.err ? "c-red" : "c-green");
+$("gdDev").textContent = c ? (this.err || "this device: " + c.dev) : "";
+$("gdLast").textContent = c && c.last ? whenTxt(c.last) : "–";
+$("gdWhat").textContent = c && c.last ? c.what : "";
+if (c && curTab === "drive" && !$("gdFrom").options.length) this.devices();
+}
+};
 function getStore(key) { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; } }
 function getDues(m) { return getStore(dueKey(m)); }
 function getActuals(m) { return getStore(actKey(m)); }
@@ -468,7 +694,7 @@ function getDeds(m) { return getStore(dedKey(m)); }
 function setStore(key, name, val) {
 const d = getStore(key);
 if (val === "" || isNaN(val)) delete d[name]; else d[name] = Number(val);
-localStorage.setItem(key, JSON.stringify(d));
+putLocal(key, JSON.stringify(d));
 }
 function setDue(m, name, val) { setStore(dueKey(m), name, val); }
 function setActual(m, name, val) { setStore(actKey(m), name, val); }
@@ -493,17 +719,11 @@ const p = parseKey(k);
 const f = d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
 return p.range ? f(p.from) + " – " + f(p.to) : cycleRange(k);
 }
-function paidForPeriod(name, k) {
-let s = 0;
-for (const r of rows) if (r.type === "salary" && r.name === name && inPeriod(r, k)) s += r.amount;
-return s;
-}
 function empStatus() { try { return JSON.parse(localStorage.getItem("emp_status") || "{}"); } catch { return {}; } }
-function isActive(n) { return empStatus()[n] !== "inactive"; }
 function toggleStatus(n) {
 const s = empStatus();
 if (s[n] === "inactive") delete s[n]; else s[n] = "inactive";
-localStorage.setItem("emp_status", JSON.stringify(s));
+putLocal("emp_status", JSON.stringify(s));
 }
 function storedPeriods() {
 const out = new Set();
@@ -520,19 +740,17 @@ for (const r of rows) if (r.type === "salary") {
 }
 return map;
 }
-function dedFor(name, k) {
-const stored = getDeds(k)[name];
-if (stored !== undefined) return stored;
-const due = getDues(k)[name];
-if (due === undefined) return 0;
-const act = getActuals(k)[name];
-const paid = act !== undefined ? act : paidForPeriod(name, k);
-return Math.max(0, due - paid);
+function dedTotals() {
+const out = {};
+for (const k of storedPeriods()) {
+const deds = getDeds(k), dues = getDues(k), acts = getActuals(k), paid = {};
+for (const r of rows) if (r.type === "salary" && r.name in dues && inPeriod(r, k)) paid[r.name] = (paid[r.name] || 0) + r.amount;
+for (const n of new Set([...Object.keys(deds), ...Object.keys(dues)])) {
+const act = acts[n];
+out[n] = (out[n] || 0) + (deds[n] !== undefined ? deds[n] : Math.max(0, dues[n] - (act !== undefined ? act : paid[n] || 0)));
 }
-function totalDedLocal(name) {
-let s = 0;
-for (const k of storedPeriods()) s += dedFor(name, k);
-return s;
+}
+return out;
 }
 function prevMonth(m) {
 const [y, mo] = m.split("-").map(Number);
@@ -540,6 +758,8 @@ const dt = new Date(y, mo - 2, 1);
 return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0");
 }
 function renderPayroll() {
+if (!dataReady) { $("pBody").innerHTML = `<tr><td colspan="9" style="text-align:center;color:#9ca3af">Loading from Zoho Books…</td></tr>`; return; }
+dirty.pay = false;
 const m = periodKey();
 const rangeMode = $("pMode").value === "range";
 if (!m) {
@@ -567,14 +787,14 @@ let names = $("showAll").checked
 ? [...new Set([...allNames(), ...Object.keys(dues), ...Object.keys(acts)])]
 : [...new Set([...Object.keys(agg), ...Object.keys(dues), ...Object.keys(acts)])];
 if (q) names = names.filter(n => n.toLowerCase().includes(q));
-const sf = $("stFilter").value;
-if (sf === "active") names = names.filter(n => isActive(n));
-else if (sf === "inactive") names = names.filter(n => !isActive(n));
+const sf = $("stFilter").value, st0 = empStatus();
+if (sf === "active") names = names.filter(n => st0[n] !== "inactive");
+else if (sf === "inactive") names = names.filter(n => st0[n] === "inactive");
 names.sort((a, b) => {
 const ta = (dues[a] || 0) + ((agg[a] || {}).paid || 0), tb = (dues[b] || 0) + ((agg[b] || {}).paid || 0);
 return tb - ta || a.localeCompare(b);
 });
-const deds = getDeds(m);
+const deds = getDeds(m), dedAll = dedTotals();
 let tDue = 0, tAct = 0, tDed = 0, tAdv = 0, tAdvAll = 0, tZoho = 0, html = "";
 const tPS = {}, tAS = {};
 for (const n of names) {
@@ -590,10 +810,10 @@ const dedStored = deds[n];
 const dedAuto = hasDue ? Math.max(0, due - effPaid) : 0;
 const ded = dedStored !== undefined ? dedStored : dedAuto;
 const unpaid = hasDue ? due - effPaid - ded : 0;        // shortfall not covered by deduction
-const outstanding = (advAll[n] || 0) - totalDedLocal(n);
+const outstanding = (advAll[n] || 0) - (dedAll[n] || 0);
 tDue += due || 0; tZoho += a.paid; tAct += effPaid; tDed += ded;
 tAdv += a.adv; tAdvAll += outstanding;
-const actv = isActive(n);
+const actv = st0[n] !== "inactive";
 html += `<tr class="emp ${actv ? "" : "inact"}" data-n="${esc(n)}">
 <td>${esc(n)}</td>
 <td><button class="st ${actv ? "on" : "off"}" data-s="${esc(n)}" title="Click to change">${actv ? "Active" : "Inactive"}</button></td>
@@ -602,7 +822,7 @@ html += `<tr class="emp ${actv ? "" : "inact"}" data-n="${esc(n)}">
 <td><input class="due-in ${hasAct ? "set" : ""}" data-k="act" data-n="${esc(n)}" type="number" min="0" step="1" value="${hasAct ? act : ""}" placeholder="${a.paid ? fmt(a.paid).replace("₹","") : "enter"}"></td>
 <td><input class="due-in ${dedStored !== undefined ? "set" : ""}" data-k="ded" data-n="${esc(n)}" type="number" step="1" value="${ded || ""}" placeholder="0">${unpaid > 0 ? `<div class="split c-red">unpaid ${fmt(unpaid)}</div>` : ""}</td>
 <td class="c-amber">${fmt(a.adv)}${a.adv ? `<div class="split">${splitTxt(a.as)}</div>` : ""}</td>
-<td class="${outstanding < 0 ? "neg" : "c-amber"}">${fmt(outstanding)}${totalDedLocal(n) ? `<div class="split">Zoho ${fmt(advAll[n] || 0)} − ded ${fmt(totalDedLocal(n))}</div>` : ""}</td>
+<td class="${outstanding < 0 ? "neg" : "c-amber"}">${fmt(outstanding)}${dedAll[n] ? `<div class="split">Zoho ${fmt(advAll[n] || 0)} − ded ${fmt(dedAll[n])}</div>` : ""}</td>
 <td><button class="view-btn" data-n="${esc(n)}">View</button></td></tr>`;
 }
 html += `<tr class="total-row"><td>TOTAL (${names.length})</td><td></td><td>${fmt(tDue)}</td>
@@ -650,13 +870,13 @@ $("pTo").addEventListener("change", renderPayroll);
 $("cutDay").addEventListener("change", () => {
 let v = parseInt($("cutDay").value, 10);
 if (!(v >= 1 && v <= 28)) { v = 14; $("cutDay").value = 14; }
-localStorage.setItem("payroll_cut_day", String(v));
+putLocal("payroll_cut_day", String(v));
 recomputeMonths(); renderPayroll();
 $("status").className = "ok";
 $("status").textContent = `Payroll cycle now runs from day ${v} to day ${v === 1 ? 31 : v - 1} of the next month.`;
 });
 $("mSel").addEventListener("change", renderPayroll);
-$("pq").addEventListener("input", renderPayroll);
+$("pq").addEventListener("input", later(renderPayroll));
 $("showAll").addEventListener("change", renderPayroll);
 $("stFilter").addEventListener("change", renderPayroll);
 $("copyPrev").addEventListener("click", () => {
@@ -664,7 +884,7 @@ const m = $("mSel").value, pm = prevMonth(m);
 const prev = getDues(pm), cur = getDues(m);
 let n = 0;
 for (const k in prev) if (cur[k] === undefined) { cur[k] = prev[k]; n++; }
-localStorage.setItem(dueKey(m), JSON.stringify(cur));
+putLocal(dueKey(m), JSON.stringify(cur));
 renderPayroll();
 $("status").className = "ok";
 $("status").textContent = `Copied ${n} salary-due amounts from ${pm}.`;
@@ -677,6 +897,8 @@ return rows.filter(r =>
 (!f || r.date >= f) && (!t || r.date <= t));
 }
 function render() {
+if (!dataReady) { $("tbody").innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af">Loading from Zoho Books…</td></tr>`; return; }
+dirty.ov = false;
 const agg = {};
 const tSS = {}, tAS2 = {};
 for (const r of filtered()) {
@@ -787,7 +1009,7 @@ Sagar:  { id: "2826739000000032360" }
 };
 let partLoaded = false;
 function getLedger() { try { return JSON.parse(localStorage.getItem("partner_ledger") || "[]"); } catch { return []; } }
-function saveLedger(l) { localStorage.setItem("partner_ledger", JSON.stringify(l)); }
+function saveLedger(l) { putLocal("partner_ledger", JSON.stringify(l)); }
 function renderLedger() {
 const led = getLedger().sort((a, b) => b.date.localeCompare(a.date));
 const t = { Ganesh: { inv: 0, wd: 0 }, Sagar: { inv: 0, wd: 0 } };
@@ -964,23 +1186,52 @@ async function fetchAll(params, msgEl, label, force) {
 const ck = JSON.stringify(params);
 if (!force) { const hit = cacheGet(ck); if (hit) { if (msgEl) { delete msgEl.dataset.secs; msgEl.textContent = hit.length + " " + label + " lines (from cache)"; } return hit; } }
 const t0 = Date.now();
-if (msgEl) msgEl.textContent = "Loading " + label + "...";
+if (msgEl) msgEl.textContent = (msgEl.dataset.saved || "") + "Loading " + label + "...";
 const first = await fetchPage(params, 1);
 const rows = (first.rows || []).slice();
 const pages = first.more ? Math.max(1, Math.min(40, Math.ceil((first.total || 0) / (first.per || PER_PAGE)))) : 1;
 if (pages > 1) {
 const nums = [];
 for (let p = 2; p <= pages; p++) nums.push(p);
-for (let i = 0; i < nums.length; i += CONCURRENCY) {
-const batch = nums.slice(i, i + CONCURRENCY);
-const res = await Promise.all(batch.map(p => fetchPage(params, p).catch(() => ({ rows: [] }))));
-for (const d of res) rows.push.apply(rows, d.rows || []);
-if (msgEl) msgEl.textContent = "Loading " + label + "... page " + Math.min(pages, i + 1 + batch.length) + " of " + pages + ", " + rows.length + " lines";
+const got = []; let done = 1, failed = false;
+const worker = async () => {
+while (nums.length && !failed) {
+const p = nums.shift();
+let d = null;
+for (let a = 0; a < 2 && !d; a++) {
+if (a) await new Promise(r => setTimeout(r, 800));
+d = await fetchPage(params, p).catch(() => null);
 }
+if (!d) failed = true;
+if (failed) throw new Error("page " + p + " of " + pages + " did not load, press the button again");
+got[p] = d.rows || []; done++;
+if (msgEl) msgEl.textContent = (msgEl.dataset.saved || "") + "Loading " + label + "... " + done + " of " + pages + " pages";
+}
+};
+await Promise.all(Array.from({ length: Math.min(CONCURRENCY, nums.length) }, worker));
+for (const g of got) if (g) for (const r of g) rows.push(r);
 }
 cacheSet(ck, rows);
+SAVED.set("r:" + ck, rows);
+DRIVE.push(driveName(params), rows);
 if (msgEl) msgEl.dataset.secs = ((Date.now() - t0) / 1000).toFixed(1);
 return rows;
+}
+// Show the last saved copy at once (if any), then replace it with live figures.
+async function loadRows(params, msg, label, draw) {
+const ck = JSON.stringify(params);
+delete msg.dataset.saved;
+const old = cacheGet(ck) ? null : await SAVED.get("r:" + ck);
+if (old) { draw(old.v); msg.dataset.saved = "Showing SAVED copy from " + whenTxt(old.t) + ". "; }
+try { draw(await fetchAll(params, msg, label)); return true; }
+catch (e) {
+if (!old) {
+const g = await DRIVE.get(driveName(params));
+if (g) { draw(g.v); msg.dataset.saved = "Showing GOOGLE DRIVE copy from " + whenTxt(g.t) + ". "; }
+}
+msg.textContent = (msg.dataset.saved || "") + "Could not load live " + label + ": " + e.message; return false;
+}
+finally { delete msg.dataset.saved; }
 }
 function monthBounds(m) {
 const [y, mo] = m.split("-").map(Number);
@@ -995,11 +1246,8 @@ let from, to;
 if (mode === "day") { from = to = $("dDay").value; }
 else { if (!$("dMon").value) { msg.textContent = "Pick a month first."; return; } const b = monthBounds($("dMon").value); from = b[0]; to = b[1]; }
 if (!from || !to) { msg.textContent = "Pick a date first."; return; }
-try {
-dispRows = await fetchAll({ disp: 1, from: from, to: to }, msg, "dispatch");
-renderDispatch(mode, from, to);
+if (!await loadRows({ disp: 1, from: from, to: to }, msg, "dispatch", rs => { dispRows = rs; renderDispatch(mode, from, to); })) return;
 msg.textContent = dispRows.length + " dispatch line" + (dispRows.length === 1 ? "" : "s") + " — " + (mode === "day" ? from : from + " to " + to) + (msg.dataset.secs ? " (" + msg.dataset.secs + "s)" : "");
-} catch (e) { msg.className = "muted"; msg.textContent = "Could not load dispatch: " + e.message; }
 }
 function renderDispatch(mode, from, to) {
 let tkg = 0, tpc = 0, tval = 0;
@@ -1035,8 +1283,11 @@ $("dBody").innerHTML = h;
 }
 async function loadStock() {
 const msg = $("dMsg");
-try {
-const rows = await fetchAll({ pend: 1 }, msg, "stock");
+let sum = "";
+if (await loadRows({ pend: 1 }, msg, "stock", rs => { sum = renderStock(rs); }))
+msg.textContent = sum + (msg.dataset.secs ? " (" + msg.dataset.secs + "s)" : "");
+}
+function renderStock(rows) {
 rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 let tkg = 0, tpc = 0, h = "";
 for (const r of rows) {
@@ -1049,8 +1300,7 @@ else h += `<tr class="total-row"><td>TOTAL (${rows.length} lines)</td><td></td><
 $("sBody").innerHTML = h;
 $("sKg").textContent = fmtKg(tkg);
 $("sPc").textContent = num(tpc) + " pieces · " + rows.length + " lines";
-msg.textContent = "Stock in shop: " + fmtKg(tkg) + " across " + rows.length + " part lines." + (msg.dataset.secs ? " (" + msg.dataset.secs + "s)" : "");
-} catch (e) { msg.textContent = "Could not load stock: " + e.message; }
+return "Stock in shop: " + fmtKg(tkg) + " across " + rows.length + " part lines.";
 }
 $("dMode").addEventListener("change", () => {
 const m = $("dMode").value === "month";
@@ -1130,8 +1380,9 @@ $("dLoad").addEventListener("click", busy("dLoad", loadDispatch));
 $("dStock").addEventListener("click", busy("dStock", loadStock));
 $("dDay").value = new Date().toISOString().slice(0, 10);
 $("dMon").value = new Date().toISOString().slice(0, 7);
-const TAB_TITLES = { pay: "Monthly Payroll", ov: "All-time Overview", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation" };
+const TAB_TITLES = { pay: "Monthly Payroll", ov: "All-time Overview", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation", drive: "Google Drive copy" };
 const TAB_SUBS = {
+drive: "A second copy of your data in your own Google Drive",
 pay: "Salary due, actual paid and advance recovery, month by month",
 ov: "Every salary and advance entry ever recorded, per employee",
 part: "Partner ledger, withdrawals and business expenses paid personally",
@@ -1139,20 +1390,22 @@ disp: "What left the works, and what is ordered but still in the shop",
 auto: "Turn the KSB PO mail into sales order lines, ready to check"
 };
 function showTab(which) {
-const tabs = { pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"] };
+const tabs = { pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"], drive: ["tabDrive", "driveView"] };
 for (const k in tabs) {
 $(tabs[k][0]).classList.toggle("on", k === which);
 $(tabs[k][1]).style.display = k === which ? "" : "none";
 }
 $("pageTitle").textContent = TAB_TITLES[which] || "";
 $("pageSub").textContent = TAB_SUBS[which] || "";
+curTab = which; drawTab();
 stampPrintMeta();
 }
 $("tabPay").addEventListener("click", () => showTab("pay"));
 $("tabOv").addEventListener("click", () => showTab("ov"));
-$("tabPart").addEventListener("click", () => { showTab("part"); renderLedger(); if (!partLoaded) loadPartners(); });
+$("tabPart").addEventListener("click", () => { showTab("part"); renderLedger(); });
 $("tabDisp").addEventListener("click", () => showTab("disp"));
 $("tabAuto").addEventListener("click", () => showTab("auto"));
+$("tabDrive").addEventListener("click", () => { showTab("drive"); DRIVE.show(); });
 // ---------- PO mail -> sales order lines ----------
 const QCP_FIELDS = 12;
 function splitDesc(desc) {
@@ -1347,18 +1600,26 @@ $("aIn").value = ["Material","06.11.2026 THE BALAJI INT.","PO Qty","WT/PC","Tota
 "1184203","1184203-VOL-UG1114571-WCB-UPG","2","35","70","12.11.2026","1067.5","1210295406","4508298812","Domestic","2414ZN83","As class III + LP"].join("\n");
 renderAuto(parseQcp($("aIn").value));
 });
+$("gdConnect").addEventListener("click", busy("gdConnect", () => DRIVE.connect()));
+$("gdNow").addEventListener("click", busy("gdNow", () => DRIVE.copyNow()));
+$("gdRestore").addEventListener("click", busy("gdRestore", () => DRIVE.restore()));
+$("gdOff").addEventListener("click", async () => {
+if (!confirm("Stop copying from this browser? Copies already in Google Drive stay there.")) return;
+DRIVE.cfg = null; await SAVED.run("readwrite", o => o.delete("drive")); DRIVE.show(); $("gdMsg").textContent = "Disconnected.";
+});
 showTab("disp");
 document.querySelectorAll("#ovView thead th[data-k]").forEach(th => th.addEventListener("click", () => {
 const k = th.dataset.k;
 if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === "name" ? 1 : -1; }
 render();
 }));
-["q", "dFrom", "dTo"].forEach(id => $(id).addEventListener("input", render));
+["q", "dFrom", "dTo"].forEach(id => $(id).addEventListener("input", later(render)));
 $("clearF").addEventListener("click", () => { $("q").value = $("dFrom").value = $("dTo").value = ""; render(); });
-document.getElementById("btnRefresh").addEventListener("click", async () => {
+document.getElementById("btnRefresh").addEventListener("click", () => {
+memCache.clear();
 const s = document.getElementById("status");
 s.className = ""; s.textContent = "Refreshing from Zoho Books...";
-try { await fetchLive(); } catch (e) { s.className = "err"; s.textContent = "Refresh failed: " + e.message; }
+refreshLive();
 });</script>
 </body>
 </html>
