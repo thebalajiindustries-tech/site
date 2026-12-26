@@ -85,31 +85,98 @@ tbody tr:nth-child(even){background:#fff;}
 .hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;font-size:12.5px;padding:4px 0}.hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb div{height:12px}.hb i{display:block;height:100%;background:#257de0;border-radius:0 4px 4px 0;min-width:2px}.hb b{font-weight:600;font-variant-numeric:tabular-nums}
 #dashTip{position:fixed;z-index:50;pointer-events:none;background:#1a1d21;color:#fff;font-size:12px;line-height:1.5;padding:7px 10px;border-radius:7px;display:none;white-space:pre-line}
-.dscroll{overflow-x:auto}</style>
+.dscroll{overflow-x:auto}.dbox h3 .dtot{float:right;font-variant-numeric:tabular-nums}.dbox .cmp td,.dbox .cmp th{padding:8px 7px;white-space:nowrap}.dbox .cmp td:first-child{white-space:normal;min-width:104px}.dbox .cmp tr.sum td{font-weight:700;border-top:1px solid #cbd0d8}details.dbox{margin-bottom:14px}details.dbox summary{cursor:pointer;font-weight:600}
+.topbar button{white-space:nowrap}@media screen and (max-width:640px){.topbar{flex-wrap:wrap}.topbar>div:first-child{flex:1 0 100%}.topbar .sp{display:none}}
+/* ---- readability and fit, v5 ---- */
+.ni{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button{gap:11px}.exp,.pdf{background:#fff;border-color:#d1d5db;color:#1a1d21}.exp:hover,.pdf:hover{background:#f3f5f8}
+.card{padding:13px 16px}.card .label{text-transform:none;letter-spacing:0;font-size:12.5px;color:#566070}.card .value{font-size:20px!important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.page td{font-variant-numeric:tabular-nums}.page th{text-transform:none;letter-spacing:0;font-size:12px;color:#566070}
+.muted{color:#566070;font-size:12px}.split{font-size:11.5px;color:#566070;line-height:1.45}.card .label,.card .split{overflow-wrap:anywhere}
+.page td .split,.page td small{font-size:11px}
+.page th{white-space:normal;vertical-align:bottom}.page th.l{text-align:left}
+.page th,.page td{padding:8px 8px;font-size:13px}.page th{font-size:11px}
+.page td:first-child,.page th:first-child{padding-left:12px}.page td:last-child,.page th:last-child{padding-right:12px}
+#payView td:first-child,#ovView td:first-child{white-space:normal;max-width:230px;overflow-wrap:break-word}
+#payView td .split,#ovView td .split{white-space:normal}
+#payView td input{max-width:92px}
+.exp,.pdf{font-size:12px;padding:5px 11px;margin-left:0}
+.topbar .sub{font-size:12.5px;color:#566070}.sidefoot{color:#9db0c4}
+@media screen and (min-width:1281px){.page>div>table>thead th{top:59px}}
+@media screen and (max-width:1280px){.page>div>table{display:block;overflow-x:auto}}
+@media screen and (max-width:820px){
+body{padding:0}.page td:first-child,.page th:first-child{min-width:104px;max-width:132px;white-space:normal;overflow-wrap:break-word}
+.rh{flex-wrap:nowrap}.rh h1{min-width:0}.rh .sp{flex:1 1 0}.exp,.pdf{white-space:nowrap;padding:8px 11px}
+.nav button,.toolbar button,.topbar button{min-height:40px}.toolbar input,.toolbar select,#pwIn{min-height:40px;font-size:16px}
+}
+@media print{.page th,.page td{padding:4px 5px;font-size:10px}}
+
+/* ---- compact, v9 ---- */
+.app{flex-direction:column}
+.side{width:auto;height:46px;flex-direction:row;align-items:center;gap:6px;padding:0 14px;position:sticky;top:0;z-index:20;overflow:visible}
+.brand{border:0;padding:0 10px 0 0;gap:8px}.brand .logo{width:18px;height:27px}.bn{font-size:13px}.bs{font-size:10.5px}
+.nav{flex-direction:row;padding:0;gap:2px}.nav button{width:auto;padding:7px 12px;font-size:13px;gap:7px;white-space:nowrap}.ni{width:16px;height:16px}
+.side .sp{flex:1}.side>button{padding:6px 12px;font-size:13px}
+#menu{position:relative}#menu>summary{list-style:none;cursor:pointer;color:#fff;font-size:20px;line-height:1;padding:5px 9px;border-radius:7px}#menu>summary::-webkit-details-marker{display:none}#menu>summary:hover,#menu[open]>summary{background:rgba(255,255,255,.12)}
+#menu>div{position:absolute;right:0;top:36px;background:#fff;border:1px solid #d6dbe2;border-radius:9px;box-shadow:0 8px 24px rgba(16,24,40,.16);padding:6px;width:200px;z-index:30}
+#menu>div button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:6px;font-size:13px;color:#1a1d21}#menu>div button:hover,#menu>div button.on{background:#eef2ff}
+#menu .sidefoot{display:block;color:#566070;border-top:1px solid #e5e7eb;padding:8px 10px 4px;margin-top:4px;font-size:11.5px}
+.topbar{position:static;padding:8px 14px 0;background:none;border:0;min-height:0}.topbar.nosub{display:none}.ptitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.seg{display:inline-flex;background:#dde3ea;border-radius:8px;padding:2px}.seg button{border:0;background:none;padding:5px 13px;border-radius:6px;font-size:13px;font-weight:500;color:#3d4757}.seg button.on{background:#fff;color:#1a1d21;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.page{padding:8px 14px 16px}
+.toolbar{gap:7px;margin-bottom:8px}.toolbar button,.toolbar select,.toolbar input{padding:5px 9px;font-size:13px}
+.cards{gap:8px;margin-bottom:8px}.card{padding:7px 12px;border-radius:8px}.card .label{font-size:12px}.card .value{font-size:17px!important;margin-top:0;line-height:1.3}.card .split{font-size:11.5px!important;line-height:1.35}
+.dbox{padding:9px 12px;border-radius:8px;margin-bottom:8px!important}.dgrid{gap:8px;margin-bottom:8px}.dgrid .dbox{margin-bottom:0!important}.dbox h3{font-size:13.5px}.dbox button{padding:4px 9px;font-size:12.5px}
+.page th,.page td{padding:4px 7px;font-size:12.5px}.page th{padding:5px 7px;font-size:11.5px}.page td input{padding:3px 6px;font-size:12.5px}.view-btn{padding:2px 9px}
+.page td .split{display:inline-block;margin-left:6px}#payView td .split{display:block;margin:0}
+.rh{margin:9px 0 4px}.rh h1{font-size:13.5px}.exp,.pdf{padding:3px 10px}
+.note{font-size:12px;color:#566070;margin:0 0 7px}.note summary{cursor:pointer;width:max-content;max-width:100%}.note[open] summary{margin-bottom:3px}
+@media screen and (min-width:1281px){.page>div>table>thead th{top:46px}}
+@media screen and (max-width:820px){
+.side{height:auto;padding:6px 8px;gap:4px;overflow:visible}.brand{display:none}.nav{flex:1;gap:0;padding:0}.nav button{flex:1;justify-content:center;padding:6px 4px;font-size:12.5px;min-height:40px}.nav .ni{display:none}.side .sp{display:none}.side>button{min-height:40px;padding:6px 10px}
+.topbar{padding:8px 10px 0}.seg{display:flex;width:100%}.seg button{flex:1;min-height:36px}.page{padding:8px 10px}
+.toolbar button,.toolbar input,.toolbar select{min-height:38px}.toolbar input,.toolbar select{font-size:16px}#menu>div button{min-height:42px}#menu>summary{padding:9px}
+.page th,.page td{padding:6px 7px}.page td .split{display:block;margin:0}
+}
+@media print{.side,.seg,.note{display:none!important}.topbar,.topbar.nosub{display:flex!important;padding:0}.ptitle{position:static;width:auto;height:auto;clip-path:none}}
+/* ---- work weight ---- */
+#workView td.l,#workView th.l{text-align:left}#wkBody td:nth-child(2){padding-right:24px}
+.wchip{display:inline-flex;align-items:center;gap:4px;background:#eef2ff;border-radius:6px;padding:1px 2px 1px 8px;margin:1px 5px 1px 0;white-space:nowrap;font-size:12.5px}.page .wchip input{width:46px;padding:1px 4px;text-align:right;border:1px solid #c7d2fe;border-radius:4px;background:#fff}.wchip button{border:0;background:none;padding:1px 6px;font-size:15px;line-height:1;color:#475569}
+.wadd{padding:2px 9px;font-size:12.5px;border-radius:6px}.page td.wdone{white-space:normal;min-width:250px;text-align:left}.wdone select{padding:2px 6px}
+.wask{background:#fff7ed;border:1px solid #fdba74;border-radius:7px;padding:5px 8px;margin:4px 0;font-size:12px}.wask.ok{background:#f8fafc;border-color:#d6dbe2}.wask button{padding:3px 8px;font-size:12px;margin:4px 5px 0 0;white-space:normal;text-align:left}.wask button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.wask label{margin-right:8px}.page .wask input{width:70px;margin:4px 0 0}
+.wwarn{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:7px 12px;margin-bottom:8px;font-size:12.5px}.wwarn div+div{margin-top:5px}.wwarn button{padding:2px 8px;font-size:12.5px;margin-right:4px}
+#workView td select{padding:2px 5px;font-size:12.5px}#workView .note{margin-bottom:0}
+@media screen and (max-width:820px){.wchip button,.wadd,.wask button{min-height:34px}.page .wchip input,.page .wask input,#workView td select,#workView td input{font-size:16px;min-height:34px}.page .wchip input{width:56px}.seg button{padding:5px 6px}}
+</style>
 <script src="data.js"></script>
 </head>
 <body>
+<div id="dashTip"></div>
 <div class="app">
 <aside class="side">
 <div class="brand"><svg class="logo" viewBox="0 0 280 412" role="img" aria-label="The Balaji Industries logo"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f4f51"/><stop offset="15%" stop-color="#88888b"/><stop offset="33%" stop-color="#cccccf"/><stop offset="50%" stop-color="#939396"/><stop offset="70%" stop-color="#c8c8cb"/><stop offset="100%" stop-color="#5e5e61"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d1a13"/><stop offset="35%" stop-color="#da3a2b"/><stop offset="62%" stop-color="#c22a1e"/><stop offset="100%" stop-color="#8a1710"/></linearGradient><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a2a2a5"/><stop offset="100%" stop-color="#5c5c5f"/></linearGradient></defs><path fill="url(#lgA)" d="M2,60 L110,60 C112,150 122,232 140,286 C158,232 168,150 170,60 L278,60 C276,150 268,235 254,290 C250,301 244,304 240,297 C214,330 180,344 140,344 C100,344 66,330 40,297 C36,304 30,301 26,290 C12,235 4,150 2,60 Z"/><path fill="url(#lgB)" d="M140,4 C145,90 152,205 154,265 C154,278 148,284 140,284 C132,284 126,278 126,265 C128,205 135,90 140,4 Z"/><circle cx="140" cy="390" r="19" fill="url(#lgC)"/></svg><div><div class="bn">The Balaji</div><div class="bs">Industries</div></div></div>
-<nav class="nav">
-<button id="tabDash"><span class="ic">&#128200;</span>Dashboard</button>
-<button id="tabDisp" class="on"><span class="ic">&#128230;</span>Dispatch &amp; Stock</button>
-<button id="tabPay"><span class="ic">&#8377;</span>Monthly Payroll</button>
-<button id="tabOv"><span class="ic">&#128202;</span>All-time Overview</button>
-<button id="tabPart"><span class="ic">&#129309;</span>Partners</button>
-<button id="tabAuto"><span class="ic">&#128229;</span>PO Automation</button>
-<button id="tabDrive"><span class="ic">&#9729;&#65039;</span>Google Drive copy</button>
+<nav class="nav" aria-label="Main">
+<button id="tabDash"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Dashboard</button>
+<button id="navDisp"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h13v11H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/></svg>Dispatch</button>
+<button id="navPay"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v6M18 9v6"/></svg>Payroll</button>
+<button id="tabPart"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.5"/><path d="M2 20c0-3.6 2.9-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.400.8 4 2.800 4 5.500"/></svg>Partners</button>
 </nav>
-<div class="sidefoot">Live from Zoho Books</div>
+<div class="sp"></div>
+<button id="btnNew" class="primary" style="display:none" title="A newer version of this app is ready">Update app</button>
+<button id="btnRefresh" class="primary" title="Fetch the latest data from Zoho Books">Refresh</button>
+<details id="menu"><summary aria-label="More">&#8943;</summary><div>
+<button id="btnPrint" title="Print or save the current view as PDF">Print or save PDF</button>
+<button id="tabDrive">Google Drive copy</button>
+<button id="btnOut" style="display:none" title="Log out on this device">Log out</button>
+<div class="sidefoot">Live from Zoho Books<br><span id="appVer"></span></div>
+</div></details>
 </aside>
 <main class="main">
-<header class="topbar">
-<div><h1 id="pageTitle">Dispatch &amp; Stock</h1><div class="sub" id="pageSub">The Balaji Industries</div></div>
-<div class="sp"></div>
+<header class="topbar" id="subBar">
+<div class="ptitle"><h1 id="pageTitle">Dispatch &amp; Stock</h1><div class="sub" id="pageSub">The Balaji Industries</div></div>
+<div class="seg" id="segDisp"><button id="tabDisp" class="on">Dispatch and stock</button><button id="tabAuto">New orders from mail</button></div>
+<div class="seg" id="segPay"><button id="tabPay">Monthly payroll</button><button id="tabOv">All-time totals</button><button id="tabWork">Work weight</button></div>
 <div class="printmeta" id="printMeta"></div>
-<button id="btnPrint" title="Print or save the current view as PDF">&#128438; Print</button>
-<button id="btnRefresh" class="primary" title="Fetch the latest data from Zoho Books">&#8635; Refresh</button>
 </header>
 <div class="page">
 <!-- ============ DASHBOARD ============ -->
@@ -117,16 +184,14 @@ tbody tr:nth-child(even){background:#fff;}
 <div class="toolbar">
 <label style="font-size:12px;color:#6b7280;font-weight:600">Period
 <select id="dbPer"><option value="fy">This financial year</option><option value="12">Last 12 months</option><option value="m">This month</option><option value="lfy">Last financial year</option><option value="all">All dates</option></select></label>
-<button class="primary" id="dbNow">Update now</button>
+<button class="primary" id="dbNow" style="display:none">Update now</button>
 <span class="muted" id="dbMsg"></span>
 </div>
 <div id="dbBody"></div>
-<div id="dbAll" style="display:none">
-<div class="rh"><h1>All Zoho data</h1><div class="sp"></div><button class="exp" id="dbCsv">&#8681; Export CSV</button></div>
-<div class="toolbar"><select id="dbSet"></select><input id="dbQ" placeholder="Search this list"><span class="muted" id="dbCnt"></span></div>
+<details id="dbAll" class="dbox" style="display:none;margin-top:14px"><summary>Search Zoho records (invoices, payments, expenses, bills, items)</summary>
+<div class="toolbar" style="margin-top:12px"><select id="dbSet"></select><input id="dbQ" placeholder="Search this list"><button class="exp" id="dbCsv">Export CSV</button><span class="muted" id="dbCnt"></span></div>
 <div class="dscroll"><table><thead id="dbHead"></thead><tbody id="dbRows"></tbody></table></div>
-</div>
-<div id="dashTip"></div>
+</details>
 </div>
 <!-- ============ MONTHLY PAYROLL ============ -->
 <div id="payView" style="display:none">
@@ -153,7 +218,7 @@ tbody tr:nth-child(even){background:#fff;}
 <div class="card"><div class="label">Advance Given (month)</div><div class="value c-amber" id="kAdv">–</div><div class="split" id="kAdvSplit"></div></div>
 <div class="card"><div class="label">Advance Outstanding (after deductions)</div><div class="value c-amber" id="kAdvAll">–</div></div>
 </div>
-<div class="rh"><h1>Monthly payroll</h1><div class="sp"></div><button class="exp" data-export="pBody" data-title="Monthly Payroll" data-name="payroll">&#8681; Export CSV</button><button class="pdf" data-pdf="pBody" data-title="Monthly Payroll" data-name="payroll">&#128438; PDF</button></div>
+<div class="rh"><h1>Monthly payroll</h1><div class="sp"></div><button class="exp" data-export="pBody" data-title="Monthly Payroll" data-name="payroll">Export CSV</button><button class="pdf" data-pdf="pBody" data-title="Monthly Payroll" data-name="payroll">PDF</button></div>
 <table>
 <thead><tr>
 <th>Employee</th>
@@ -177,81 +242,80 @@ Nothing negative is written to Zoho Books — deductions are managed entirely in
 Click an employee's Active / Inactive badge to change it. Status is set by hand and saved on this computer, not in Zoho Books.
 </div>
 </div>
+<!-- ============ WORK WEIGHT ============ -->
+<div id="workView" style="display:none">
+<div class="muted" id="wkNone"></div>
+<div id="wkBox">
+<div class="toolbar"><label style="font-size:12px;color:#6b7280;font-weight:600">Month <select id="wkMon"></select></label><span class="muted" id="wkMsg"></span></div>
+<div class="cards" id="wkCards"></div>
+<div class="wwarn" id="wkWarn" style="display:none"></div>
+<div class="rh"><h1 id="wkTitle">Employee-wise weight</h1><div class="sp"></div><button class="exp" data-export="wkBody" data-title="Employee-wise weight" data-name="employee-weight">Export CSV</button><button class="pdf" data-pdf="wkBody" data-title="Employee-wise weight" data-name="employee-weight">PDF</button></div>
+<table><thead><tr><th>Employee</th><th class="l">Type</th><th>Part lines</th><th>Pieces</th><th>Weight</th><th>Rate per kg (&#8377;)</th><th>Amount</th><th></th></tr></thead><tbody id="wkBody"></tbody></table>
+<div class="toolbar" style="margin-top:8px"><input list="empNames" id="wkNew" placeholder="Employee name" aria-label="Employee name"><select id="wkNewTy" aria-label="Type"><option value="wt">Weight basis</option><option value="fix">Fixed wage</option></select><button id="wkAddGo">Add employee</button></div>
+<details class="dbox" id="wkAll"><summary>Compare all months</summary><div class="dscroll"><table class="cmp"><thead id="wkCmpHead"></thead><tbody id="wkCmp"></tbody></table></div></details>
+<details class="dbox"><summary>Bring in old work from Excel</summary><div class="muted" style="margin:6px 0">Choose a CSV file with one row per invoice part and one column per employee. Parts that are already tagged are not changed.</div><input type="file" id="wkFile" accept=".csv,text/csv" aria-label="CSV file"><div id="wkMap"></div></details>
+<div class="rh"><h1 id="wkLT">Parts</h1><div class="sp"></div><button class="exp" data-export="wkList" data-title="Parts by employee" data-name="parts-by-employee">Export CSV</button><button class="pdf" data-pdf="wkList" data-title="Parts by employee" data-name="parts-by-employee">PDF</button></div>
+<div class="toolbar"><label style="font-size:12px;color:#6b7280;font-weight:600">Show <select id="wkFil"></select></label><label style="font-size:12px;color:#6b7280;font-weight:600">Tag for <select id="wkQuick"></select></label><input id="wkQ" type="search" placeholder="Search invoice, PO, pattern…" aria-label="Search parts"></div>
+<table><thead><tr><th>Invoice</th><th class="l">Date</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th class="l">Done by (pieces)</th></tr></thead><tbody id="wkList"></tbody></table>
+<details class="note" style="margin-top:8px"><summary>How this is counted</summary>Parts and weights come from the Zoho invoices, by <b>invoice date</b>, the same as your Excel. Weight = pieces finished &times; invoice weight per piece. Amount = weight &times; rate, for weight-basis employees only. A new type or rate applies from the month you are viewing onward; earlier months keep the old one. Nothing here is written to Zoho Books.</details>
+</div>
+</div>
 <!-- ============ PARTNERS ============ -->
 <div id="partView" style="display:none">
-<div class="cards">
-<div class="card"><div class="label">Ganesh — Zoho a/c balance</div><div class="value c-blue" id="gBal">–</div></div>
-<div class="card"><div class="label">Sagar — Zoho a/c balance</div><div class="value c-blue" id="sBal">–</div></div>
-<div class="card"><div class="label">Difference (Ganesh − Sagar)</div><div class="value" id="gsDiff">–</div><div class="split" id="gsHint"></div></div>
+<div class="toolbar">
+<label style="font-size:12px;color:#6b7280;font-weight:600">Period
+<select id="ptPer"><option value="all">All dates</option><option value="fy">This financial year</option><option value="lfy">Last financial year</option><option value="m">This month</option><option value="c">Choose dates</option></select></label>
+<span id="ptDates" style="display:none"><label style="font-size:12px;color:#6b7280;font-weight:600">From <input type="date" id="pwFrom"></label>
+<label style="font-size:12px;color:#6b7280;font-weight:600">To <input type="date" id="pwTo"></label></span>
+<button class="primary" id="pwLoad" style="display:none">Update from Zoho</button>
+<span class="muted" id="pwMsg"></span>
 </div>
-<fieldset>
-<legend>Add partner entry (tracked in this tool)</legend>
+<div class="cards" id="ptTop"></div>
+<div class="dgrid">
+<div class="dbox"><h3>Put in and taken out</h3><div class="muted" id="ptCmpSub"></div><div id="ptCmp"></div></div>
+<div class="dbox"><h3>Withdrawals by month</h3><div class="muted" id="ptChartSub"></div><div id="ptChart"></div></div>
+</div>
+<details class="dbox"><summary>Add an entry that is not in Zoho Books</summary>
+<div class="muted" style="margin:8px 0">Saved in this app only. Delete it here once you have booked it in Zoho, so it is not counted twice.</div>
 <div class="form-row">
 <label>Partner
 <select id="ptPartner"><option>Ganesh</option><option>Sagar</option></select>
 </label>
 <label>Type
-<select id="ptType"><option value="investment">Investment (money put in)</option><option value="withdrawal">Withdrawal (money taken out)</option></select>
+<select id="ptType"><option value="investment">Money put in</option><option value="withdrawal">Money taken out</option></select>
 </label>
 <label>Amount (INR)<input id="ptAmt" type="number" min="1" step="0.01" style="width:120px"></label>
 <label>Date<input id="ptDate" type="date"></label>
 <label>Note<input id="ptNote" placeholder="optional" style="min-width:160px"></label>
 <button class="primary" id="ptAdd">Add</button>
 </div>
-<div class="muted">These entries are saved in this tool only (not written to Zoho Books). Use them to track the 50-50 balance between partners.</div>
-</fieldset>
-<div class="cards" id="ptSummary"></div>
-<div class="rh"><h1>Partner ledger (this tool)</h1><div class="sp"></div><button class="exp" data-export="ptBody" data-title="Partner ledger" data-name="partner-ledger">&#8681; Export CSV</button><button class="pdf" data-pdf="ptBody" data-title="Partner ledger" data-name="partner-ledger">&#128438; PDF</button></div>
+</details>
+<div class="rh"><h1>All partner entries</h1><div class="sp"></div><button class="exp" id="ptCsv">Export CSV</button><button class="pdf" id="ptPdf">PDF</button></div>
+<div class="toolbar">
+<select id="ptWho" aria-label="Partner"><option value="">Both partners</option><option>Ganesh</option><option>Sagar</option></select>
+<select id="ptKind" aria-label="Kind"><option value="">All kinds</option><option value="wd">Withdrawals</option><option value="exp">Business expenses paid</option><option value="bill">Vendor bills paid</option><option value="dep">Money deposited</option><option value="typed">Typed in this app</option></select>
+<input id="ptQ" placeholder="Search note, vendor or amount" style="min-width:200px">
+<span class="muted" id="ptCnt"></span>
+</div>
 <table>
-<thead><tr><th>Date</th><th>Partner</th><th>Type</th><th>Note</th><th>Amount</th><th></th></tr></thead>
+<thead><tr><th>Date</th><th style="text-align:left">Partner</th><th style="text-align:left">Kind</th><th style="text-align:left">Details</th><th>Put in</th><th>Taken out</th><th></th></tr></thead>
 <tbody id="ptBody"></tbody>
 </table>
-<h1 style="font-size:15px;margin:18px 0 6px">Partner withdrawals (from Zoho Books)</h1>
-<div class="muted" style="margin-bottom:8px">Money that has actually left the business for a partner &mdash; expenses booked against their account and bank transfers into it. Read live from Zoho Books.</div>
-<div class="cards">
-<div class="card"><div class="label">Ganesh &mdash; withdrawn (Zoho)</div><div class="value c-red" id="gWd">&ndash;</div></div>
-<div class="card"><div class="label">Sagar &mdash; withdrawn (Zoho)</div><div class="value c-red" id="sWd">&ndash;</div></div>
-<div class="card"><div class="label">Difference (Ganesh &minus; Sagar)</div><div class="value" id="wdDiff">&ndash;</div><div class="split" id="wdHint"></div></div>
+<div style="text-align:center;padding:10px"><button id="ptMore" style="display:none"></button></div>
 </div>
-<div class="toolbar">
-<button class="primary" id="pwLoad">Load withdrawals</button>
-<label style="font-size:12px;color:#6b7280;font-weight:600">From <input type="date" id="pwFrom"></label>
-<label style="font-size:12px;color:#6b7280;font-weight:600">To <input type="date" id="pwTo"></label>
-<button id="pwThisMonth">This month</button>
-<button id="pwThisYear">This year</button>
-<button id="pwClear">All dates</button>
-<button class="exp" data-export="pwBody" data-title="Partner withdrawals" data-name="partner-withdrawals">&#8681; Export CSV</button><button class="pdf" data-pdf="pwBody" data-title="Partner withdrawals" data-name="partner-withdrawals">&#128438; PDF</button>
-<span class="muted" id="pwMsg"></span>
-</div>
-<table>
-<thead><tr><th>Date</th><th>Partner</th><th>Kind</th><th>Source</th><th>Description</th><th>From / to</th><th>Amount</th></tr></thead>
-<tbody id="pwBody"><tr><td colspan="7" style="text-align:center;color:#9ca3af">Press "Load withdrawals" to read these from Zoho Books</td></tr></tbody>
-</table>
-<div class="rh"><h1>Business expenses paid from partner accounts (from Zoho Books)</h1><div class="sp"></div><button class="exp" data-export="ptZBody" data-title="Business expenses paid from partner accounts" data-name="partner-expenses">&#8681; Export CSV</button><button class="pdf" data-pdf="ptZBody" data-title="Business expenses paid from partner accounts" data-name="partner-expenses">&#128438; PDF</button></div>
-<div class="muted" style="margin-bottom:8px">Money each partner personally spent for the business (counts as their investment). Loaded live from expenses whose "paid through" is Ganesh or Sagar.</div>
-<div class="cards">
-<div class="card"><div class="label">Ganesh — spent for business</div><div class="value c-green" id="gSpent">–</div></div>
-<div class="card"><div class="label">Sagar — spent for business</div><div class="value c-green" id="sSpent">–</div></div>
-</div>
-<table>
-<thead><tr><th>Date</th><th>Partner</th><th>Expense head</th><th>Description</th><th>Amount</th></tr></thead>
-<tbody id="ptZBody"></tbody>
-</table>
-</div>
-<!-- ============ OVERVIEW ============ -->
 <div id="ovView" style="display:none">
 <div class="cards">
 <div class="card"><div class="label">Total Salary</div><div class="value c-blue" id="cSal">–</div><div class="split" id="cSalSplit"></div></div>
 <div class="card"><div class="label">Total Advance (net)</div><div class="value c-amber" id="cAdv">–</div><div class="split" id="cAdvSplit"></div></div>
-<div class="card"><div class="label">Combined</div><div class="value c-green" id="cTot">–</div></div>
-<div class="card"><div class="label">Employees</div><div class="value" id="cEmp">–</div></div>
 </div>
+<div class="dbox" style="margin-bottom:14px"><h3>Salary and advance by month</h3><div class="muted" id="ovSub"></div><div id="ovChart"></div></div>
 <div class="toolbar">
 <input id="q" placeholder="Search employee…" style="min-width:180px">
 <label style="font-size:12px;color:#6b7280">From <input type="date" id="dFrom"></label>
 <label style="font-size:12px;color:#6b7280">To <input type="date" id="dTo"></label>
 <button id="clearF">Clear filters</button>
-<button class="exp" data-export="tbody" data-title="All-time Overview" data-name="all-time-overview">&#8681; Export CSV</button><button class="pdf" data-pdf="tbody" data-title="All-time Overview" data-name="all-time-overview">&#128438; PDF</button>
+<span class="muted" id="cEmp"></span>
+<button class="exp" data-export="tbody" data-title="All-time Overview" data-name="all-time-overview">Export CSV</button><button class="pdf" data-pdf="tbody" data-title="All-time Overview" data-name="all-time-overview">PDF</button>
 </div>
 <table>
 <thead><tr>
@@ -265,39 +329,38 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 <!-- ============ DISPATCH & STOCK ============ -->
 <div id="dispView">
 <div class="toolbar">
-<label style="font-size:12px;color:#6b7280;font-weight:600">View
+<label id="dModeBox" style="font-size:12px;color:#6b7280;font-weight:600">View
 <select id="dMode"><option value="day">Daily</option><option value="month">Monthly</option></select>
 </label>
 <label id="dDayBox" style="font-size:12px;color:#6b7280;font-weight:600">Date <input type="date" id="dDay"></label>
 <label id="dMonBox" style="font-size:12px;color:#6b7280;font-weight:600;display:none">Month <input type="month" id="dMon"></label>
 <button class="primary" id="dLoad">Load dispatch</button>
 <button id="dStock">Load stock in shop</button>
+<button id="dToDash" style="display:none">See whole month on Dashboard</button>
 </div>
 <div class="muted" id="dMsg" style="margin:-4px 0 8px"></div>
-<div class="muted" style="margin:0 0 8px">Counted on the <b>actual dispatch date</b> &mdash; the <i>Dispatch Date</i> field on the invoice in Zoho Books. From 27 Nov 2026 an invoice with a blank Dispatch Date is NOT counted as dispatched &mdash; it stays in <i>Stock in shop</i> until you fill the date in. (Invoices before that date keep the old rule.) An invoice date shown in amber below means it differs from the dispatch date.</div>
+<details class="note"><summary>How dispatch is counted</summary>Counted on the <b>actual dispatch date</b> &mdash; the <i>Dispatch Date</i> field on the invoice in Zoho Books. From 27 Nov 2026 an invoice with a blank Dispatch Date is NOT counted as dispatched &mdash; it stays in <i>Stock in shop</i> until you fill the date in. (Invoices before that date keep the old rule.) An invoice date shown in amber below means it differs from the dispatch date.</details>
 <div class="cards">
-<div class="card"><div class="label">Dispatched weight</div><div class="value c-blue" id="dKg">-</div></div>
-<div class="card"><div class="label">Pieces dispatched</div><div class="value c-green" id="dPc">-</div></div>
-<div class="card"><div class="label">Invoice value</div><div class="value c-amber" id="dVal">-</div></div>
+<div class="card"><div class="label">Dispatched</div><div class="value c-blue" id="dKg">-</div><div class="split" id="dPc">&nbsp;</div></div>
 <div class="card"><div class="label">Stock in shop (pending)</div><div class="value c-red" id="sKg">-</div><div class="split" id="sPc"></div></div>
 </div>
-<div class="rh"><h1 id="dTitle">Dispatch</h1><div class="sp"></div><button class="exp" data-export="dBody" data-title="Dispatch" data-name="dispatch">&#8681; Export CSV</button><button class="pdf" data-pdf="dBody" data-title="Dispatch" data-name="dispatch">&#128438; PDF</button></div>
+<div class="rh"><h1 id="dTitle">Dispatch</h1><div class="sp"></div><button class="exp" data-export="dBody" data-title="Dispatch" data-name="dispatch">Export CSV</button><button class="pdf" data-pdf="dBody" data-title="Dispatch" data-name="dispatch">PDF</button></div>
 <table>
-<thead id="dHead"><tr><th>Invoice</th><th>Inv. date</th><th>PO</th><th>Part</th><th>Name</th><th>Pattern</th><th>Material</th><th>Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr></thead>
+<thead id="dHead"><tr><th>Invoice</th><th>Inv. date</th><th class="l">PO</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th class="l">Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr></thead>
 <tbody id="dBody"><tr><td colspan="12" style="text-align:center;color:#9ca3af">Pick a date above and press &ldquo;Load dispatch&rdquo;</td></tr></tbody>
 </table>
-<div class="rh"><h1>Stock in shop &mdash; ordered but not yet dispatched</h1><div class="sp"></div><button class="exp" data-export="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">&#8681; Export CSV</button><button class="pdf" data-pdf="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">&#128438; PDF</button></div>
-<div class="muted" style="margin-bottom:8px">Taken from open, draft and part-invoiced POs in Zoho Books. Pending = ordered quantity minus quantity dispatched. Dispatched means the invoice has a Dispatch Date; invoices with a blank Dispatch Date (from 27 Nov 2026) still count as in the shop.</div>
+<div class="rh"><h1>Stock in shop &mdash; ordered but not yet dispatched</h1><div class="sp"></div><button class="exp" data-export="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">Export CSV</button><button class="pdf" data-pdf="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">PDF</button></div>
+<details class="note"><summary>How stock is counted</summary>Taken from open, draft and part-invoiced POs in Zoho Books. Pending = ordered quantity minus quantity dispatched. Dispatched means the invoice has a Dispatch Date; invoices with a blank Dispatch Date (from 27 Nov 2026) still count as in the shop.</details>
 <table>
-<thead><tr><th>PO</th><th>Date</th><th>Part</th><th>Name</th><th>Pattern</th><th>Material</th><th>Ordered</th><th>Dispatched</th><th>Pending</th><th>Wt/pc</th><th>Pending kg</th></tr></thead>
+<thead><tr><th class="l">PO</th><th class="l">Date</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th>Ordered</th><th>Dispatched</th><th>Pending</th><th>Wt/pc</th><th>Pending kg</th></tr></thead>
 <tbody id="sBody"><tr><td colspan="11" style="text-align:center;color:#9ca3af">Press &ldquo;Load stock in shop&rdquo; to read this from Zoho Books</td></tr></tbody>
 </table>
 </div>
 <!-- ============ PO AUTOMATION ============ -->
 <div id="autoView" style="display:none">
-<div class="muted" style="margin-bottom:10px">Paste the KSB &ldquo;QCP&rdquo; mail (the whole table, headers and all). Nothing is written to Zoho Books &mdash; this reads the mail and shows you what the sales orders would be.</div>
+<details class="note"><summary>What this page does</summary>Paste the KSB &ldquo;QCP&rdquo; mail (the whole table, headers and all). Nothing is written to Zoho Books &mdash; this reads the mail and shows you what the sales orders would be.</details>
 <div class="toolbar">
-<button class="primary" id="aFetch">&#128229; Fetch from mail</button>
+<button class="primary" id="aFetch">Fetch from mail</button>
 <select id="aMail" style="display:none;max-width:320px"></select>
 <button id="aParse">Read the pasted mail</button>
 <button id="aCheck">Check against Zoho</button>
@@ -315,11 +378,11 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 </div>
 <div id="aNotes" class="muted" style="margin:0 0 10px"></div>
 <div class="rh"><h1>Sales orders to create</h1><div class="sp"></div>
-<button class="exp" data-export="aBody" data-title="Sales orders from PO mail" data-name="po-sales-orders">&#8681; Export CSV</button>
-<button class="pdf" data-pdf="aBody" data-title="Sales orders from PO mail" data-name="po-sales-orders">&#128438; PDF</button>
+<button class="exp" data-export="aBody" data-title="Sales orders from PO mail" data-name="po-sales-orders">Export CSV</button>
+<button class="pdf" data-pdf="aBody" data-title="Sales orders from PO mail" data-name="po-sales-orders">PDF</button>
 </div>
 <table>
-<thead><tr><th>In Zoho?</th><th>PO number</th><th>Part</th><th>Name</th><th>Pattern</th><th>Material</th><th>Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Rate</th><th>Delivery</th><th>Prod. order</th></tr></thead>
+<thead><tr><th>In Zoho?</th><th>PO number</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th class="l">Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Rate</th><th>Delivery</th><th>Prod. order</th></tr></thead>
 <tbody id="aBody"><tr><td colspan="13" style="text-align:center;color:#9ca3af">Press &ldquo;Fetch from mail&rdquo;, or paste a mail above</td></tr></tbody>
 </table>
 </div>
@@ -382,12 +445,14 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 </div>
 <script>
 window.EMB_ROWS = []; window.EMB_PART = []; window.EMB_BAL = {g:0, s:0};</script>
-<div id="pwGate" style="position:fixed;inset:0;background:#0f172a;z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif">
+<div id="pwGate" style="position:fixed;inset:0;background:#1b2a3a;z-index:9999;display:flex;align-items:center;justify-content:center;font-family:inherit">
 <div style="background:#fff;border-radius:14px;padding:32px;max-width:360px;width:90%;text-align:center">
-<h2 style="margin:0 0 6px;font-size:18px;color:#1a1d21">The Balaji Industries</h2>
+<svg class="logo" style="width:38px;height:56px;margin-bottom:12px" viewBox="0 0 280 412" role="img" aria-label="The Balaji Industries logo"><defs><linearGradient id="lgA2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f4f51"/><stop offset="15%" stop-color="#88888b"/><stop offset="33%" stop-color="#cccccf"/><stop offset="50%" stop-color="#939396"/><stop offset="70%" stop-color="#c8c8cb"/><stop offset="100%" stop-color="#5e5e61"/></linearGradient><linearGradient id="lgB2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d1a13"/><stop offset="35%" stop-color="#da3a2b"/><stop offset="62%" stop-color="#c22a1e"/><stop offset="100%" stop-color="#8a1710"/></linearGradient><linearGradient id="lgC2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a2a2a5"/><stop offset="100%" stop-color="#5c5c5f"/></linearGradient></defs><path fill="url(#lgA2)" d="M2,60 L110,60 C112,150 122,232 140,286 C158,232 168,150 170,60 L278,60 C276,150 268,235 254,290 C250,301 244,304 240,297 C214,330 180,344 140,344 C100,344 66,330 40,297 C36,304 30,301 26,290 C12,235 4,150 2,60 Z"/><path fill="url(#lgB2)" d="M140,4 C145,90 152,205 154,265 C154,278 148,284 140,284 C132,284 126,278 126,265 C128,205 135,90 140,4 Z"/><circle cx="140" cy="390" r="19" fill="url(#lgC2)"/></svg><h2 style="margin:0 0 6px;font-size:19px;color:#1a1d21">The Balaji Industries</h2>
 <div style="color:#6b7280;font-size:13px;margin-bottom:18px">Private payroll app. Enter your personal password.</div>
-<input id="pwIn" type="password" placeholder="Password" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;box-sizing:border-box">
+<input id="pwIn" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;box-sizing:border-box">
 <button id="pwBtn" style="width:100%;margin-top:10px;padding:10px;background:#1d4ed8;color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer">Open</button>
+<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:#374151;cursor:pointer;text-align:left"><input id="pwKeep" type="checkbox" style="width:16px;height:16px;flex:none"> Remember me on this device</label>
+<div style="font-size:11.5px;color:#6b7280;text-align:left;margin:3px 0 0 24px">Do not tick this on a shared computer.</div>
 <div id="pwErr" style="color:#b91c1c;font-size:12px;margin-top:8px;min-height:14px"></div>
 </div>
 </div>
@@ -402,20 +467,55 @@ try {
 [key, who] = await Promise.any(window.ENC.users.map(async u => {
 const kek = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b(u.s), iterations:200000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
 const raw = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(u.i)}, kek, b(u.k));
-return [await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]), u.u];
+return [await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]), u];
 }));
 } catch (e) {}
 if (!key) { err.textContent = "Wrong password. Try again."; return; }
+if (document.getElementById("pwKeep").checked) await KEEP.save(key, who); else await KEEP.clear();
+await openApp(key, who.u);
+} catch (e) { err.textContent = "Could not open: " + e.message; }
+}
+async function openApp(key, name) {
+const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const cfgRaw = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(window.ENC.iv)}, key, b(window.ENC.ct));
 window.CFG = JSON.parse(new TextDecoder().decode(cfgRaw));
-window.WHO = who;
+window.WHO = name;
 SAVED.key = key;
-const old = await SAVED.get("live");
+const old = await SAVED.get("live"), linked = await SAVED.get("drive");
 document.getElementById("pwGate").remove();
+document.getElementById("btnOut").style.display = "";
 if (old) applyLive(old.v, old.t);
-refreshLive();
+if (old && Date.now() - old.t < 5 * 60000) document.getElementById("status").textContent = "Zoho Books read at " + whenTxt(old.t) + " \u2014 " + old.v.rows.length + " entries \u2014 signed in as " + name + ". Press Refresh for the very latest.";
+else refreshLive();
 DRIVE.start();
-} catch (e) { err.textContent = "Could not open: " + e.message; }
+if (linked && curTab === "disp") { showTab("dash"); DASH.open(); }
+}
+// "Remember me": keeps the unlocked key in this browser, never the password. The
+// key is marked non-extractable. It stops working after 30 days without use, on
+// Log out, or when that person's password is changed or removed in data.js.
+const KEEP = {
+days: 30,
+async save(key, u) { try { await SAVED.run("readwrite", o => o.put({ t: Date.now(), key: key, u: u.u, k: u.k }, "keep")); } catch (e) {} },
+async clear() { try { await SAVED.run("readwrite", o => o.delete("keep")); } catch (e) {} },
+async open() {
+let e = null;
+try { e = await SAVED.run("readonly", o => o.get("keep")); } catch (x) {}
+if (!e || !document.getElementById("pwGate")) return;
+const u = window.ENC.users.find(x => x.u === e.u && x.k === e.k);
+if (!u || Date.now() - e.t > this.days * 864e5) return this.clear();
+const err = document.getElementById("pwErr");
+err.textContent = "Opening...";
+try { await openApp(e.key, e.u); this.save(e.key, u); }
+catch (x) { err.textContent = "Please enter your password."; await this.clear(); }
+}
+};
+// Tells an open page that a newer version of the app has been uploaded.
+const APP_VER = "26 Dec 2026, v10";
+async function checkVersion() {
+try {
+const m = (await (await fetch(location.pathname, { cache: "no-store" })).text()).match(/const APP_VER = "([^"]+)"/);
+if (m && m[1] !== APP_VER) document.getElementById("btnNew").style.display = "";
+} catch (e) {}
 }
 // Last loaded data, kept in this browser so screens open at once. Encrypted with
 // the key that only a correct password unlocks. Never used for salary entries.
@@ -490,7 +590,13 @@ s.textContent = "Could not update from Zoho Books: " + e.message + (dataReady ? 
 b.disabled = false;
 }
 document.getElementById("pwBtn").addEventListener("click", pwUnlock);
-document.getElementById("pwIn").addEventListener("keydown", e => { if (e.key === "Enter") pwUnlock(); });</script>
+document.getElementById("pwIn").addEventListener("keydown", e => { if (e.key === "Enter") pwUnlock(); });
+document.getElementById("btnOut").addEventListener("click", async () => { await KEEP.clear(); location.reload(); });
+document.getElementById("btnNew").addEventListener("click", () => location.reload());
+document.getElementById("appVer").textContent = "Version " + APP_VER;
+document.addEventListener("DOMContentLoaded", () => KEEP.open());
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkVersion(); });
+setInterval(checkVersion, 30 * 60000);</script>
 <script>const ORG = "60045370667";
 const SRV = "mcp__ba17faab-6bce-4d35-8d19-8f79d1e56cd3__";
 const ACCT = {
@@ -513,7 +619,7 @@ if (p.includes("petty") || p.includes("cash")) return "cash";
 if (p.includes("balaji")) return "online";           // The Balaji Industries (Axis Bank)
 return "other";                                       // Ganesh / Sagar / etc.
 }
-const splitTxt = s => `💵 ${fmt(s.cash || 0)} · 🏦 ${fmt(s.online || 0)}` + (s.other ? ` · 👤 ${fmt(s.other)}` : "");
+const splitTxt = s => [["Cash", s.cash], ["Bank", s.online], ["Partner", s.other]].filter(x => x[1]).map(x => `<span style="white-space:nowrap">${x[0]} ${fmt(x[1])}</span>`).join(" · ");
 const fmt2 = n => "₹" + NF2.format(Number(n));
 const fmtKg = n => NF1.format(Number(n)) + " kg";
 const num = n => NF.format(Number(n));
@@ -572,6 +678,10 @@ if (pEmp) renderDetail();
 }
 // Draw a tab only when it is on screen and its data has changed.
 function drawTab() {
+if (curTab === "disp") {                        // months are in the Dashboard graph when Drive is connected
+$("dModeBox").style.display = DRIVE.cfg ? "none" : ""; $("dToDash").style.display = DRIVE.cfg ? "" : "none";
+if (DRIVE.cfg && $("dMode").value === "month") { $("dMode").value = "day"; $("dMode").dispatchEvent(new Event("change")); }
+}
 if (curTab === "ov" && dirty.ov) render();
 else if (curTab === "part" && dataReady && !partLoaded) loadPartners();
 else if (curTab === "pay" && dirty.pay) {
@@ -610,17 +720,19 @@ const short = n => { const a = Math.abs(n); return "₹" + (a >= 1e7 ? (n / 1e7)
 const DASH = {
 d: {}, t: {}, st: null, timer: 0, busy: false, err: "",
 async open() {
-if (!$("dbSet").options.length) $("dbSet").innerHTML = Object.keys(D_SETS).map(k => `<option value="${k}">${D_SETS[k][0]}</option>`).join("");
-if (!Object.keys(this.d).length) {
-$("dbBody").innerHTML = '<div class="muted">Loading…</div>';
-for (const m of [...Object.keys(D_SETS), "lines"]) { const g = await SAVED.get("z-" + m); if (g && !this.d[m]) { this.d[m] = g.v.v; this.t[m] = g.v.t; } }
-}
+if (!$("dbSet").options.length) $("dbSet").innerHTML = Object.keys(D_SETS).filter(k => k !== "bank").map(k => `<option value="${k}">${D_SETS[k][0]}</option>`).join("");
+if (!this.d.invoices) $("dbBody").innerHTML = '<div class="muted">Loading…</div>';
+await this.saved();
 this.draw(); this.refresh();
 clearInterval(this.timer);
 this.timer = setInterval(() => { if (curTab !== "dash") clearInterval(this.timer); else if (!document.hidden) this.refresh(); }, 60000);
 },
-async refresh(now) {
-if (this.busy) return;
+// Read the copies kept in this browser, once.
+saved() {
+return this.sv || (this.sv = Promise.all([...Object.keys(D_SETS), "lines"].map(async m => { const g = await SAVED.get("z-" + m); if (g && !this.d[m]) { this.d[m] = g.v.v; this.t[m] = g.v.t; } })));
+},
+refresh(now) { return this.run && !now ? this.run : this.run = Promise.resolve(this.run).then(() => this.fetch(now)).finally(() => { this.run = null; }); },
+async fetch(now) {
 this.busy = true; this.msg(now ? "Fetching the latest from Zoho…" : "Checking Google Drive…");
 try {
 await DRIVE.ready;
@@ -631,9 +743,11 @@ this.st = s; this.err = "";
 const want = Object.keys(s.stamp).filter(m => (D_SETS[m] || m === "lines") && s.stamp[m] !== this.t[m]);
 const got = await Promise.all(want.map(async m => [m, await DRIVE.call({ action: "get", name: "z-" + m })]));
 for (const [m, g] of got) if (!g.none) { this.d[m] = g.v; this.t[m] = g.t; SAVED.set("z-" + m, { t: g.t, v: g.v }); }
-if (want.length) this.draw();
+if (want.length && curTab === "dash") this.draw();
+if (want.length && curTab === "part") PARTNERS.draw();
+if (want.length && curTab === "work" && !$("workView").contains(document.activeElement)) WORK.draw();
 } catch (e) { this.err = e.message; }
-finally { this.busy = false; if (!this.d.invoices) this.draw(); this.msg(); }
+finally { this.busy = false; if (!this.d.invoices && curTab === "dash") this.draw(); this.msg(); }
 },
 msg(t) {
 const s = this.st, e = $("dbMsg");
@@ -662,14 +776,10 @@ return;
 }
 const [a, z] = this.range(), today = isoLocal(new Date()), inP = d => d >= a && d <= z, sum = (l, f) => l.reduce((s, x) => s + (f(x) || 0), 0);
 const inv = D.invoices.filter(r => r.st !== "void" && r.st !== "draft"), pays = D.payments || [], SAL = /^(salaries and employee wages|employee advance)$/i;
-const exp = (D.expenses || []), spend = exp.filter(r => !SAL.test(r.ac)), wages = exp.filter(r => SAL.test(r.ac));
+const exp = (D.expenses || []), spend = exp.filter(r => !SAL.test(r.ac));
 const bills = (D.bills || []).filter(r => !/^(void|draft)$/.test(r.st));
 const iP = inv.filter(r => inP(r.d)), due = inv.filter(r => r.bal >= 1), late = due.filter(r => r.due && r.due < today);
-const so = (D.salesorders || []).filter(r => !/^(void|invoiced|closed|cancelled)$/.test(r.st));
 const L = D.lines || { inv: {}, so: {} };
-let oKg = 0, oPc = 0;
-for (const r of so) for (const l of (L.so[r.id] || { l: [] }).l) { const q = Math.max(0, l[4] - l[7]); oPc += q; oKg += q * l[5]; }
-const soKnown = so.filter(r => L.so[r.id]).length;
 // month columns for the chosen period
 const ms = new Set(); for (const r of [...iP, ...pays.filter(x => inP(x.d)), ...exp.filter(x => inP(x.d))]) ms.add(r.d.slice(0, 7));
 const months = [...ms].sort().slice(-24), by = (l, f, k) => { const o = {}; for (const r of l) { const m = (k ? k(r) : r.d).slice(0, 7); o[m] = (o[m] || 0) + (f(r) || 0); } return months.map(m => o[m] || 0); };
@@ -677,39 +787,31 @@ const group = (l, k, f) => { const o = {}; for (const r of l) { const n = k(r) |
 const dis = r => r.dd || (r.d < "2026-11-27" ? r.d : "");
 const kg = r => sum(L.inv[r.id].l, l => l[4] * l[5]);
 this.ship = {};                              // kg by dispatch day; k of n invoices have their weights read
-for (const r of inv) { const x = dis(r); if (!x) continue; const c = this.ship[x] || (this.ship[x] = { n: 0, k: 0, kg: 0 }); c.n++; if (L.inv[r.id]) { c.k++; c.kg += kg(r); } }
+for (const r of inv) { const x = dis(r); if (!x) continue; const c = this.ship[x] || (this.ship[x] = { n: 0, k: 0, kg: 0, pc: 0, val: 0 }); c.n++; if (L.inv[r.id]) { c.k++; c.kg += kg(r); c.pc += sum(L.inv[r.id].l, l => l[4]); c.val += sum(L.inv[r.id].l, l => l[6]); } }
 const age = [["Not due yet", 0], ["1–30 days late", 0], ["31–60 days late", 0], ["61–90 days late", 0], ["Over 90 days late", 0]];
 for (const r of due) { const n = r.due ? Math.floor((new Date(today) - new Date(r.due)) / 864e5) : 0; age[n <= 0 ? 0 : n <= 30 ? 1 : n <= 60 ? 2 : n <= 90 ? 3 : 4][1] += r.bal; }
 const tile = (l, v, s, c) => `<div class="card"><div class="label">${l}</div><div class="value ${c || ""}" style="font-size:19px">${v}</div><div class="split">${s || "&nbsp;"}</div></div>`;
 const per = esc($("dbPer").selectedOptions[0].textContent.toLowerCase()), tm = today.slice(0, 7), mInv = inv.filter(r => r.d.slice(0, 7) === tm);
 let h = '<div class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,185px),1fr))">' +
-tile("Sales", short(sum(iP, r => r.tot)), per + ", " + num(iP.length) + " invoices, with GST") +
-tile("Sales this month", short(sum(mInv, r => r.tot)), num(mInv.length) + " invoices") +
+tile("Sales", short(sum(iP, r => r.tot)), per + ", " + num(iP.length) + " invoices, with GST" + ($("dbPer").value === "m" ? "" : "<br>This month " + short(sum(mInv, r => r.tot)))) +
 tile("Received", short(sum(pays.filter(r => inP(r.d)), r => r.amt)), per, "c-green") +
-tile("To collect", short(sum(due, r => r.bal)), num(due.length) + " unpaid invoices" + (inv.some(r => r.bal > 0 && r.bal < 1) ? ", ignoring under ₹1" : ""), "c-amber") +
-tile("Overdue", short(sum(late, r => r.bal)), num(late.length) + " past due date", late.length ? "c-red" : "c-green") +
-tile("Open orders", short(sum(so, r => r.tot - (r.inv || 0))), num(so.length) + " orders" + (soKnown ? ", " + num(oPc) + " pcs, " + fmtKg(oKg) + (soKnown < so.length ? " so far" : "") : "")) +
-tile("Other expenses", short(sum(spend.filter(r => inP(r.d)), r => r.amt)), per + ", includes GST paid") +
-tile("Purchases", short(sum(bills.filter(r => inP(r.d)), r => r.tot)), per + ", vendor bills") +
+tile("To collect", short(sum(due, r => r.bal)), num(due.length) + " unpaid invoices" + (late.length ? '<br><b class="c-red">' + short(sum(late, r => r.bal)) + " overdue</b>, " + num(late.length) + " invoices" : "<br>Nothing overdue"), "c-amber") +
 tile("To pay vendors", short(sum(bills, r => r.bal)), num(bills.filter(r => r.bal > 0).length) + " unpaid bills", "c-amber") +
-tile("Salary and advance", short(sum(wages.filter(r => inP(r.d)), r => r.amt)), per) +
 "</div>";
 const cust = group(iP, r => r.cust, r => r.tot), owed = group(due, r => r.cust, r => r.bal);
-const box2 = (t, s, b) => `<div class="dbox"><h3>${t}</h3><div class="muted">${s}</div>${b}</div>`;
+const tot = (l, f) => short(sum(l.filter(r => inP(r.d)), f)), box2 = (t, s, b, v) => `<div class="dbox"><h3>${t}${v ? `<span class="dtot">${v}</span>` : ""}</h3><div class="muted">${s}</div>${b}</div>`;
 h += '<div class="dbox" id="dbShip" style="margin-bottom:14px"></div><div class="dgrid">' +
 box2("Invoiced and received", "By month, with GST", this.cols(months, [["Invoiced", "#257de0", by(iP, r => r.tot)], ["Received", "#f47230", by(pays.filter(r => inP(r.d)), r => r.amt)]], short)) +
 (cust.length > 1 ? box2("Sales by customer", "Invoiced, " + per, this.bars(cust, 8)) : "") +
 box2("Money to collect by age", "Unpaid balance today", this.bars(age, 5)) +
 (owed.length > 1 ? box2("Unpaid by customer", "Balance today", this.bars(owed, 8)) : "") +
-box2("Purchases by vendor", "Vendor bills, " + per, this.bars(group(bills.filter(r => inP(r.d)), r => r.ven, r => r.tot), 8)) +
-box2("Other expenses by type", "Without salary and advance, includes GST paid, " + per, this.bars(group(spend.filter(r => inP(r.d)), r => r.ac, r => r.amt), 10)) +
-box2("Salary and advance paid", "By month, from Zoho expenses", this.cols(months, [["Salary", "#257de0", by(wages.filter(r => /salar/i.test(r.ac) && inP(r.d)), r => r.amt)], ["Advance", "#f47230", by(wages.filter(r => /advance/i.test(r.ac) && inP(r.d)), r => r.amt)]], short)) +
+box2("Purchases by vendor", "Vendor bills, " + per, this.bars(group(bills.filter(r => inP(r.d)), r => r.ven, r => r.tot), 8), tot(bills, r => r.tot)) +
+box2("Other expenses by type", "Salary and advance are in All-time Overview. Includes GST paid, " + per, this.bars(group(spend.filter(r => inP(r.d)), r => r.ac, r => r.amt), 10), tot(spend, r => r.amt)) +
 box2("Bank and cash", "Balance as recorded in Zoho Books", this.table(["Account", "Balance"], (D.bank || []).map(r => [esc(r.name), fmt(r.bal)]))) +
 "</div>";
 const days = r => Math.floor((new Date(today) - new Date(r.due)) / 864e5);
-h += '<div class="dgrid">' +
-box2("Oldest overdue invoices", late.length ? "Longest late first" : "Nothing is overdue", this.table(["Invoice", "Customer", "Days late", "Balance"], late.slice().sort((x, y) => x.due < y.due ? -1 : 1).slice(0, 10).map(r => [esc(r.no), esc(r.cust), num(days(r)), fmt(r.bal)]))) +
-box2("Oldest open orders", "Ordered but not fully invoiced", this.table(["Order", "Date", "Status", "Still to invoice"], so.slice().sort((x, y) => x.d < y.d ? -1 : 1).slice(0, 10).map(r => [esc(r.no), r.d, esc(r.st.replace(/_/g, " ")), fmt(r.tot - (r.inv || 0))]))) + "</div>";
+h += '<div>' +
+box2("Oldest overdue invoices", late.length ? "Longest late first" : "Nothing is overdue", this.table(["Invoice", "Customer", "Days late", "Balance"], late.slice().sort((x, y) => x.due < y.due ? -1 : 1).slice(0, 10).map(r => [esc(r.no), esc(r.cust), num(days(r)), fmt(r.bal)]))) + "</div>";
 box.innerHTML = h; this.shipDraw(); this.list();
 },
 // Daily dispatch, with drill-up to months. Clicking a month opens its days.
@@ -717,7 +819,7 @@ shipDraw() {
 const S = this.ship, box = $("dbShip"), days = Object.keys(S).sort(), today = isoLocal(new Date()), t = n => n >= 1000 ? (n / 1000).toFixed(2) + " t" : fmtKg(n);
 if (!box) return;
 if (!days.length) { box.innerHTML = '<h3>Dispatch</h3><div class="muted">Nothing dispatched yet</div>'; return; }
-const mon = {}; for (const d of days) { const m = mon[d.slice(0, 7)] || (mon[d.slice(0, 7)] = { n: 0, k: 0, kg: 0, d: 0 }); m.n += S[d].n; m.k += S[d].k; m.kg += S[d].kg; m.d++; }
+const mon = {}; for (const d of days) { const m = mon[d.slice(0, 7)] || (mon[d.slice(0, 7)] = { n: 0, k: 0, kg: 0, d: 0, pc: 0, val: 0 }); m.n += S[d].n; m.k += S[d].k; m.kg += S[d].kg; m.pc += S[d].pc; m.val += S[d].val; m.d++; }
 const ml = Object.keys(mon).sort(), nm = m => MONTH_FULL[+m.slice(5) - 1].replace(/^./, c => c.toUpperCase()) + " " + m.slice(0, 4);
 if (this.sm === undefined) this.sm = ml.includes(today.slice(0, 7)) ? today.slice(0, 7) : ml[ml.length - 1];
 let keys, at, head, sum;
@@ -730,17 +832,19 @@ at = k => S[k] || { n: 0, k: 0, kg: 0 }; head = "Daily dispatch, " + nm(this.sm)
 keys = ml.slice(-24); at = k => mon[k]; head = "Monthly dispatch";
 sum = keys.reduce((a, k) => ({ n: a.n + mon[k].n, k: a.k + mon[k].k, kg: a.kg + mon[k].kg, d: a.d + mon[k].d }), { n: 0, k: 0, kg: 0, d: 0 });
 }
+let run = 0; const cum = {}; for (const k of keys) cum[k] = run += at(k).kg;
+const shipW = Math.max(360, Math.min(1080, box.clientWidth - 28));
 const i = ml.indexOf(this.sm), soft = keys.some(k => at(k).k < at(k).n);
-const info = t(sum.kg) + (sum.k < sum.n ? " so far, from " + num(sum.k) + " of " + num(sum.n) + " invoices. The rest are still being counted." : " from " + num(sum.n) + " invoices on " + num(sum.d) + " dispatch days") + (this.sm ? "" : " Click a month to see its days.");
+const info = t(sum.kg) + (sum.k < sum.n ? " so far, from " + num(sum.k) + " of " + num(sum.n) + " invoices. The rest are still being counted." : " from " + num(sum.n) + " invoices on " + num(sum.d) + " dispatch days.") + (this.sm ? " Click a bar to see that day\u2019s parts." : " Click a month to see its days.");
 box.innerHTML = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><h3 style="margin:0 auto 0 0">${head}</h3>` + (this.sm
-? `<button data-ship="${ml[i - 1] || ""}"${i > 0 ? "" : " disabled"} aria-label="Previous month">&#8249;</button><button data-ship="${ml[i + 1] || ""}"${i >= 0 && i < ml.length - 1 ? "" : " disabled"} aria-label="Next month">&#8250;</button><button data-ship="all">&#8593; Show months</button>`
+? `<button data-ship="${ml[i - 1] || ""}"${i > 0 ? "" : " disabled"} aria-label="Previous month">&#8249;</button><button data-ship="${ml[i + 1] || ""}"${i >= 0 && i < ml.length - 1 ? "" : " disabled"} aria-label="Next month">&#8250;</button><button data-ship="all">&#8593; Show months</button><button data-csv="1">Export CSV</button>`
 : `<button data-ship="${ml[ml.length - 1]}">&#8595; Show days</button>`) + `</div><div class="muted">${info}</div>` +
 (soft ? '<div class="dkey"><span><i style="background:#257de0"></i>Fully counted</span><span><i style="background:#b5d2f6"></i>Still counting, will grow (… = not started)</span></div>' : "") +
-this.cols(keys, [["Dispatched", "#257de0", keys.map(k => at(k).kg)]], n => n >= 1000 ? (n / 1000).toFixed(1) + " t" : fmtKg(n), {
-w: Math.max(360, Math.min(1080, box.clientWidth - 28)), soft: k => at(k).k < at(k).n, val: v => (v / 1000).toFixed(1), click: !this.sm,
-tip: k => (this.sm ? k.slice(8) + " " : "") + nm(k.slice(0, 7)) + "\n" + (at(k).n ? t(at(k).kg) + "\n" + (at(k).k < at(k).n ? num(at(k).k) + " of " + num(at(k).n) + " invoices counted" : num(at(k).n) + " invoices") : "No dispatch") });
+this.cols(keys, [[this.sm ? "Daily weight (left scale)" : "Dispatched", "#257de0", keys.map(k => at(k).kg)]], n => n >= 1000 ? (n / 1000).toFixed(1) + " t" : fmtKg(n), {
+w: shipW, line: this.sm && run > 0 ? { name: "Month so far (right scale)", v: keys.map(k => cum[k]) } : null, soft: k => at(k).k < at(k).n, val: v => (v / 1000).toFixed(1), click: !this.sm, day: !!this.sm,
+tip: k => (this.sm ? k.slice(8) + " " : "") + nm(k.slice(0, 7)) + "\n" + (at(k).n ? t(at(k).kg) + "\n" + (at(k).k < at(k).n ? num(at(k).k) + " of " + num(at(k).n) + " invoices counted" : num(at(k).n) + " invoices") + "\n" + num(at(k).pc) + " pieces, " + fmt(at(k).val) : "No dispatch") + (this.sm ? "\nMonth so far: " + t(cum[k]) : "") });
 },
-table(head, rows) { return rows.length ? '<div class="dscroll"><table><thead><tr>' + head.map(x => `<th>${x}</th>`).join("") + "</tr></thead><tbody>" + rows.map(r => "<tr>" + r.map((c, i) => `<td${i && i < r.length - 1 ? ' style="text-align:left"' : ""}>${c}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>" : '<div class="muted">Nothing to show</div>'; },
+table(head, rows) { return rows.length ? '<div class="dscroll"><table><thead><tr>' + head.map((x, i) => `<th${i && i < head.length - 1 ? ' class="l"' : ""}>${x}</th>`).join("") + "</tr></thead><tbody>" + rows.map(r => "<tr>" + r.map((c, i) => `<td${i && i < r.length - 1 ? ' style="text-align:left"' : ""}>${c}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>" : '<div class="muted">Nothing to show</div>'; },
 bars(l, n) {
 let r = l.filter(x => x[1] > 0); if (!r.length) return '<div class="muted">Nothing to show</div>';
 if (r.length > n) r = [...r.slice(0, n - 1), ["Others (" + (r.length - n + 1) + ")", r.slice(n - 1).reduce((s, x) => s + x[1], 0)]];
@@ -749,23 +853,38 @@ return r.map(x => `<div class="hb" data-tip="${esc(x[0])}\n${fmt(x[1])}"><span>$
 },
 cols(months, ser, f, o2 = {}) {
 if (!months.length || !ser.some(s => s[2].some(v => v > 0)) && !(o2.soft && months.some(o2.soft))) return '<div class="muted">Nothing to show</div>';
-const W = o2.w || 520, H = 210, l = 62, b = 24, t = o2.val ? 18 : 8, mx = Math.max(...ser.flatMap(s => s[2])) || 1000, p = Math.pow(10, Math.floor(Math.log10(mx / 4))), step = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k * 4 >= mx), top = step * 4;
-const y = v => t + (H - t - b) * (1 - Math.max(0, v) / top), g = (W - l) / months.length, w = Math.min(24, (g * .72 - 2 * (ser.length - 1)) / ser.length), nm = m => m.length > 7 ? String(+m.slice(8)) : MONTH_FULL[+m.slice(5) - 1].slice(0, 3).replace(/^./, c => c.toUpperCase());
+const L = o2.line, C2 = "#c2410c", tick = m => { const p = Math.pow(10, Math.floor(Math.log10(m / 4))); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k * 4 >= m); };
+const W = o2.w || 520, H = L ? 235 : 180, l = 62, rt = L ? 50 : 0, b = 24, t = o2.val ? 18 : 8, step = tick(Math.max(...ser.flatMap(s => s[2])) || 1000), top = step * 4;
+const y = v => t + (H - t - b) * (1 - Math.max(0, v) / top), g = (W - l - rt) / months.length, w = Math.min(24, (g * .72 - 2 * (ser.length - 1)) / ser.length), nm = m => m.length > 7 ? String(+m.slice(8)) : MONTH_FULL[+m.slice(5) - 1].slice(0, 3).replace(/^./, c => c.toUpperCase());
 let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ser.map(s => s[0]).join(" and ")}, ${months[0]} to ${months[months.length - 1]}">`;
-for (let i = 0; i <= 4; i++) o += `<line x1="${l}" x2="${W}" y1="${y(i * step)}" y2="${y(i * step)}" stroke="${i ? "#eef0f3" : "#cbd0d8"}"/><text x="${l - 6}" y="${y(i * step) + 4}" text-anchor="end">${i ? f(i * step) : 0}</text>`;
+for (let i = 0; i <= 4; i++) o += `<line x1="${l}" x2="${W - rt}" y1="${y(i * step)}" y2="${y(i * step)}" stroke="${i ? "#eef0f3" : "#cbd0d8"}"/><text x="${l - 6}" y="${y(i * step) + 4}" text-anchor="end">${i ? f(i * step) : 0}</text>`;
 months.forEach((m, i) => {
 const x0 = l + i * g, full = w * ser.length + 2 * (ser.length - 1);
-o += `<g data-tip="${o2.tip ? o2.tip(m) : nm(m) + " " + m.slice(0, 4) + ser.map(s => "\n" + s[0] + ": " + f(s[2][i])).join("")}"${o2.click ? ` data-ship="${m}" style="cursor:pointer"` : ""}><rect class="hit" x="${x0}" y="${t}" width="${g}" height="${H - t - b}"/>`;
-ser.forEach((s, k) => { const v = s[2][i], hh = y(0) - y(v), x = x0 + (g - full) / 2 + k * (w + 2), r = Math.min(4, hh, w / 2); if (!(hh > 0) && o2.soft && o2.soft(m)) o += `<text x="${x + w / 2}" y="${y(0) - 5}" text-anchor="middle">…</text>`; if (hh > 0 && o2.val && g > 24) o += `<text x="${x + w / 2}" y="${y(v) - 4}" text-anchor="middle">${o2.val(v)}</text>`; if (hh > 0) o += `<path fill="${o2.soft && o2.soft(m) ? "#b5d2f6" : s[1]}" d="M${x},${y(0)}V${y(v) + r}q0,${-r} ${r},${-r}H${x + w - r}q${r},0 ${r},${r}V${y(0)}Z"/>`; });
+o += `<g data-tip="${o2.tip ? o2.tip(m) : nm(m) + " " + m.slice(0, 4) + ser.map(s => "\n" + s[0] + ": " + f(s[2][i])).join("")}"${o2.click ? ` data-ship="${m}" style="cursor:pointer"` : o2.day && ser[0][2][i] > 0 ? ` data-day="${m}" style="cursor:pointer"` : ""}><rect class="hit" x="${x0}" y="${t}" width="${g}" height="${H - t - b}"/>`;
+ser.forEach((s, k) => { const v = s[2][i], hh = y(0) - y(v), x = x0 + (g - full) / 2 + k * (w + 2), r = Math.min(4, hh, w / 2); if (!(hh > 0) && o2.soft && o2.soft(m)) o += `<text x="${x + w / 2}" y="${y(0) - 5}" text-anchor="middle">…</text>`; if (hh > 0 && o2.val && !L && g > 24) o += `<text x="${x + w / 2}" y="${y(v) - 4}" text-anchor="middle">${o2.val(v)}</text>`; if (hh > 0) o += `<path fill="${o2.soft && o2.soft(m) ? "#b5d2f6" : s[1]}" d="M${x},${y(0)}V${y(v) + r}q0,${-r} ${r},${-r}H${x + w - r}q${r},0 ${r},${r}V${y(0)}Z"/>`; });
 if (g > 22 || i % 2 === 0) o += `<text x="${x0 + g / 2}" y="${H - 8}" text-anchor="middle">${nm(m)}</text>`;
 o += "</g>";
 });
-return (ser.length > 1 ? '<div class="dkey">' + ser.map(s => `<span><i style="background:${s[1]}"></i>${s[0]}</span>`).join("") + "</div>" : "") + o + "</svg>";
+// Running total on its own right-hand scale, drawn over the bars.
+if (L) {
+const s2 = tick(L.v[L.v.length - 1]), Y = v => t + (H - t - b) * (1 - v / (s2 * 4)), X = i => l + (i + .5) * g, n = L.v.length - 1, T = v => (v / 1000).toFixed(s2 < 1000 ? 1 : 0) + " t";
+for (let i = 0; i <= 4; i++) o += `<text x="${W - rt + 6}" y="${Y(i * s2) + 4}" style="fill:${C2}">${i ? T(i * s2) : 0}</text>`;
+o += `<g class="run" style="pointer-events:none"><path d="M${L.v.map((v, i) => X(i) + "," + Y(v)).join("L")}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".8"/><path d="M${L.v.map((v, i) => X(i) + "," + Y(v)).join("L")}" fill="none" stroke="${C2}" stroke-width="2.2" stroke-linejoin="round"/>` +
+L.v.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${i === n ? 4.5 : g > 24 ? 3 : 2}" fill="${C2}" stroke="#fff" stroke-width="1.2"/>`).join("") +
+`<text x="${X(n) + 4}" y="${Y(L.v[n]) - 10}" text-anchor="end" style="fill:${C2};font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px">${(L.v[n] / 1000).toFixed(1)} t</text></g>`;
+}
+if (L && o2.val && g > 24) L.v.forEach((_, i) => {
+const v = ser[0][2][i]; if (!(v > 0) || o2.val(v) === "0.0") return;
+const a = y(v) - 5, n = L.v.length - 1, s2 = tick(L.v[n]), Y = q => t + (H - t - b) * (1 - q / (s2 * 4)), mid = Y(L.v[i]), hi = Math.min(mid, (mid + Y(L.v[Math.min(n, i + 1)])) / 2), lo = Math.max(mid, (mid + Y(L.v[Math.max(0, i - 1)])) / 2);
+o += `<text class="bv" x="${l + (i + .5) * g}" y="${a - 12 < lo + 4 && a > hi - 5 ? hi - 7 : a}" text-anchor="middle" style="pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px">${o2.val(v)}</text>`;
+});
+const key = ser.map(s => `<span><i style="background:${s[1]}"></i>${s[0]}</span>`).join("") + (L ? `<span><i style="background:${C2};height:3px;width:16px;vertical-align:middle"></i>${L.name}</span>` : "");
+return (ser.length > 1 || L ? '<div class="dkey">' + key + "</div>" : "") + o + "</svg>";
 },
 rowsNow() { const k = $("dbSet").value, q = $("dbQ").value.trim().toLowerCase(), c = D_SETS[k][1]; return [c, (this.d[k] || []).filter(r => !q || c.some(x => String(r[x[0]] ?? "").toLowerCase().includes(q)))]; },
 list() {
 const [c, l] = this.rowsNow();
-$("dbHead").innerHTML = "<tr>" + c.map(x => `<th>${x[1]}</th>`).join("") + "</tr>";
+$("dbHead").innerHTML = "<tr>" + c.map(x => `<th${x[2] ? "" : ' class="l"'}>${x[1]}</th>`).join("") + "</tr>";
 $("dbRows").innerHTML = l.slice(0, 50).map(r => "<tr>" + c.map((x, i) => `<td${x[2] || !i ? "" : ' style="text-align:left"'}>${x[2] ? fmt2(r[x[0]] || 0).slice(/wt/.test(x[0]) ? 1 : 0) : esc(r[x[0]] ?? "")}</td>`).join("") + "</tr>").join("") || `<tr><td colspan="${c.length}">Nothing found</td></tr>`;
 $("dbCnt").textContent = num(l.length) + " entries" + (l.length > 50 ? ", first 50 shown. Export CSV gives all." : "");
 }
@@ -773,22 +892,29 @@ $("dbCnt").textContent = num(l.length) + " entries" + (l.length > 50 ? ", first 
 $("dbPer").addEventListener("change", () => DASH.draw());
 $("dbNow").addEventListener("click", () => DASH.refresh(true));
 $("dbBody").addEventListener("click", e => {
+const dy = e.target.closest("[data-day]");
+if (dy) { $("dashTip").style.display = "none"; showTab("disp"); $("dDay").value = dy.dataset.day; $("dLoad").click(); return; }
+if (e.target.closest("[data-csv]")) {
+const m = DASH.sm; let r = 0;
+return downloadCsv("dispatch-" + m, [["Date", "Invoices", "Counted", "Pieces", "Weight kg", "Month so far kg", "Value"], ...Object.keys(DASH.ship).filter(d => d.slice(0, 7) === m).sort().map(d => { const x = DASH.ship[d]; r += x.kg; return [d, x.n, x.k, x.pc, x.kg.toFixed(1), r.toFixed(1), x.val.toFixed(2)]; })].map(a => a.map(csvCell).join(",")).join("\r\n"), "Dispatch " + m);
+}
 const b = e.target.closest("[data-ship]"); if (!b || b.disabled || !b.dataset.ship) return;
 DASH.sm = b.dataset.ship === "all" ? null : b.dataset.ship; $("dashTip").style.display = "none"; DASH.shipDraw();
 });
+$("dToDash").addEventListener("click", () => { DASH.sm = $("dDay").value.slice(0, 7) || undefined; showTab("dash"); DASH.open(); });
 $("dbSet").addEventListener("change", () => DASH.list());
 $("dbQ").addEventListener("input", later(() => DASH.list()));
 $("dbCsv").addEventListener("click", () => {
 const [c, l] = DASH.rowsNow();
 downloadCsv($("dbSet").value, [c.map(x => x[1]), ...l.map(r => c.map(x => r[x[0]] ?? ""))].map(r => r.map(csvCell).join(",")).join("\r\n"), D_SETS[$("dbSet").value][0]);
 });
-$("dashView").addEventListener("mousemove", e => {
+for (const v of ["dashView", "partView"]) $(v).addEventListener("mousemove", e => {
 const g = e.target.closest("[data-tip]"), t = $("dashTip");
 if (!g) { t.style.display = "none"; return; }
 t.textContent = g.dataset.tip; t.style.display = "block";
 t.style.left = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8) + "px"; t.style.top = Math.max(8, e.clientY - t.offsetHeight - 10) + "px";
 });
-$("dashView").addEventListener("mouseleave", () => { $("dashTip").style.display = "none"; });
+for (const v of ["dashView", "partView"]) $(v).addEventListener("mouseleave", () => { $("dashTip").style.display = "none"; });
 // ---------- Google Drive copy ----------
 const driveName = p => p.disp ? "dispatch-" + p.from + "-" + p.to : "stock";
 const ENTRY_KEY = /^(payroll_(due|actual|ded)_.+|payroll_cut_day|emp_status|partner_ledger)$/;
@@ -868,7 +994,7 @@ this.devices();
 },
 async devices() {
 try {
-const d = (await this.call({ action: "list" })).devices;
+const d = (await this.call({ action: "list" })).devices.filter(x => !WORK_FILE.test(x.name));
 $("gdFrom").innerHTML = d.length ? d.map(x => '<option value="' + esc(x.name) + '">' + esc(x.name) + " — " + whenTxt(x.t) + "</option>").join("") : "<option value=''>No device copies yet</option>";
 } catch (e) {}
 },
@@ -1148,8 +1274,13 @@ html += `<tr class="total-row"><td>TOTAL (${list.length} employees)</td>
 <td>${fmt(tS + tA)}</td><td></td><td></td></tr>`;
 $("tbody").innerHTML = html;
 $("cSal").textContent = fmt(tS); $("cAdv").textContent = fmt(tA);
+const byM = { salary: {}, advance: {} };
+for (const r of filtered()) { const m = String(r.date).slice(0, 7), o = byM[r.type === "salary" ? "salary" : "advance"]; o[m] = (o[m] || 0) + r.amount; }
+const all = [...new Set([...Object.keys(byM.salary), ...Object.keys(byM.advance)])].filter(m => /^\d{4}-\d\d$/.test(m)).sort(), mm = all.slice(-18);
+$("ovSub").textContent = "By date paid" + (all.length > 18 ? ", last 18 months" : "") + (list.length === 1 ? ", " + list[0].name : "");
+$("ovChart").innerHTML = DASH.cols(mm, [["Salary", "#257de0", mm.map(m => byM.salary[m] || 0)], ["Advance (net)", "#f47230", mm.map(m => byM.advance[m] || 0)]], short, { w: Math.max(360, Math.min(1080, $("ovChart").clientWidth || 1000)) });
 $("cSalSplit").innerHTML = splitTxt(tSS); $("cAdvSplit").innerHTML = splitTxt(tAS2);
-$("cTot").textContent = fmt(tS + tA); $("cEmp").textContent = list.length;
+$("cEmp").textContent = num(list.length) + " employees";
 $("tbody").querySelectorAll("button.view-btn").forEach(b =>
 b.addEventListener("click", e => { e.stopPropagation(); openDetail(b.dataset.n); }));
 $("tbody").querySelectorAll("tr.emp").forEach(tr =>
@@ -1176,9 +1307,9 @@ $("panelStats").innerHTML = `
 <div class="pstat">Salary <b class="c-blue">${fmt2(sal)}</b></div>
 <div class="pstat">Advance (net) <b class="c-amber">${fmt2(adv)}</b></div>
 <div class="pstat">Total <b class="c-green">${fmt2(sal + adv)}</b></div>
-<div class="pstat">💵 Cash <b>${fmt2(ms.cash || 0)}</b></div>
-<div class="pstat">🏦 Online <b>${fmt2(ms.online || 0)}</b></div>
-${ms.other ? `<div class="pstat">👤 Partner a/c <b>${fmt2(ms.other)}</b></div>` : ""}
+<div class="pstat">Cash <b>${fmt2(ms.cash || 0)}</b></div>
+<div class="pstat">Bank <b>${fmt2(ms.online || 0)}</b></div>
+${ms.other ? `<div class="pstat">Partner a/c <b>${fmt2(ms.other)}</b></div>` : ""}
 <div class="pstat">Entries <b>${all.length}</b></div>
 <div class="pstat">First <b>${dates[0] || "—"}</b></div>
 <div class="pstat">Last <b>${dates[dates.length - 1] || "—"}</b></div>`;
@@ -1198,7 +1329,7 @@ html += `<tr>
 <td style="text-align:left"><span class="badge ${it.type === "salary" ? "sal" : "adv"}">${it.type}</span></td>
 <td class="wrap">${esc(it.desc || "—")}</td>
 <td style="text-align:left">${esc(it.paidThrough || "—")}</td>
-<td style="text-align:center">${it.receipt ? "📎" : ""}</td>
+<td style="text-align:center">${it.receipt ? "Yes" : ""}</td>
 <td class="${it.amount < 0 ? "neg" : ""}"><b>${fmt2(it.amount)}</b></td>
 <td>${fmt2(runMap.get(it))}</td></tr>`;
 }
@@ -1224,58 +1355,102 @@ a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(lines.join("\n"));
 a.download = pEmp.replace(/[^\w]+/g, "_") + "_salary_advance.csv";
 a.click();
 });
-const PART = {
-Ganesh: { id: "2826739000000032366" },
-Sagar:  { id: "2826739000000032360" }
-};
+const PEOPLE = ["Ganesh", "Sagar"];
 let partLoaded = false;
 function getLedger() { try { return JSON.parse(localStorage.getItem("partner_ledger") || "[]"); } catch { return []; } }
 function saveLedger(l) { putLocal("partner_ledger", JSON.stringify(l)); }
-function renderLedger() {
-const led = getLedger().sort((a, b) => b.date.localeCompare(a.date));
-const t = { Ganesh: { inv: 0, wd: 0 }, Sagar: { inv: 0, wd: 0 } };
-let html = "";
-led.forEach((e, i) => {
-if (t[e.partner]) t[e.partner][e.type === "investment" ? "inv" : "wd"] += e.amount;
-html += `<tr>
-<td style="text-align:left">${e.date}</td>
-<td style="text-align:left">${esc(e.partner)}</td>
-<td style="text-align:left"><span class="badge ${e.type === "investment" ? "sal" : "adv"}">${e.type}</span></td>
-<td style="text-align:left;white-space:normal">${esc(e.note || "—")}</td>
-<td><b>${fmt(e.amount)}</b></td>
-<td><button class="view-btn" data-i="${i}" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">Delete</button></td></tr>`;
-});
-if (!led.length) html = `<tr><td colspan="6" style="text-align:center;color:#9ca3af">No entries yet — add investments and withdrawals above</td></tr>`;
-$("ptBody").innerHTML = html;
-$("ptBody").querySelectorAll("button[data-i]").forEach(b => b.addEventListener("click", () => {
-const led2 = getLedger().sort((a, b) => b.date.localeCompare(a.date));
-if (!confirm(`Delete this entry? ${led2[b.dataset.i].partner} ${led2[b.dataset.i].type} ${fmt(led2[b.dataset.i].amount)}`)) return;
-led2.splice(b.dataset.i, 1); saveLedger(led2); renderLedger();
-}));
-const gNet = t.Ganesh.wd - t.Ganesh.inv, sNet = t.Sagar.wd - t.Sagar.inv;
-const d = gNet - sNet;
-$("ptSummary").innerHTML = `
-<div class="card"><div class="label">Ganesh — invested / withdrawn</div><div class="value" style="font-size:14px"><span class="c-green">${fmt(t.Ganesh.inv)}</span> / <span class="c-red">${fmt(t.Ganesh.wd)}</span></div><div class="split">net taken: ${fmt(gNet)}</div></div>
-<div class="card"><div class="label">Sagar — invested / withdrawn</div><div class="value" style="font-size:14px"><span class="c-green">${fmt(t.Sagar.inv)}</span> / <span class="c-red">${fmt(t.Sagar.wd)}</span></div><div class="split">net taken: ${fmt(sNet)}</div></div>
-<div class="card"><div class="label">50-50 check (tool ledger)</div><div class="value ${d === 0 ? "c-green" : "c-red"}" style="font-size:14px">${d === 0 ? "✓ Equal" : (d > 0 ? "Ganesh ahead by " + fmt(d) : "Sagar ahead by " + fmt(-d))}</div>
-<div class="split">${d === 0 ? "both partners are even" : (d > 0 ? "to equalize: Sagar withdraws " + fmt(d) + " more, or Ganesh invests " + fmt(d) : "to equalize: Ganesh withdraws " + fmt(-d) + " more, or Sagar invests " + fmt(-d))}</div></div>`;
+// One list of everything between the partners and the business. In Zoho Books each
+// partner is an equity account: money put in raises the balance, withdrawals lower it.
+const KINDS = { exp: "Business expense paid", bill: "Vendor bill paid", dep: "Money deposited", wd: "Withdrawal", typed: "Typed in this app" };
+const PARTNERS = {
+pw: null, at: 0, tried: 0, busy: false, err: "",
+async open() {
+this.draw();
+if (!this.pw) { const g = await SAVED.get("pw"); if (g && !this.pw) { this.pw = g.v; this.at = g.t; this.draw(); } }
+await DASH.saved(); this.draw(); DASH.refresh();
+if (Date.now() - Math.max(this.at, this.tried) > 30 * 60000) this.load();
+},
+async load() {
+if (this.busy) return;
+this.busy = true; this.tried = Date.now(); this.err = ""; this.msg();
+try {
+const r = await fetch(apiUrl({ pw: 1 }), { headers: { "x-app-key": window.CFG.key } });
+if (!r.ok && r.status !== 500) throw new Error("Data service returned " + r.status);
+const d = await r.json();
+if (d.error) throw new Error(d.error);
+this.pw = d.rows || []; this.at = Date.now(); SAVED.set("pw", this.pw);
+} catch (e) { this.err = e.message; }
+this.busy = false; this.draw();
+},
+msg() {
+$("pwMsg").textContent = this.busy ? "Reading withdrawals from Zoho Books…" : this.err ? "Zoho Books did not answer: " + this.err + (this.pw ? " Showing withdrawals read " + whenTxt(this.at) + "." : " Withdrawals are missing below.") : this.at ? "Withdrawals read " + whenTxt(this.at) : "";
+},
+range() {
+const v = $("ptPer").value, n = new Date(), fy = n.getMonth() >= 3 ? n.getFullYear() : n.getFullYear() - 1;
+return v === "fy" ? [fy + "-04-01", (fy + 1) + "-03-31"] : v === "lfy" ? [(fy - 1) + "-04-01", fy + "-03-31"] : v === "m" ? monthBounds(isoLocal(n).slice(0, 7)) : v === "c" ? [$("pwFrom").value || "0000", $("pwTo").value || "9999"] : ["0000", "9999"];
+},
+all() {
+const l = [], seen = {};
+const put = (p, d, amt) => { const k = p + d + Math.round(amt * 100); seen[k] = (seen[k] || 0) + 1; };
+for (const z of window.EMB_PART || []) { l.push({ d: z.date, p: z.p, k: "exp", t: [z.head, z.desc].filter(Boolean).join(" · "), amt: z.amt, in: true }); put(z.p, z.date, z.amt); }
+for (const v of DASH.d.vendorpayments || []) if (PEOPLE.includes(v.via)) { l.push({ d: v.d, p: v.via, k: "bill", t: [v.ven, v.mode].filter(Boolean).join(" · "), amt: v.amt, in: true }); put(v.via, v.d, v.amt); }
+for (const e of this.pw || []) {
+const wd = e.kind === "withdrawal", k = e.p + e.date + Math.round((e.amt || 0) * 100);
+if (!wd && seen[k]) { seen[k]--; continue; }       // the same payment is already listed above
+l.push({ d: e.date, p: e.p, k: wd ? "wd" : "dep", t: [e.src, e.desc, e.via].filter(Boolean).join(" · "), amt: e.amt || 0, in: !wd });
 }
-function loadPartners() {
-const gb = window.EMB_BAL.g, sb = window.EMB_BAL.s;
-$("gBal").textContent = fmt(gb); $("sBal").textContent = fmt(sb);
-const d = gb - sb;
-$("gsDiff").textContent = (d >= 0 ? "+" : "\u2212") + fmt(Math.abs(d));
-$("gsDiff").className = "value " + (Math.abs(d) < 1 ? "c-green" : "c-red");
-$("gsHint").textContent = (Math.abs(d) < 1 ? "accounts are equal" : (d > 0 ? "Ganesh's account is higher" : "Sagar's account is higher") + " \u2014 for 50-50, both should match");
-const spent = { Ganesh: 0, Sagar: 0 };
-const zrows = (window.EMB_PART || []).slice();
-for (const z of zrows) spent[z.p] = (spent[z.p] || 0) + z.amt;
-$("gSpent").textContent = fmt(spent.Ganesh); $("sSpent").textContent = fmt(spent.Sagar);
-zrows.sort((a, b) => b.date.localeCompare(a.date));
-$("ptZBody").innerHTML = zrows.length ? zrows.map(z => `<tr><td style="text-align:left">${z.date}</td><td style="text-align:left">${esc(z.p)}</td><td style="text-align:left">${esc(z.head)}</td><td style="text-align:left;white-space:normal">${esc(z.desc)}</td><td><b>${fmt(z.amt)}</b></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:#9ca3af">No expenses paid through partner accounts</td></tr>`;
-partLoaded = true;
+getLedger().forEach((e, i) => l.push({ d: e.date, p: e.partner, k: "typed", t: e.note || "", amt: e.amount, in: e.type === "investment", i: i }));
+return l.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+},
+draw() {
+if (curTab !== "part") return;
+const [a, z] = this.range(), every = this.all(), l = every.filter(e => e.d >= a && e.d <= z), whole = $("ptPer").value === "all";
+$("ptDates").style.display = $("ptPer").value === "c" ? "" : "none";
+const S = (f, p) => l.reduce((s, e) => s + (e.p === p && f(e) ? e.amt : 0), 0), typed = p => every.reduce((s, e) => s + (e.p === p && e.k === "typed" ? (e.in ? e.amt : -e.amt) : 0), 0);
+const zb = { Ganesh: Number(window.EMB_BAL.g) || 0, Sagar: Number(window.EMB_BAL.s) || 0 }, bal = p => zb[p] + typed(p);
+const g = bal("Ganesh"), s = bal("Sagar"), d = Math.round((g - s) * 100) / 100, hi = d > 0 ? "Ganesh" : "Sagar", lo = d > 0 ? "Sagar" : "Ganesh", gap = Math.abs(d);
+const sg = n => (n < 0 ? "−" : "") + fmt(Math.abs(n)).replace(/^-/, "");
+const card = (t, v, c, x) => `<div class="card"><div class="label">${t}</div><div class="value ${c}" style="font-size:19px">${v}</div><div class="split" style="font-size:11.5px">${x}</div></div>`;
+const meaning = p => (Math.abs(bal(p)) < 1 ? "nothing owed either way" : bal(p) > 0 ? "the business owes " + p : p + " owes the business") + (typed(p) ? "<br>Zoho " + sg(zb[p]) + ", typed here " + sg(typed(p)) : "");
+$("ptTop").innerHTML = !dataReady ? '<div class="muted">Loading from Zoho Books…</div>' :
+card("Ganesh, balance today", sg(g), g < 0 ? "c-red" : "c-green", meaning("Ganesh")) + card("Sagar, balance today", sg(s), s < 0 ? "c-red" : "c-green", meaning("Sagar")) +
+card("To make both equal", gap < 1 ? "✓ Equal" : fmt(gap), gap < 1 ? "c-green" : "c-amber", gap < 1 ? "50-50 is right" : `${hi} takes out ${fmt(gap)}, or ${lo} puts in ${fmt(gap)}, or ${lo} pays ${hi} ${fmt(gap / 2)} directly`);
+// put in against taken out
+const kinds = ["exp", "bill", "dep"], tin = p => S(e => e.in && e.k !== "typed", p), out = p => S(e => e.k === "wd", p), noBills = !DASH.d.vendorpayments;
+const row = (t, f, c) => { const x = f("Ganesh"), y = f("Sagar"); return `<tr class="${c || ""}"><td>${t}</td><td>${sg(x)}</td><td>${sg(y)}</td><td>${Math.abs(x - y) < .5 ? "Same" : (x > y ? "Ganesh " : "Sagar ") + fmt(Math.abs(x - y))}</td></tr>`; };
+let h = '<div class="dscroll"><table class="cmp"><thead><tr><th></th><th>Ganesh</th><th>Sagar</th><th>Higher by</th></tr></thead><tbody>';
+for (const k of kinds) if (k !== "dep" || l.some(e => e.k === "dep")) h += k === "bill" && noBills ? '<tr><td>Vendor bills paid</td><td colspan="3" style="text-align:left" class="muted">Connect this device on the Google Drive copy screen to see these</td></tr>' : row({ exp: "Business expenses paid", bill: "Vendor bills paid", dep: "Money deposited" }[k], p => S(e => e.k === k, p));
+h += row("Total put in", tin, "sum");
+h += this.pw ? row("Total taken out", out, "sum") + row("Put in less taken out", p => tin(p) - out(p), "sum") : '<tr class="sum"><td>Total taken out</td><td colspan="3" style="text-align:left" class="muted">Not read from Zoho yet</td></tr>';
+const rest = p => zb[p] - (tin(p) - out(p));
+if (whole && this.pw && !noBills && dataReady) { if (PEOPLE.some(p => Math.abs(rest(p)) >= 1)) h += row("Other entries in Zoho", rest); h += row("Balance in Zoho today", p => zb[p], "sum"); }
+if (l.some(e => e.k === "typed")) h += row("Typed in this app, not in Zoho", p => S(e => e.k === "typed" && e.in, p) - S(e => e.k === "typed" && !e.in, p));
+$("ptCmp").innerHTML = h + "</tbody></table></div>";
+$("ptCmpSub").textContent = whole ? "All dates, from Zoho Books" : $("ptPer").value === "c" ? "For the dates chosen" : $("ptPer").selectedOptions[0].textContent;
+// withdrawals by month
+const w = l.filter(e => e.k === "wd"), by = p => { const o = {}; for (const e of w) if (e.p === p) o[e.d.slice(0, 7)] = (o[e.d.slice(0, 7)] || 0) + e.amt; return o; }, G = by("Ganesh"), Y = by("Sagar"), ms = [];
+const first = w.length ? w[w.length - 1].d.slice(0, 7) : "", last = w.length ? w[0].d.slice(0, 7) : "";
+if (first) for (let [y, m] = first.split("-").map(Number); ms.length < 120;) { const k = y + "-" + String(m).padStart(2, "0"); ms.push(k); if (k >= last) break; if (++m > 12) { m = 1; y++; } }
+const mm = ms.slice(-14);
+$("ptChartSub").textContent = w.length ? num(w.length) + " withdrawals" + (ms.length > 14 ? ", last 14 months shown" : "") : "";
+$("ptChart").innerHTML = this.pw ? DASH.cols(mm, [["Ganesh", "#257de0", mm.map(k => G[k] || 0)], ["Sagar", "#f47230", mm.map(k => Y[k] || 0)]], short) : '<div class="muted">Not read from Zoho yet</div>';
+this.rows = l; this.list(); this.msg();
+},
+shown() {
+const who = $("ptWho").value, k = $("ptKind").value, q = $("ptQ").value.trim().toLowerCase().replace(/,/g, "");
+return (this.rows || []).filter(e => (!who || e.p === who) && (!k || e.k === k) && (!q || (e.t + " " + e.d + " " + e.p + " " + KINDS[e.k] + " " + e.amt).toLowerCase().replace(/,/g, "").includes(q)));
+},
+list(more) {
+const l = this.shown(), n = more ? l.length : 100, tin = l.reduce((s, e) => s + (e.in ? e.amt : 0), 0), out = l.reduce((s, e) => s + (e.in ? 0 : e.amt), 0);
+$("ptCnt").textContent = num(l.length) + " entries";
+$("ptBody").innerHTML = !l.length ? '<tr><td colspan="7" style="text-align:center;color:#6b7280">Nothing here for these choices</td></tr>' :
+`<tr class="total-row"><td>TOTAL (${num(l.length)})</td><td></td><td></td><td></td><td>${fmt2(tin)}</td><td>${fmt2(out)}</td><td></td></tr>` +
+l.slice(0, n).map(e => `<tr><td>${esc(e.d)}</td><td style="text-align:left">${esc(e.p)}</td><td style="text-align:left">${KINDS[e.k]}</td><td style="text-align:left;white-space:normal">${esc(e.t || "—")}</td><td>${e.in ? fmt2(e.amt) : ""}</td><td class="${e.in ? "" : "c-red"}">${e.in ? "" : fmt2(e.amt)}</td><td>${e.k === "typed" ? `<button class="view-btn" data-i="${e.i}" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">Delete</button>` : ""}</td></tr>`).join("");
+$("ptMore").style.display = l.length > n ? "" : "none"; $("ptMore").textContent = "Show all " + num(l.length);
 }
-$("ptDate").value = new Date().toISOString().slice(0, 10);
+};
+function loadPartners() { partLoaded = true; PARTNERS.draw(); }
+$("ptDate").value = isoLocal(new Date());
 $("ptAdd").addEventListener("click", () => {
 const amt = parseFloat($("ptAmt").value);
 if (!amt || amt <= 0) return alert("Enter a valid amount");
@@ -1284,7 +1459,23 @@ const led = getLedger();
 led.push({ partner: $("ptPartner").value, type: $("ptType").value, amount: amt, date: $("ptDate").value, note: $("ptNote").value.trim() });
 saveLedger(led);
 $("ptAmt").value = ""; $("ptNote").value = "";
-renderLedger();
+PARTNERS.draw();
+});
+$("ptBody").addEventListener("click", e => {
+const b = e.target.closest("button[data-i]"); if (!b) return;
+const led = getLedger(), x = led[b.dataset.i];
+if (!x || !confirm(`Delete this entry? ${x.partner} ${x.type} ${fmt(x.amount)}`)) return;
+led.splice(b.dataset.i, 1); saveLedger(led); PARTNERS.draw();
+});
+$("ptMore").addEventListener("click", () => PARTNERS.list(true));
+$("ptPdf").addEventListener("click", () => { if (!PARTNERS.shown().length) return alert("Nothing to print"); PARTNERS.list(true); printReport("ptBody", "Partner entries"); });
+$("ptPer").addEventListener("change", () => PARTNERS.draw());
+for (const id of ["pwFrom", "pwTo"]) $(id).addEventListener("change", () => PARTNERS.draw());
+for (const id of ["ptWho", "ptKind"]) $(id).addEventListener("change", () => PARTNERS.list());
+$("ptQ").addEventListener("input", later(() => PARTNERS.list()));
+$("ptCsv").addEventListener("click", () => {
+const l = PARTNERS.shown(); if (!l.length) return alert("Nothing to export");
+downloadCsv("partner-entries", [["Date", "Partner", "Kind", "Details", "Put in", "Taken out"], ...l.map(e => [e.d, e.p, KINDS[e.k], e.t, e.in ? e.amt : "", e.in ? "" : e.amt])].map(r => r.map(csvCell).join(",")).join("\r\n"), "Partner entries");
 });
 // ---- CSV export: works off whatever the table is showing, filters included ----
 function csvCell(v) {
@@ -1298,8 +1489,8 @@ function tableToCsv(table) {
 const lines = [];
 for (const tr of table.querySelectorAll("tr")) {
 const cells = [...tr.children].map(td => {
-const inp = td.querySelector("input");
-return csvCell(inp ? inp.value : td.innerText);
+const inp = td.querySelector("input,select");
+return csvCell(td.dataset.txt !== undefined ? td.dataset.txt : inp ? (inp.selectedOptions ? inp.selectedOptions[0].text : inp.value) : td.innerText);
 });
 if (cells.some(c => c !== "")) lines.push(cells.join(","));
 }
@@ -1322,7 +1513,9 @@ function printReport(tbodyId, title) {
 const body = document.getElementById(tbodyId);
 const table = body && body.closest("table");
 if (!table) return;
-const clone = table.cloneNode(true);
+const clone = table.cloneNode(true), sel = table.querySelectorAll("select");
+clone.querySelectorAll("select").forEach((x, i) => { const td = x.closest("td"); if (td && sel[i]) td.textContent = sel[i].selectedOptions[0].text; });
+clone.querySelectorAll("td[data-txt]").forEach(td => { td.textContent = td.dataset.txt; td.style.whiteSpace = "normal"; });
 // editable cells print as their typed value; action buttons are dropped
 clone.querySelectorAll("input").forEach(i => { const td = i.closest("td"); if (td) td.textContent = i.value || ""; });
 clone.querySelectorAll("button").forEach(b2 => { const td = b2.closest("td"); if (td) td.textContent = b2.textContent.trim(); });
@@ -1473,11 +1666,11 @@ msg.textContent = dispRows.length + " dispatch line" + (dispRows.length === 1 ? 
 function renderDispatch(mode, from, to) {
 let tkg = 0, tpc = 0, tval = 0;
 for (const r of dispRows) { tkg += lineKg(r); tpc += r.q || 0; tval += r.amt || 0; }
-$("dKg").textContent = fmtKg(tkg); $("dPc").textContent = num(tpc); $("dVal").textContent = fmt(tval);
+$("dKg").textContent = fmtKg(tkg); $("dPc").textContent = num(tpc) + " pieces · value " + fmt(tval);
 let h = "";
 if (mode === "day") {
 $("dTitle").textContent = "Dispatched on " + from;
-$("dHead").innerHTML = `<tr><th>Invoice</th><th>Inv. date</th><th>PO</th><th>Part</th><th>Name</th><th>Pattern</th><th>Material</th><th>Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr>`;
+$("dHead").innerHTML = `<tr><th>Invoice</th><th>Inv. date</th><th class="l">PO</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th class="l">Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr>`;
 const sorted = dispRows.slice().sort((a, b) => String(a.inv).localeCompare(String(b.inv)));
 for (const r of sorted) {
 const idc = (r.idate && r.idate !== r.date) ? `<td style="color:#b45309">${esc(r.idate)}</td>` : `<td class="muted">${esc(r.idate || r.date)}</td>`;
@@ -1528,48 +1721,6 @@ const m = $("dMode").value === "month";
 $("dDayBox").style.display = m ? "none" : "";
 $("dMonBox").style.display = m ? "" : "none";
 });
-let pwRows = null;
-async function loadPartnerWithdrawals() {
-const msg = $("pwMsg");
-msg.textContent = "Loading from Zoho Books...";
-try {
-const t0 = Date.now();
-const r = await fetch(apiUrl({ pw: 1 }), { headers: { "x-app-key": window.CFG.key } });
-if (!r.ok && r.status !== 500) throw new Error("Data service returned " + r.status);
-const d = await r.json();
-if (d.error) throw new Error(d.error);
-pwRows = d.rows || [];
-msg.dataset.secs = ((Date.now() - t0) / 1000).toFixed(1);
-renderWithdrawals();
-} catch (e) { msg.textContent = "Could not load: " + e.message; }
-}
-function renderWithdrawals() {
-const msg = $("pwMsg");
-if (!pwRows) return;
-const from = $("pwFrom").value, to = $("pwTo").value;
-const rows = pwRows.filter(e => (!from || e.date >= from) && (!to || e.date <= to));
-const t = { Ganesh: 0, Sagar: 0 };
-let h = "";
-for (const e of rows) {
-const wd = e.kind === "withdrawal";
-if (wd && t[e.p] !== undefined) t[e.p] += e.amt || 0;
-h += `<tr><td>${esc(e.date)}</td><td style="text-align:left">${esc(e.p)}</td>` +
-`<td><span class="${wd ? "c-red" : "c-green"}">${wd ? "Withdrawal" : "Investment"}</span></td>` +
-`<td style="text-align:left">${esc(e.src)}</td><td style="text-align:left">${esc(e.desc)}</td>` +
-`<td style="text-align:left">${esc(e.via)}</td><td><b>${fmt(e.amt)}</b></td></tr>`;
-}
-if (!rows.length) h = `<tr><td colspan="7" style="text-align:center;color:#9ca3af">Nothing in this date range</td></tr>`;
-else h += `<tr class="total-row"><td>TOTAL (${rows.length})</td><td></td><td></td><td></td><td></td><td></td><td>${fmt(t.Ganesh + t.Sagar)}</td></tr>`;
-$("pwBody").innerHTML = h;
-$("gWd").textContent = fmt(t.Ganesh);
-$("sWd").textContent = fmt(t.Sagar);
-const diff = t.Ganesh - t.Sagar;
-$("wdDiff").textContent = diff === 0 ? "Equal" : fmt(Math.abs(diff));
-$("wdDiff").className = "value " + (diff === 0 ? "c-green" : "c-amber");
-$("wdHint").textContent = diff === 0 ? "both partners have taken the same" : (diff > 0 ? "Ganesh has taken more" : "Sagar has taken more");
-const span = (from || to) ? " — " + (from || "start") + " to " + (to || "today") : " — all dates";
-msg.textContent = rows.length + " of " + pwRows.length + " entries" + span + (msg.dataset.secs ? " (" + msg.dataset.secs + "s)" : "");
-}
 function busy(btn, fn) {
 return async function () {
 const b = $(btn), old = b.textContent;
@@ -1586,46 +1737,386 @@ $("printMeta").innerHTML = "<b>The Balaji Industries</b><br>" + esc(view) + "<br
 }
 window.addEventListener("beforeprint", stampPrintMeta);
 document.getElementById("btnPrint").addEventListener("click", () => { stampPrintMeta(); window.print(); });
-$("pwLoad").addEventListener("click", busy("pwLoad", loadPartnerWithdrawals));
-["pwFrom", "pwTo"].forEach(id => $(id).addEventListener("change", renderWithdrawals));
-$("pwClear").addEventListener("click", () => { $("pwFrom").value = ""; $("pwTo").value = ""; renderWithdrawals(); });
-$("pwThisMonth").addEventListener("click", () => {
-const b = monthBounds(new Date().toISOString().slice(0, 7));
-$("pwFrom").value = b[0]; $("pwTo").value = b[1]; renderWithdrawals();
-});
-$("pwThisYear").addEventListener("click", () => {
-const y = new Date().getFullYear();
-$("pwFrom").value = y + "-01-01"; $("pwTo").value = y + "-12-31"; renderWithdrawals();
-});
+$("pwLoad").addEventListener("click", busy("pwLoad", async () => { await Promise.all([PARTNERS.load(), refreshLive()]); }));
 $("dLoad").addEventListener("click", busy("dLoad", loadDispatch));
 $("dStock").addEventListener("click", busy("dStock", loadStock));
 $("dDay").value = new Date().toISOString().slice(0, 10);
 $("dMon").value = new Date().toISOString().slice(0, 7);
-const TAB_TITLES = { dash: "Dashboard", pay: "Monthly Payroll", ov: "All-time Overview", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation", drive: "Google Drive copy" };
+// ---------- Work weight: who finished which part, kg per employee per month ----------
+// Kept in Google Drive as "entries-work YYYY-MM" (tags) and "entries-work setup" (employees, rates).
+const WORK_FILE = /^work (setup|\d{4}-\d\d)$/;
+const WORK = {
+m: "", mem: {}, at: {}, timer: 0, saving: null, err: "", imp: null, more: false,
+// ---- storage: every record has a time, and the newest one wins, so two people can tag together ----
+load(n) {
+if (!this.mem[n]) { try { this.mem[n] = JSON.parse(localStorage.getItem("work:" + n) || "{}"); } catch (e) { this.mem[n] = {}; } }
+return this.mem[n];
+},
+keep(n) { try { localStorage.setItem("work:" + n, JSON.stringify(this.mem[n])); } catch (e) { this.err = "this browser is out of space"; } },
+dirty(add, del) {
+let a; try { a = JSON.parse(localStorage.getItem("work-dirty") || "[]"); } catch (e) { a = []; }
+if (add && !a.includes(add)) a.push(add);
+if (del) a = a.filter(x => x !== del);
+if (add || del) localStorage.setItem("work-dirty", JSON.stringify(a));
+return a;
+},
+merge(n, theirs) {
+const mine = this.load(n); let ch = false;
+for (const k in theirs) if (!mine[k] || (theirs[k].t || 0) > (mine[k].t || 0)) { mine[k] = theirs[k]; ch = true; }
+if (ch) this.keep(n);
+return ch;
+},
+async pull(n) {
+const d = await DRIVE.call({ action: "get", name: "entries-work " + n });
+this.at[n] = Date.now();
+if (d.none) return false;
+let v; try { v = JSON.parse(d.v.w); } catch (e) { throw new Error("the saved copy for " + n + " could not be read"); }
+return this.merge(n, v);
+},
+set(n, k, v) {
+v.t = Math.max(Date.now(), ((this.load(n)[k] || {}).t || 0) + 1); v.by = window.WHO || "";
+this.load(n)[k] = v; this.keep(n); this.dirty(n);
+clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 3000); this.msg();
+},
+push() { return this.saving || (this.saving = this.pushNow().finally(() => { this.saving = null; this.msg(); if (!this.err && this.dirty().length) { clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 3000); } })); },
+async pushNow() {
+await DRIVE.ready;
+if (!DRIVE.cfg) return;
+let ch = false;
+try {
+for (const n of this.dirty()) {
+if (await this.pull(n)) ch = true;                      // take in what others tagged before writing
+const txt = JSON.stringify(this.load(n));
+await DRIVE.call({ action: "save", name: "entries-work " + n, data: { w: txt } });
+if (JSON.stringify(this.load(n)) === txt) this.dirty(null, n);
+}
+this.err = "";
+} catch (e) { this.err = e.message; }
+if (ch && curTab === "work" && !$("workView").contains(document.activeElement)) this.draw();
+},
+msg() {
+const w = this.dirty().length;
+$("wkMsg").textContent = this.saving && w ? "Saving to Google Drive…" : this.err ? "Not saved to Google Drive yet: " + this.err + ". Your entries are safe on this computer; press Refresh to try again." : w ? (DRIVE.cfg ? "Saving…" : "Saved on this computer only") : "All entries saved";
+$("wkMsg").style.color = this.err ? "#b91c1c" : "";
+},
+// ---- employees: type and rate are kept by month, so a new rate never changes an old month ----
+emps() { const s = this.load("setup"); return Object.keys(s).filter(n => !s[n].off).sort(); },
+info(n, m) {
+const h = (this.load("setup")[n] || {}).h || {}, ks = Object.keys(h).sort();
+let r = ks.length ? h[ks[0]] : {};
+for (const k of ks) if (k <= m) r = h[k];
+return { ty: r.ty || "", r: r.r || 0 };
+},
+setInfo(n, m, ch) {
+const o = this.load("setup")[n] || { h: {} }, h = Object.assign({}, o.h);
+h[m] = Object.assign(this.info(n, m), ch);
+for (const k in h) if (k < m) h[k] = { ty: h[k].ty || ch.ty || "", r: h[k].r || ch.r || 0 };   // fill blanks only; a rate already set stays
+this.set("setup", n, { h: h });
+},
+// ---- parts: every invoice line of the month, by invoice date ----
+lines(m) {
+const D = DASH.d, I = (D.lines || {}).inv || {}, tags = this.load(m), out = [], seen = {};
+let wait = 0; const waitTag = {}, dead = {};
+for (const r of D.invoices || []) {
+if (r.st === "void") { dead[r.no] = 1; continue; }
+if (r.d.slice(0, 7) !== m) continue;
+const got = I[r.id];
+if (!got) { wait++; waitTag[r.no] = 1; continue; }
+const c = {};
+for (const l of got.l) {
+const pat = String(l[2] || l[0] || "").trim();
+if (!pat) continue;
+const b = r.no + "|" + pat; c[b] = (c[b] || 0) + 1;
+const k = b + "|" + c[b]; seen[k] = 1;
+out.push({ k: k, no: r.no, d: r.d, po: r.po, pn: l[0], nm: l[1], pat: pat, mat: l[3], q: l[4], wt: l[5] });
+}
+}
+for (const k in tags) if (!seen[k] && tags[k].i && Object.keys(tags[k].p).length) {
+const i = tags[k].i;
+out.push({ k: k, no: i.no, d: i.d, po: i.po, pn: i.pn || "", nm: i.nm, pat: i.pat, mat: i.mat, q: i.q, wt: i.wt, gone: dead[i.no] ? "invoice cancelled in Zoho" : !waitTag[i.no] ? "changed in Zoho" : "" });
+}
+out.wait = wait;
+return out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : String(a.no).localeCompare(String(b.no)));
+},
+// kg for each employee on one line; null means the app is waiting for an answer
+share(x, e) {
+const p = e ? e.p : {}, ns = Object.keys(p), sum = ns.reduce((s, n) => s + p[n], 0), o = {};
+if (sum > x.q + 1e-9 && !e.s) return { sum: sum, kg: null };
+for (const n of ns) o[n] = sum <= x.q + 1e-9 || e.s === "full" ? p[n] * x.wt : e.s === "share" ? x.q * x.wt * p[n] / sum : (e.c || {})[n] || 0;
+return { sum: sum, kg: o };
+},
+totals(m, L) {
+const T = {}, tags = this.load(m), r = { T: T, inv: 0, tag: 0, ask: 0, askKg: 0, open: 0, gone: 0 };
+for (const x of L) {
+const e = tags[x.k], s = this.share(x, e);
+r.inv += x.q * x.wt;
+if (x.gone) r.gone++;
+if (s.sum < x.q) r.open++;
+r.tag += Math.min(s.sum, x.q) * x.wt;
+if (!s.kg) { r.ask++; r.askKg += x.q * x.wt; continue; }
+for (const n in s.kg) { const t = T[n] || (T[n] = { n: 0, pc: 0, kg: 0 }); t.n++; t.pc += e.p[n]; t.kg += s.kg[n]; }
+}
+return r;
+},
+months() {
+const s = new Set((DASH.d.invoices || []).map(r => r.d.slice(0, 7)));
+for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i).match(/^work:(\d{4}-\d\d)$/); if (k) s.add(k[1]); }
+return [...s].sort().reverse();
+},
+label(m) { return new Date(m + "-01T00:00:00").toLocaleDateString("en-IN", { month: "long", year: "numeric" }); },
+async open() {
+this.draw(); this.msg();
+await DASH.saved(); if (curTab === "work") this.draw();
+await this.refresh();
+},
+async refresh() {
+await DRIVE.ready;
+if (!DRIVE.cfg) { this.draw(); return; }
+await DASH.refresh();
+if (!this.m) this.draw();
+if (this.dirty().length) await this.push();
+await this.fetch(["setup", this.m]);
+},
+async fetch(ns) {
+try { let ch = false; for (const n of ns) if (n && await this.pull(n)) ch = true; if (!this.dirty().length) this.err = ""; if (ch || curTab === "work") this.draw(); }
+catch (e) { this.err = e.message; }
+this.msg();
+},
+// ---- drawing ----
+draw() {
+const ms = this.months();
+$("wkNone").style.display = ms.length ? "none" : ""; $("wkBox").style.display = ms.length ? "" : "none";
+$("wkNone").textContent = DRIVE.cfg ? "Reading your invoices from Google Drive…" : "This page reads your invoices from Google Drive. Open the ⋯ menu, choose Google Drive copy and connect this computer first.";
+if (!ms.length) return;
+if (!this.m) this.m = ms[0];
+if ($("wkMon").options.length !== ms.length || $("wkMon").value !== this.m) $("wkMon").innerHTML = ms.map(m => `<option value="${m}"${m === this.m ? " selected" : ""}>${this.label(m)}</option>`).join("");
+this.L = this.lines(this.m);
+this.summary(); this.pickers(); this.list(); if ($("wkAll").open) this.compare();
+},
+summary() {
+const m = this.m, r = this.totals(m, this.L), names = [...new Set([...this.emps(), ...Object.keys(r.T)])];
+const g = { wt: [], fix: [], "": [] }; let pay = 0, noRate = 0;
+for (const n of names) { const i = this.info(n, m), t = r.T[n] || { n: 0, pc: 0, kg: 0 }; const x = { n: n, ty: i.ty, r: i.r, a: i.ty === "wt" ? t.kg * i.r : 0, pc: t.pc, kg: t.kg, c: t.n }; g[i.ty].push(x); pay += x.a; if (i.ty === "wt" && !i.r && t.kg) noRate++; }
+const card = (l, v, c, s) => `<div class="card"><div class="label">${l}</div><div class="value ${c}">${v}</div><div class="split">${s}</div></div>`;
+$("wkCards").innerHTML = card("Tagged to employees", fmtKg(r.tag), "c-green", `of ${fmtKg(r.inv)} invoiced · ${r.inv ? Math.round(r.tag / r.inv * 100) : 0}%`)
++ card("Still to tag", fmtKg(Math.max(0, r.inv - r.tag)), "c-red", `${r.open} part line${r.open === 1 ? "" : "s"}`)
++ card("To pay, weight basis", fmt(pay), "c-blue", noRate ? `<b style="color:#b91c1c">${noRate} employee${noRate === 1 ? " needs" : "s need"} a rate</b>` : `${g.wt.length} employee${g.wt.length === 1 ? "" : "s"}`);
+const w = [];
+if (r.ask) w.push(`<button data-f="ask">${r.ask} part line${r.ask === 1 ? "" : "s"} (${fmtKg(r.askKg)}) need your answer</button> More pieces were entered than invoiced. They are not counted until you choose how to split them.`);
+if (this.L.wait) w.push(`${this.L.wait} invoice${this.L.wait === 1 ? " is" : "s are"} still being copied from Zoho, so some parts are not listed yet.`);
+if (r.gone) w.push(`<button data-f="gone">${r.gone} tagged part line${r.gone === 1 ? "" : "s"}</button> ${r.gone === 1 ? "is" : "are"} on an invoice that was cancelled or changed in Zoho. Still counted here; remove the employee if it is entered again on a new invoice.`);
+$("wkWarn").innerHTML = w.map(x => `<div>${x}</div>`).join(""); $("wkWarn").style.display = w.length ? "" : "none";
+const row = x => `<tr><td>${esc(x.n)}</td><td class="l"><select data-ty="${esc(x.n)}" aria-label="Type"><option value=""${x.ty ? "" : " selected"}>Choose type</option><option value="wt"${x.ty === "wt" ? " selected" : ""}>Weight basis</option><option value="fix"${x.ty === "fix" ? " selected" : ""}>Fixed wage</option></select></td><td>${num(x.c)}</td><td>${NF2.format(x.pc)}</td><td><b>${fmtKg(x.kg)}</b></td><td>${x.ty === "wt" ? `<input type="number" min="0" step="0.01" data-rate="${esc(x.n)}" value="${x.r || ""}" placeholder="rate" aria-label="Rate per kg" style="width:78px">` : ""}</td><td>${x.ty === "wt" && x.r ? "<b>" + fmt(x.a) + "</b>" : ""}</td><td>${x.c ? `<button class="view-btn" data-f="${esc("e:" + x.n)}">Parts</button>` : `<button class="view-btn" data-off="${esc(x.n)}">Remove</button>`}</td></tr>`;
+const tot = (l, a, money) => `<tr class="total-row"><td>${l}</td><td></td><td></td><td>${NF2.format(a.reduce((s, x) => s + x.pc, 0))}</td><td>${fmtKg(a.reduce((s, x) => s + x.kg, 0))}</td><td></td><td>${money ? fmt(pay) : ""}</td><td></td></tr>`;
+let h = "";
+for (const [k, l] of [["wt", "Weight basis"], ["fix", "Fixed wage"], ["", "Type not chosen"]]) if (g[k].length) { g[k].sort((a, b) => b.kg - a.kg || a.n.localeCompare(b.n)); h += g[k].map(row).join("") + tot(`${l} total (${g[k].length})`, g[k], k === "wt"); }
+$("wkTitle").textContent = "Employee-wise weight, " + this.label(m);
+$("wkBody").innerHTML = h || '<tr><td colspan="8" style="text-align:center;color:#6b7280">Add your employees below to start tagging parts</td></tr>';
+},
+pickers() {
+const es = this.emps(), q = $("wkQuick").value, f = $("wkFil").value || "all";
+const used = [...new Set([...es, ...Object.values(this.load(this.m)).flatMap(e => Object.keys(e.p || {}))])].sort();
+$("wkQuick").innerHTML = '<option value="">Choose each time</option>' + es.map(n => `<option>${esc(n)}</option>`).join(""); $("wkQuick").value = es.includes(q) ? q : "";
+$("wkFil").innerHTML = '<option value="all">All parts</option><option value="open">Still to tag</option><option value="ask">Needs your answer</option><option value="gone">Cancelled or changed in Zoho</option>' + used.map(n => `<option value="${esc("e:" + n)}">${esc(n)}</option>`).join("");
+$("wkFil").value = f; if (!$("wkFil").value) $("wkFil").value = "all";
+},
+cell(x) {
+const e = this.load(this.m)[x.k], p = e ? e.p : {}, s = this.share(x, e), ns = Object.keys(p), q = $("wkQuick").value, over = s.sum > x.q + 1e-9, line = x.q * x.wt;
+let h = ns.map(n => `<span class="wchip">${esc(n)} <input type="number" min="0" step="any" value="${p[n]}" data-pc="${esc(n)}" aria-label="Pieces by ${esc(n)}"><button data-x="${esc(n)}" aria-label="Remove ${esc(n)}">&times;</button></span>`).join("");
+if (!q || !p[q]) h += `<button class="wadd" data-add="1">+ ${q ? esc(q.split(" ")[0]) : "Add"}</button>`;
+if (over) {
+const one = ns.length === 1, kg = k => fmtKg(k);
+const full = ns.map(n => `${esc(n.split(" ")[0])} ${kg(p[n] * x.wt)}`).join(", "), sh = ns.map(n => `${esc(n.split(" ")[0])} ${kg(line * p[n] / s.sum)}`).join(", ");
+const b = (k, t) => `<button data-s="${k}" class="${e.s === k ? "on" : ""}">${t}</button>`;
+h += `<div class="wask${e.s ? " ok" : ""}"><div>${NF2.format(s.sum)} pieces entered, invoice has ${NF2.format(x.q)}. How should the weight be counted?</div>${b("full", (one ? "All pieces" : "Full weight to each") + ": " + full)}${b("share", (one ? "Only invoice pieces" : "Split") + ": " + sh)}${one ? "" : b("kg", "I will type the kg")}`
++ (e.s === "kg" ? `<div>${ns.map(n => `<label>${esc(n.split(" ")[0])} <input type="number" min="0" step="any" data-kg="${esc(n)}" value="${(e.c || {})[n] || ""}"> kg</label>`).join(" ")} <span class="muted">Part line is ${kg(line)}, you typed ${kg(ns.reduce((a, n) => a + ((e.c || {})[n] || 0), 0))}</span></div>` : "") + "</div>";
+}
+return h;
+},
+txt(x) { const e = this.load(this.m)[x.k], s = this.share(x, e); return e ? Object.keys(e.p).map(n => `${n} ${e.p[n]} pc` + (s.kg ? ` ${NF1.format(s.kg[n])} kg` : " not decided")).join("; ") : ""; },
+shown() {
+const f = $("wkFil").value, q = $("wkQ").value.trim().toLowerCase(), tags = this.load(this.m);
+return this.L.filter(x => {
+const e = tags[x.k], s = this.share(x, e);
+if (f === "open" && s.sum >= x.q || f === "ask" && s.kg || f === "gone" && !x.gone || f.startsWith("e:") && !(e && e.p[f.slice(2)])) return false;
+return !q || [x.no, x.po, x.pn, x.nm, x.pat, x.mat].join(" ").toLowerCase().includes(q);
+});
+},
+list() {
+const l = this.shown(), f = $("wkFil").value, who = f.startsWith("e:") ? f.slice(2) : "";
+let pc = 0, kg = 0, mine = 0;
+$("wkList").innerHTML = l.map(x => {
+pc += x.q; kg += x.q * x.wt; if (who) { const s = this.share(x, this.load(this.m)[x.k]); mine += s.kg ? s.kg[who] : 0; }
+return `<tr data-k="${esc(x.k)}"><td>${esc(x.no)}</td><td class="l">${x.d.slice(8)}/${x.d.slice(5, 7)}</td><td class="l">${esc(x.nm || x.pn)}</td><td class="l">${esc(x.pat)}${x.gone ? ` <b style="color:#b91c1c">${x.gone}</b>` : ""}</td><td class="l">${esc(x.mat)}</td><td>${NF2.format(x.q)}</td><td>${x.wt ? NF2.format(x.wt) : '<b style="color:#b91c1c">no weight</b>'}</td><td><b>${fmtKg(x.q * x.wt)}</b></td><td class="l wdone" data-txt="${esc(this.txt(x))}">${this.cell(x)}</td></tr>`;
+}).join("") + (l.length ? `<tr class="total-row"><td>TOTAL (${l.length} lines)</td><td></td><td></td><td></td><td></td><td>${NF2.format(pc)}</td><td></td><td>${fmtKg(kg)}</td><td class="l">${who ? esc(who) + ": " + fmtKg(mine) : ""}</td></tr>` : '<tr><td colspan="9" style="text-align:center;color:#6b7280">No parts match</td></tr>');
+$("wkLT").textContent = (who ? "Parts by " + who : "Parts and who finished them") + ", " + this.label(this.m);
+},
+// redraw one row only, so the list does not jump while tagging
+row(k) {
+const x = this.L.find(y => y.k === k), tr = [...$("wkList").rows].find(r => r.dataset.k === k);
+if (x && tr) { const td = tr.lastElementChild; td.innerHTML = this.cell(x); td.dataset.txt = this.txt(x); }
+this.summary(); if ($("wkAll").open) this.compare();
+},
+put(k, p, more) {
+const x = this.L.find(y => y.k === k);
+this.set(this.m, k, Object.assign({ p: p, i: { no: x.no, d: x.d, po: x.po, pn: x.pn, nm: x.nm, pat: x.pat, mat: x.mat, q: x.q, wt: x.wt } }, more));
+this.row(k);
+},
+add(k, n) {
+const e = this.load(this.m)[k], p = Object.assign({}, e && e.p), x = this.L.find(y => y.k === k), sum = Object.values(p).reduce((a, b) => a + b, 0);
+if (p[n]) return;
+p[n] = x.q - sum > 0 ? x.q - sum : x.q;
+this.put(k, p);
+},
+addEmp(n, ty, m) {
+n = n.trim().replace(/\s+/g, " "); if (!n) return "";
+const s = this.load("setup"), old = Object.keys(s).find(k => k.toLowerCase() === n.toLowerCase());
+if (old && !s[old].off) return old;
+n = old || n; m = m || this.m;
+const h = Object.assign({}, old && s[old].h);
+if (ty || !Object.keys(h).length) h[m] = { ty: ty, r: old ? this.info(n, m).r : 0 };
+this.set("setup", n, { h: h });
+return n;
+},
+compare() {
+const ms = this.months().filter(m => localStorage.getItem("work:" + m)).sort(), all = {}, tot = {};
+for (const m of ms) { const r = this.totals(m, m === this.m ? this.L : this.lines(m)); for (const n in r.T) { (all[n] = all[n] || {})[m] = r.T[n].kg; tot[m] = (tot[m] || 0) + r.T[n].kg; } }
+const use = ms.filter(m => tot[m]), sum = o => use.reduce((s, m) => s + (o[m] || 0), 0);
+$("wkCmpHead").innerHTML = "<tr><th>Employee</th>" + use.map(m => `<th>${new Date(m + "-01T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "2-digit" })}</th>`).join("") + "<th>Total</th></tr>";
+$("wkCmp").innerHTML = Object.keys(all).sort((a, b) => sum(all[b]) - sum(all[a])).map(n => `<tr><td>${esc(n)}</td>${use.map(m => `<td>${all[n][m] ? fmtKg(all[n][m]) : "–"}</td>`).join("")}<td><b>${fmtKg(sum(all[n]))}</b></td></tr>`).join("")
++ (use.length ? `<tr class="total-row"><td>TOTAL</td>${use.map(m => `<td>${fmtKg(tot[m])}</td>`).join("")}<td>${fmtKg(sum(tot))}</td></tr>` : '<tr><td colspan="2">Nothing tagged yet</td></tr>');
+},
+async compareAll() {
+this.compare();
+if (!DRIVE.cfg) return;
+try {
+const l = (await DRIVE.call({ action: "list" })).devices.map(d => d.name.match(/^work (\d{4}-\d\d)$/)).filter(Boolean).map(x => x[1]);
+await this.fetch(l.filter(m => !this.at[m]));
+} catch (e) { this.err = e.message; this.msg(); }
+},
+// ---- old work from Excel, saved as CSV ----
+parse(t) {
+const out = []; let r = [], c = "", q = false; t = t.replace(/^\ufeff/, "");
+for (let i = 0; i < t.length; i++) { const h = t[i];
+if (q) { if (h === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += h; }
+else if (h === '"') q = true; else if (h === ",") { r.push(c); c = ""; } else if (h === "\n") { r.push(c); out.push(r); r = []; c = ""; } else if (h !== "\r") c += h; }
+if (c || r.length) { r.push(c); out.push(r); }
+return out;
+},
+guess(h) {
+const w = h.trim().toLowerCase().split(/\s+/), c = {}; for (const r of rows) c[r.name] = (c[r.name] || 0) + 1;
+return Object.keys(c).filter(n => { const a = n.toLowerCase().split(/\s+/); return a[0] === w[0] && (!w[1] || (a[1] || "").startsWith(w[1][0])); }).sort((a, b) => c[b] - c[a])[0] || "";
+},
+read(text) {
+const R = this.parse(text), hi = R.findIndex(r => r.some(c => /^invoice number$/i.test(c.trim())));
+if (hi < 0) throw new Error("The file needs a column named Invoice Number.");
+const H = R[hi].map(x => x.trim()), at = re => H.findIndex(h => re.test(h)), C = { no: at(/^invoice number$/i), d: at(/^invoice date$/i), po: at(/^po$/i), nm: at(/^part name$/i), pat: at(/^pattern number$/i), mat: at(/^material$/i), q: at(/^qty$/i), wt: at(/^weight$/i) };
+if (C.pat < 0 || C.q < 0 || C.wt < 0) throw new Error("The file needs the columns Pattern Number, QTY and Weight.");
+const base = Object.values(C), ec = H.map((h, i) => i).filter(i => H[i] && !base.includes(i) && !/weight|column|total|match/i.test(H[i]) && R.slice(hi + 1).some(r => parseFloat(r[i]) > 0));
+const iso = v => { v = (v || "").trim(); let a = v.match(/^(\d{4})-(\d\d)-(\d\d)/); if (a) return a[0].slice(0, 10); a = v.match(/^(\d\d?)[-\/.](\d\d?)[-\/.](\d{4})/); return a ? a[3] + "-" + a[2].padStart(2, "0") + "-" + a[1].padStart(2, "0") : ""; };
+this.imp = { names: ec.map(i => H[i]), rows: R.slice(hi + 1).filter(r => (r[C.no] || "").trim() && (r[C.pat] || "").trim()).map(r => ({ no: r[C.no].trim(), d: iso(r[C.d]), po: (r[C.po] || "").trim(), nm: (r[C.nm] || "").trim(), pat: r[C.pat].trim(), mat: (r[C.mat] || "").trim(), q: parseFloat(r[C.q]) || 0, wt: parseFloat(r[C.wt]) || 0, p: ec.map(i => parseFloat(r[i]) || 0) })) };
+const I = this.imp;
+$("wkMap").innerHTML = `<div class="muted" style="margin:6px 0">${I.rows.filter(r => r.p.some(Boolean)).length} tagged part lines found. Check that each Excel name points to the right employee. Leave a box empty to skip that name.</div><div class="form-row">` + I.names.map((n, i) => `<label>${esc(n)}<input list="empNames" data-mi="${i}" value="${esc(this.guess(n))}" style="width:170px"></label>`).join("") + '</div><button class="primary" id="wkImpGo">Bring in this work</button>';
+},
+async bring() {
+const I = this.imp, map = I.names.map((n, i) => $("wkMap").querySelector(`[data-mi="${i}"]`).value.trim()), inv = {}, cache = {}, used = {}, cnt = {}, months = new Set();
+for (const r of DASH.d.invoices || []) inv[r.no] = r;
+for (const r of I.rows) { r.date = (inv[r.no] || {}).d || r.d; if (r.date && r.p.some((v, i) => v > 0 && map[i])) months.add(r.date.slice(0, 7)); }
+if (DRIVE.cfg) for (const m of ["setup", ...months]) await this.pull(m);         // stop here if Drive cannot be read, so nothing is overwritten
+const first = [...months].sort()[0];
+const real = map.map(n => n && this.addEmp(n, "", first));
+let ok = 0, had = 0, bad = 0, off = 0;
+for (const r of I.rows) {
+const b0 = r.no + "|" + r.pat, seq = cnt[b0] = (cnt[b0] || 0) + 1;
+const p = {}; r.p.forEach((v, i) => { if (v > 0 && real[i]) p[real[i]] = (p[real[i]] || 0) + v; });
+const has = Object.keys(p).length;
+if (!r.date) { if (has) bad++; continue; }
+const m = r.date.slice(0, 7), L = cache[m] || (cache[m] = this.lines(m).filter(x => !x.gone));
+const same = L.filter(x => x.no === r.no && x.pat.toLowerCase() === r.pat.toLowerCase() && !used[x.k]), x = same.find(y => y.q === r.q) || same[0];
+const k = x ? x.k : b0 + "|" + seq; used[k] = 1;
+if (!has) continue;
+if (!x && inv[r.no] && ((DASH.d.lines || {}).inv || {})[inv[r.no].id]) off++;
+const old = this.load(m)[k];
+if (old && Object.keys(old.p).length) { had++; continue; }
+const s = x || r; this.set(m, k, { p: p, i: { no: r.no, d: r.date, po: s.po, pn: s.pn || "", nm: s.nm, pat: s.pat, mat: s.mat, q: s.q, wt: s.wt } }); ok++;
+}
+$("wkMap").innerHTML = `<b>${ok} part lines brought in.</b>` + (had ? ` ${had} were already tagged and were not changed.` : "") + (off ? ` ${off} do not match the parts on the Zoho invoice; see "Cancelled or changed in Zoho" in the parts list.` : "") + (bad ? ` ${bad} had no usable date and were skipped.` : "");
+if (months.size) this.m = [...months].sort().pop();
+this.imp = null; this.draw();
+}
+};
+$("wkMon").addEventListener("change", () => { WORK.m = $("wkMon").value; $("wkFil").value = "all"; WORK.draw(); if (DRIVE.cfg) WORK.fetch([WORK.m]); });
+for (const id of ["wkQuick", "wkFil"]) $(id).addEventListener("change", () => WORK.list());
+$("wkQ").addEventListener("input", later(() => WORK.list()));
+$("wkAll").addEventListener("toggle", () => { if ($("wkAll").open) WORK.compareAll(); });
+$("wkAddGo").addEventListener("click", () => {
+if (!$("wkNew").value.trim()) return alert("Enter the employee name");
+WORK.addEmp($("wkNew").value, $("wkNewTy").value); $("wkNew").value = ""; WORK.draw();
+});
+$("workView").addEventListener("click", e => {
+const b = e.target.closest("button"); if (!b) return;
+if (b.dataset.f) { $("wkFil").value = b.dataset.f; WORK.list(); $("wkLT").scrollIntoView({ block: "center" }); return; }
+if (b.dataset.off) { if (confirm("Remove " + b.dataset.off + " from this page? Earlier months are not changed.")) { WORK.set("setup", b.dataset.off, { off: 1, h: WORK.load("setup")[b.dataset.off].h }); WORK.draw(); } return; }
+const tr = b.closest("tr[data-k]"); if (!tr) return;
+const k = tr.dataset.k, o = WORK.load(WORK.m)[k];
+if (b.dataset.add) {
+const q = $("wkQuick").value; if (q) return WORK.add(k, q);
+const es = WORK.emps().filter(n => !(o && o.p[n]));
+if (!es.length) return alert(WORK.emps().length ? "Every employee is already on this part" : "Add your employees first, in the box above this list");
+b.outerHTML = `<select data-pick="1" aria-label="Employee"><option value="">Who?</option>${es.map(n => `<option>${esc(n)}</option>`).join("")}</select>`;
+tr.querySelector("[data-pick]").focus();
+}
+else if (b.dataset.x) { const p = Object.assign({}, o.p); delete p[b.dataset.x]; WORK.put(k, p); }
+else if (b.dataset.s) WORK.put(k, o.p, { s: b.dataset.s, c: o.c });
+});
+$("workView").addEventListener("change", e => {
+const t = e.target, v = parseFloat(t.value) || 0;
+if (t.dataset.ty) { WORK.setInfo(t.dataset.ty, WORK.m, { ty: t.value }); WORK.summary(); return; }
+if (t.dataset.rate) { WORK.setInfo(t.dataset.rate, WORK.m, { r: Math.max(0, v) }); WORK.summary(); return; }
+const tr = t.closest("tr[data-k]"); if (!tr) return;
+const k = tr.dataset.k, o = WORK.load(WORK.m)[k];
+if (t.dataset.pick) { if (t.value) WORK.add(k, t.value); }
+else if (t.dataset.pc) { const p = Object.assign({}, o.p); if (v > 0) p[t.dataset.pc] = v; else delete p[t.dataset.pc]; WORK.put(k, p); }
+else if (t.dataset.kg) WORK.put(k, o.p, { s: "kg", c: Object.assign({}, o.c, { [t.dataset.kg]: Math.max(0, v) }) });
+});
+$("wkFile").addEventListener("change", async () => { const f = $("wkFile").files[0]; if (!f) return; try { WORK.read(await f.text()); } catch (e) { $("wkMap").textContent = e.message; } $("wkFile").value = ""; });
+$("wkMap").addEventListener("click", async e => { if (e.target.id !== "wkImpGo") return; e.target.disabled = true; try { await WORK.bring(); } catch (x) { e.target.disabled = false; alert("Nothing was brought in: " + x.message); } });
+const TAB_TITLES = { dash: "Dashboard", pay: "Monthly Payroll", ov: "All-time Overview", work: "Work Weight", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation", drive: "Google Drive copy" };
 const TAB_SUBS = {
+work: "Parts and kg finished by each employee, month by month",
 dash: "Your whole Zoho Books, read from Google Drive",
 drive: "A second copy of your data in your own Google Drive",
 pay: "Salary due, actual paid and advance recovery, month by month",
 ov: "Every salary and advance entry ever recorded, per employee",
-part: "Partner ledger, withdrawals and business expenses paid personally",
+part: "What each partner put in, took out, and the 50-50 position",
 disp: "What left the works, and what is ordered but still in the shop",
 auto: "Turn the KSB PO mail into sales order lines, ready to check"
 };
+const LAST = {};
 function showTab(which) {
-const tabs = { dash: ["tabDash", "dashView"], pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"], drive: ["tabDrive", "driveView"] };
+const tabs = { dash: ["tabDash", "dashView"], pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], work: ["tabWork", "workView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"], drive: ["tabDrive", "driveView"] };
 for (const k in tabs) {
 $(tabs[k][0]).classList.toggle("on", k === which);
 $(tabs[k][1]).style.display = k === which ? "" : "none";
 }
+const grp = { disp: "disp", auto: "disp", pay: "pay", ov: "pay", work: "pay" }[which];
+$("navDisp").classList.toggle("on", grp === "disp"); $("navPay").classList.toggle("on", grp === "pay");
+$("segDisp").style.display = grp === "disp" ? "" : "none"; $("segPay").style.display = grp === "pay" ? "" : "none";
+$("subBar").classList.toggle("nosub", !grp); $("menu").open = false;
+if (grp) LAST[grp] = which;
 $("pageTitle").textContent = TAB_TITLES[which] || "";
 $("pageSub").textContent = TAB_SUBS[which] || "";
 curTab = which; drawTab();
 stampPrintMeta();
 }
+$("navDisp").addEventListener("click", () => $(LAST.disp === "auto" ? "tabAuto" : "tabDisp").click());
+$("navPay").addEventListener("click", () => $({ ov: "tabOv", work: "tabWork" }[LAST.pay] || "tabPay").click());
+document.addEventListener("click", e => { if (!e.target.closest("#menu")) $("menu").open = false; });
 $("tabDash").addEventListener("click", () => { showTab("dash"); DASH.open(); });
 $("tabPay").addEventListener("click", () => showTab("pay"));
 $("tabOv").addEventListener("click", () => showTab("ov"));
-$("tabPart").addEventListener("click", () => { showTab("part"); renderLedger(); });
+$("tabWork").addEventListener("click", () => { showTab("work"); WORK.open(); });
+$("tabPart").addEventListener("click", () => { showTab("part"); PARTNERS.open(); });
 $("tabDisp").addEventListener("click", () => showTab("disp"));
 $("tabAuto").addEventListener("click", () => showTab("auto"));
 $("tabDrive").addEventListener("click", () => { showTab("drive"); DRIVE.show(); });
@@ -1841,6 +2332,9 @@ render();
 ["q", "dFrom", "dTo"].forEach(id => $(id).addEventListener("input", later(render)));
 $("clearF").addEventListener("click", () => { $("q").value = $("dFrom").value = $("dTo").value = ""; render(); });
 document.getElementById("btnRefresh").addEventListener("click", () => {
+if (curTab === "dash") $("dbNow").click();
+if (curTab === "part") { $("pwLoad").click(); return; }
+if (curTab === "work") { WORK.refresh(); return; }
 memCache.clear();
 const s = document.getElementById("status");
 s.className = ""; s.textContent = "Refreshing from Zoho Books...";
