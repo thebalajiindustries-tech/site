@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1b2a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Balaji">
 <title>Employee Salary &amp; Advance Manager</title>
 <style>:root{color-scheme:light;}*{box-sizing:border-box;margin:0;padding:0;}body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f7f9;color:#1a1d21;padding:16px;font-size:14px;}h1{font-size:18px;margin-bottom:2px;}.sub{color:#6b7280;font-size:12px;margin-bottom:12px;}.tabs{display:flex;gap:6px;margin-bottom:14px;}.tabs button{border:1px solid #d1d5db;background:#fff;padding:7px 16px;border-radius:8px;font-weight:600;color:#6b7280;}.tabs button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;}.cards{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px 16px;flex:1;min-width:128px;}.card .label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;}.card .value{font-size:17px;font-weight:700;margin-top:2px;}.c-blue{color:#1d4ed8;}.c-amber{color:#b45309;}.c-green{color:#047857;}.c-red{color:#b91c1c;}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}input,select,button{font:inherit;padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;}input:focus,select:focus{outline:2px solid #93c5fd;border-color:#60a5fa;}button{cursor:pointer;}button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-weight:600;}button.primary:disabled{opacity:.5;cursor:default;}#status{font-size:12px;color:#6b7280;margin-bottom:8px;min-height:16px;}#status.err{color:#b91c1c;}#status.ok{color:#047857;}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;border-radius:10px;}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #f1f2f4;white-space:nowrap;}th:first-child,td:first-child{text-align:left;}th{background:#f9fafb;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#6b7280;cursor:pointer;user-select:none;}tr.emp:hover{background:#f0f6ff;cursor:pointer;}tr.total-row td{font-weight:700;background:#f9fafb;}.neg{color:#b91c1c;}.badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;font-weight:600;}.badge.sal{background:#dbeafe;color:#1d4ed8;}.badge.adv{background:#fef3c7;color:#b45309;}fieldset{border:1px solid #e5e7eb;border-radius:10px;background:#fff;padding:12px;margin-bottom:14px;}legend{font-weight:600;padding:0 6px;font-size:13px;}.form-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;}.form-row label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#6b7280;font-weight:600;}.muted{color:#9ca3af;font-size:11px;margin-top:6px;}.view-btn{font-size:11px;padding:3px 10px;border-radius:6px;background:#eef2ff;border-color:#c7d2fe;color:#3730a3;font-weight:600;}.due-in{width:96px;padding:4px 6px;text-align:right;font-size:13px;}.split{font-size:10px;color:#6b7280;font-weight:400;margin-top:1px;}.due-in.set{background:#eff6ff;border-color:#93c5fd;font-weight:600;}.st{cursor:pointer;font-size:10.5px;padding:3px 10px;border-radius:11px;font-weight:700;border:1px solid;letter-spacing:.02em;}.st.on{background:#dcfce7;color:#166534;border-color:#bbf7d0;}.st.off{background:#f1f5f9;color:#64748b;border-color:#e2e8f0;}tr.inact td{opacity:.62;}#overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:50;}#overlay.open{display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;}#panel{background:#fff;border-radius:14px;width:100%;max-width:760px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25);}#panelHead{padding:14px 18px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}#panelHead h2{font-size:16px;flex:1;}#panelStats{display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid #f1f2f4;}.pstat{background:#f9fafb;border:1px solid #eef0f3;border-radius:8px;padding:6px 12px;font-size:12px;}.pstat b{display:block;font-size:14px;}#panelTools{display:flex;gap:8px;padding:10px 18px;flex-wrap:wrap;align-items:center;}#panelBody{overflow:auto;padding:0 18px 18px;}#panelBody td,#panelBody th{font-size:12.5px;padding:6px 8px;}#panelBody td.wrap{white-space:normal;text-align:left;}.seg{display:inline-flex;border:1px solid #d1d5db;border-radius:8px;overflow:hidden;}.seg button{border:0;border-radius:0;padding:5px 12px;font-size:12px;background:#fff;}.seg button.on{background:#1d4ed8;color:#fff;}#closeBtn{background:#f3f4f6;}
 
@@ -147,8 +148,41 @@ body{padding:0}.page td:first-child,.page th:first-child{min-width:104px;max-wid
 .wwarn{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:7px 12px;margin-bottom:8px;font-size:12.5px}.wwarn div+div{margin-top:5px}.wwarn button{padding:2px 8px;font-size:12.5px;margin-right:4px}
 #workView td select{padding:2px 5px;font-size:12.5px}#workView .note{margin-bottom:0}
 @media screen and (max-width:820px){.wchip button,.wadd,.wask button{min-height:34px}.page .wchip input,.page .wask input,#workView td select,#workView td input{font-size:16px;min-height:34px}.page .wchip input{width:56px}.seg button{padding:5px 6px}}
+/* ---- phone, v11 ---- */
+@media screen and (max-width:820px){
+.side{padding:0 6px 0 12px;height:50px;gap:8px}.brand{display:flex}.side .sp{display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#1b2a3a;border-top:1px solid #32465a;display:flex;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(16,24,40,.18)}
+.nav button{flex:1 1 0;flex-direction:column;gap:2px;font-size:11.5px;min-height:50px;padding:5px 2px;min-width:0}.nav .ni{display:block;width:21px;height:21px}
+.page{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+#menu>summary{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:24px}#menu>div{top:46px;width:220px}
+.exp,.pdf{min-height:34px}.view-btn{min-height:34px;padding:4px 14px}summary{min-height:24px}
+}
+@media screen and (max-width:700px){
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.toolbar>*{min-width:0!important;margin:0}.toolbar label{display:block}.toolbar input:not([type=checkbox]),.toolbar select{display:block;width:100%!important;max-width:none!important;min-width:0;margin-top:3px;min-height:42px}
+.toolbar>input,.toolbar>select{margin-top:0}.toolbar>.muted,.toolbar input[type=search],#pq,#q,#wkNew,#ptQ,#ptDates{grid-column:1/-1}.toolbar>.muted:empty{display:none}.toolbar>button{width:100%;min-height:42px;white-space:normal}
+.toolbar label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;min-height:42px;font-size:13px!important}.toolbar input[type=checkbox]{width:20px!important;height:20px;min-height:0;margin:0}
+#dashView>.toolbar{grid-template-columns:1fr}#ptDates{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ptDates[style*="none"]{display:none!important}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.form-row label{display:block;min-width:0}.form-row input,.form-row select{width:100%!important;min-height:42px;font-size:16px;margin-top:3px}.form-row button{min-height:42px}
+.cards{grid-template-columns:1fr 1fr}.card .value{font-size:18px!important}
+.page table.ct,#panelBody table.ct{display:block;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;width:auto}
+.ct thead{display:none}.ct tbody{display:block}
+.ct tr{display:flex;flex-wrap:wrap;gap:5px 12px;background:#fff;border:1px solid #e2e6eb;border-radius:10px;padding:10px 12px;margin-bottom:7px;content-visibility:auto;contain-intrinsic-size:auto 96px}
+:is(.page,#panelBody) .ct td{display:block;border:0;padding:0!important;text-align:left!important;white-space:normal;min-width:0;max-width:100%;font-size:13px;overflow-wrap:anywhere}
+.ct td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:11px;line-height:1.3;font-weight:400;color:#566070}
+:is(.page,#panelBody) .ct td:first-child{order:-2;flex:0 0 calc(55% - 12px);max-width:none;font-weight:600;font-size:14.5px}:is(.page,#panelBody) .ct tr.nm td:first-child{flex-basis:100%}
+:is(.page,#panelBody) .ct td.cm{order:-1;flex:0 0 45%;text-align:right!important;font-weight:700;font-size:14.5px}
+.ct td.ce{display:none!important}:is(.page,#panelBody) .ct td.cw{flex:1 0 100%}:is(.page,#panelBody) .ct td[colspan]{flex:1 0 100%;text-align:center!important}
+:is(.page,#panelBody) .ct tr.total-row td{background:none}.ct tr.total-row{background:#eef2f6;border-color:#d3dae3}
+:is(.page,#panelBody) .ct td input,:is(.page,#panelBody) .ct td select{font-size:16px;min-height:38px}
+#payView .ct td:not(:first-child):not(.cm){flex:1 1 27%}#payView .ct td input{width:100%;max-width:120px}#payView .ct td:last-child,#wkBody td:last-child{align-self:flex-end}
+.page td .split{margin:0}.cmp td,.cmp th{padding:6px 4px!important;font-size:12px!important}.cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:#fff;min-width:84px!important}.cmp td:first-child{white-space:normal}
+#ptCmp td,#ptCmp th{white-space:normal;padding:6px 3px!important;font-size:11.5px!important}#ptCmp td:first-child,#ptCmp th:first-child{min-width:70px!important}
+.wdone{border-top:1px solid #eef1f5!important;padding-top:7px!important}.wadd{padding:4px 16px;font-size:14px}.wchip{font-size:13.5px;padding:3px 4px 3px 10px;margin:2px 6px 4px 0}.wchip button{font-size:20px;min-width:34px}.wdone select{min-height:38px;font-size:16px}.wask button{width:100%;min-height:40px;font-size:13px}
+tr.total-row td.cm+td.cm{flex-basis:45%}.wwarn button{min-height:34px}.rh h1{font-size:14.5px}
+}
 </style>
-<script src="data.js"></script>
+<script src="data.js?v=12"></script>
 </head>
 <body>
 <div id="dashTip"></div>
@@ -166,7 +200,7 @@ body{padding:0}.page td:first-child,.page th:first-child{min-width:104px;max-wid
 <button id="btnRefresh" class="primary" title="Fetch the latest data from Zoho Books">Refresh</button>
 <details id="menu"><summary aria-label="More">&#8943;</summary><div>
 <button id="btnPrint" title="Print or save the current view as PDF">Print or save PDF</button>
-<button id="tabDrive">Google Drive copy</button>
+<button id="btnLogins" style="display:none">New passwords for everyone</button>
 <button id="btnOut" style="display:none" title="Log out on this device">Log out</button>
 <div class="sidefoot">Live from Zoho Books<br><span id="appVer"></span></div>
 </div></details>
@@ -233,14 +267,12 @@ body{padding:0}.page td:first-child,.page th:first-child{min-width:104px;max-wid
 </tr></thead>
 <tbody id="pBody"></tbody>
 </table>
-<div class="muted">
-Salary Due = full salary for the month (you set it). Actual Salary = what was really paid (type it, or leave blank to use the Zoho figure).
+<details class="note" style="margin-top:8px"><summary>How payroll is counted</summary>Salary Due = full salary for the month (you set it). Actual Salary = what was really paid (type it, or leave blank to use the Zoho figure).
 Adv. Deducted auto-fills as Due − Actual; edit it if the deduction differs — the rest shows as "unpaid".
 Period = "Monthly cycle" runs from the "cycle starts on day" you set (e.g. 14 Mar – 13 Apr), not the calendar month. Switch Period to "Custom dates" to set any From / To range instead — figures you type are saved against that exact range.
 Advance Outstanding = advance taken (from Zoho) minus all deductions made in this tool across months.
-Nothing negative is written to Zoho Books — deductions are managed entirely inside this tool and saved on this computer.
-Click an employee's Active / Inactive badge to change it. Status is set by hand and saved on this computer, not in Zoho Books.
-</div>
+Nothing negative is written to Zoho Books — deductions are managed inside this app and shared through Google Drive.
+Click an employee's Active / Inactive badge to change it. Status is set by hand and shared through Google Drive, not in Zoho Books.</details>
 </div>
 <!-- ============ WORK WEIGHT ============ -->
 <div id="workView" style="display:none">
@@ -346,7 +378,7 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 </div>
 <div class="rh"><h1 id="dTitle">Dispatch</h1><div class="sp"></div><button class="exp" data-export="dBody" data-title="Dispatch" data-name="dispatch">Export CSV</button><button class="pdf" data-pdf="dBody" data-title="Dispatch" data-name="dispatch">PDF</button></div>
 <table>
-<thead id="dHead"><tr><th>Invoice</th><th>Inv. date</th><th class="l">PO</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th class="l">Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr></thead>
+<thead id="dHead"><tr><th>Invoice</th><th>Inv. date</th><th class="l">PO</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th class="l" title="Taken from the item list in Zoho Books. The process typed on the invoice can be different.">Process (item)</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr></thead>
 <tbody id="dBody"><tr><td colspan="12" style="text-align:center;color:#9ca3af">Pick a date above and press &ldquo;Load dispatch&rdquo;</td></tr></tbody>
 </table>
 <div class="rh"><h1>Stock in shop &mdash; ordered but not yet dispatched</h1><div class="sp"></div><button class="exp" data-export="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">Export CSV</button><button class="pdf" data-pdf="sBody" data-title="Stock in shop — ordered but not yet dispatched" data-name="stock-in-shop">PDF</button></div>
@@ -386,32 +418,9 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 <tbody id="aBody"><tr><td colspan="13" style="text-align:center;color:#9ca3af">Press &ldquo;Fetch from mail&rdquo;, or paste a mail above</td></tr></tbody>
 </table>
 </div>
-<!-- ============ GOOGLE DRIVE COPY ============ -->
-<div id="driveView" style="display:none">
-<div class="cards">
-<div class="card"><div class="label">Google Drive copy</div><div class="value" id="gdState" style="font-size:16px">&ndash;</div><div class="split" id="gdDev"></div></div>
-<div class="card"><div class="label">Last copied</div><div class="value" id="gdLast" style="font-size:16px">&ndash;</div><div class="split" id="gdWhat"></div></div>
-</div>
-<div id="gdSetup">
-<div class="muted" style="margin-bottom:8px">Enter the web app address and secret key from the Google Apps Script. This is needed once in each browser, and is stored encrypted.</div>
-<div class="toolbar">
-<input id="gdUrl" placeholder="Web app address (ends in /exec)" style="flex:1;min-width:240px" autocomplete="off">
-<input id="gdKey" type="password" placeholder="Secret key" autocomplete="new-password">
-<input id="gdName" placeholder="Name of this device, e.g. Office PC" maxlength="30">
-<button class="primary" id="gdConnect">Connect</button>
-</div></div>
-<div id="gdOn" style="display:none">
-<div class="toolbar">
-<button class="primary" id="gdNow">Copy now</button>
-<select id="gdFrom"></select>
-<button id="gdRestore" title="Adds figures missing on this device. Never changes a figure already here.">Bring in missing figures</button>
-<button id="gdOff">Disconnect this browser</button>
-</div>
-<div class="muted">Zoho data is copied when it changes, and figures typed in Payroll and Partners a few seconds after you save them. Zoho Books stays the main record: nothing in Drive is written back to it.</div>
-</div>
-<div class="muted" id="gdMsg" style="margin-top:8px"></div>
-</div>
+<dialog id="lgBox" style="border:0;border-radius:12px;padding:20px;max-width:440px;width:92%;margin:auto"><h2 style="font-size:17px;margin-bottom:6px">New passwords</h2><div class="muted" style="margin-bottom:10px">1. Write these on paper or save them in a safe place. Do not send them in chat.<br>2. Press Save login file. It saves a file named data.js, which holds locked text only.<br>3. The new passwords start when that file is on the website.</div><table style="width:100%"><tbody id="lgList"></tbody></table><div style="display:flex;gap:8px;margin-top:14px"><button class="primary" id="lgSave">Save login file</button><button id="lgDone" disabled>I have written them down</button></div></dialog>
 <datalist id="empNames"></datalist>
+<div id="saveMsg" class="muted" role="status"></div>
 <div id="status">Loading…</div>
 </div>
 </main>
@@ -481,14 +490,14 @@ const cfgRaw = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(window.ENC.iv)}
 window.CFG = JSON.parse(new TextDecoder().decode(cfgRaw));
 window.WHO = name;
 SAVED.key = key;
-const old = await SAVED.get("live"), linked = await SAVED.get("drive");
-document.getElementById("pwGate").remove();
-document.getElementById("btnOut").style.display = "";
-if (old) applyLive(old.v, old.t);
-if (old && Date.now() - old.t < 5 * 60000) document.getElementById("status").textContent = "Zoho Books read at " + whenTxt(old.t) + " \u2014 " + old.v.rows.length + " entries \u2014 signed in as " + name + ". Press Refresh for the very latest.";
-else refreshLive();
+if (window.ENC.drive) { const c = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:b(window.ENC.drive.iv)}, key, b(window.ENC.drive.ct)))); DRIVE.fixed = { url: c.u, key: c.k }; }
 DRIVE.start();
-if (linked && curTab === "disp") { showTab("dash"); DASH.open(); }
+const old = await SAVED.get("live");
+document.getElementById("pwGate").remove();
+document.getElementById("btnOut").style.display = ""; document.getElementById("btnLogins").style.display = /^Owner/.test(name) ? "" : "none";
+if (old) applyLive(old.v, old.t);
+loadLive(); FIG.sync();
+if (curTab === "disp") { showTab("dash"); DASH.open(); }
 }
 // "Remember me": keeps the unlocked key in this browser, never the password. The
 // key is marked non-extractable. It stops working after 30 days without use, on
@@ -510,7 +519,7 @@ catch (x) { err.textContent = "Please enter your password."; await this.clear();
 }
 };
 // Tells an open page that a newer version of the app has been uploaded.
-const APP_VER = "26 Dec 2026, v10";
+const APP_VER = "26 Dec 2026, v12";
 async function checkVersion() {
 try {
 const m = (await (await fetch(location.pathname, { cache: "no-store" })).text()).match(/const APP_VER = "([^"]+)"/);
@@ -556,12 +565,12 @@ o.openCursor().onsuccess = ev => { const c = ev.target.result; if (c) { if (c.ke
 };
 const whenTxt = t => new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 function applyLive(d, savedAt) {
-window.EMB_ROWS = d.rows; window.EMB_PART = d.part; window.EMB_BAL = d.bal; window.FETCHED = d.fetched;
+window.EMB_ROWS = d.rows; window.EMB_PART = d.part; window.EMB_BAL = d.bal; window.FETCHED = d.fetched; window.LIVE_T = savedAt || Date.now();
 loadAll();
 const st = document.getElementById("status"), n = (d.rows || []).length;
 st.className = "";
 st.textContent = savedAt
-? "SAVED COPY from " + whenTxt(savedAt) + " \u2014 " + n + " entries \u2014 updating from Zoho Books..."
+? "From Google Drive \u2014 " + n + " salary and advance entries, read from Zoho Books " + whenTxt(savedAt) + " \u2014 signed in as " + window.WHO
 : "LIVE from Zoho Books \u2014 " + n + " entries \u2014 fetched " + (d.fetched ? new Date(d.fetched).toLocaleString("en-IN") : "just now") + " \u2014 signed in as " + window.WHO;
 }
 async function fetchLive() {
@@ -571,7 +580,17 @@ const d = await r.json();
 if (d.error) throw new Error(d.error);
 applyLive(d);
 SAVED.set("live", d);
-DRIVE.push("live", d);
+DRIVE.push("live", d, true);
+}
+// Google Drive first. Zoho Books is asked only when an expense or payment there is newer than this copy.
+async function loadLive() {
+await DRIVE.ready;
+const g = DRIVE.cfg && await DRIVE.get("live");
+if (!g) return refreshLive();
+if (!dataReady || g.t > (window.LIVE_T || 0)) { applyLive(g.v, g.t); SAVED.set("live", g.v); }
+await DASH.refresh();
+const st = DASH.st && DASH.st.stamp;
+if (st && Math.max(st.expenses || 0, st.vendorpayments || 0) > g.t) return refreshLive();
 }
 async function refreshLive() {
 const s = document.getElementById("status"), b = document.getElementById("btnRefresh");
@@ -701,7 +720,7 @@ $("empNames").innerHTML = allNames().map(n => `<option value="${esc(n)}">`).join
 function dueKey(m) { return "payroll_due_" + m; }
 function actKey(m) { return "payroll_actual_" + m; }
 function dedKey(m) { return "payroll_ded_" + m; }
-function putLocal(k, v) { localStorage.setItem(k, v); DRIVE.entriesSoon(); }
+function putLocal(k, v) { const was = localStorage.getItem(k); localStorage.setItem(k, v); FIG.changed(k, was, v); }
 // ---------- Dashboard, read from Google Drive ----------
 const D_SETS = {
 invoices: ["Invoices", [["no","Invoice"],["d","Date"],["cust","Customer"],["po","PO"],["st","Status"],["due","Due"],["dd","Dispatched"],["tot","Total",1],["bal","Balance",1]]],
@@ -771,7 +790,7 @@ draw() {
 const D = this.d, box = $("dbBody");
 $("dbAll").style.display = D.invoices ? "" : "none";
 if (!D.invoices) {
-box.innerHTML = '<div class="dbox"><h3>No Zoho data yet</h3><div class="muted">' + (!DRIVE.cfg ? "Connect this browser first on the Google Drive copy screen." : this.st && !this.st.ready ? "The Google script is not connected to Zoho yet. Run connectZoho in Apps Script." : "Waiting for the first copy from Google Drive.") + "</div></div>";
+box.innerHTML = '<div class="dbox"><h3>No Zoho data yet</h3><div class="muted">' + (!DRIVE.cfg ? "The Google Drive setting did not load. Close this page and open it again." : this.st && !this.st.ready ? "The Google script is not connected to Zoho yet. Run connectZoho in Apps Script." : "Waiting for the first copy from Google Drive.") + "</div></div>";
 return;
 }
 const [a, z] = this.range(), today = isoLocal(new Date()), inP = d => d >= a && d <= z, sum = (l, f) => l.reduce((s, x) => s + (f(x) || 0), 0);
@@ -893,7 +912,7 @@ $("dbPer").addEventListener("change", () => DASH.draw());
 $("dbNow").addEventListener("click", () => DASH.refresh(true));
 $("dbBody").addEventListener("click", e => {
 const dy = e.target.closest("[data-day]");
-if (dy) { $("dashTip").style.display = "none"; showTab("disp"); $("dDay").value = dy.dataset.day; $("dLoad").click(); return; }
+if (dy) { $("dashTip").style.display = "none"; $("dDay").value = dy.dataset.day; showTab("disp"); $("dLoad").click(); if (DRIVE.cfg && !DISP_SEEN) loadStock(); DISP_SEEN = true; return; }
 if (e.target.closest("[data-csv]")) {
 const m = DASH.sm; let r = 0;
 return downloadCsv("dispatch-" + m, [["Date", "Invoices", "Counted", "Pieces", "Weight kg", "Month so far kg", "Value"], ...Object.keys(DASH.ship).filter(d => d.slice(0, 7) === m).sort().map(d => { const x = DASH.ship[d]; r += x.kg; return [d, x.n, x.k, x.pc, x.kg.toFixed(1), r.toFixed(1), x.val.toFixed(2)]; })].map(a => a.map(csvCell).join(",")).join("\r\n"), "Dispatch " + m);
@@ -920,10 +939,11 @@ const driveName = p => p.disp ? "dispatch-" + p.from + "-" + p.to : "stock";
 const ENTRY_KEY = /^(payroll_(due|actual|ded)_.+|payroll_cut_day|emp_status|partner_ledger)$/;
 const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return t.length + "-" + h; };
 const DRIVE = {
-cfg: null, ready: null, chain: Promise.resolve(), timer: 0, err: "",
+cfg: null, ready: null, fixed: null, chain: Promise.resolve(), err: "",
+// The address and key come with the login (data.js, locked with the app key), so nobody has to connect anything.
 start() {
-this.ready = (async () => { const c = await SAVED.get("drive"); this.cfg = c && c.v; })();
-this.ready.then(() => { this.pushEntries(); this.show(); });
+this.ready = (async () => { const c = await SAVED.get("drive"), old = c && c.v; this.cfg = this.fixed ? Object.assign({ dev: "App" }, old, { sent: (old && old.sent) || {} }, this.fixed) : old; })();
+return this.ready;
 },
 async call(body, cfg) {
 cfg = cfg || this.cfg;
@@ -931,7 +951,7 @@ const c = new AbortController(), t = setTimeout(() => c.abort(), 90000);
 try {
 const r = await fetch(cfg.url, { method: "POST", signal: c.signal, headers: { "content-type": "text/plain" }, body: JSON.stringify(Object.assign({ key: cfg.key, by: window.WHO }, body)) });
 if (!r.ok) throw new Error("Google returned " + r.status);
-let d; try { d = JSON.parse(await r.text()); } catch (e) { throw new Error("Google did not accept the request. Check the address and that access is set to Anyone."); }
+let d; try { d = JSON.parse(await r.text()); } catch (e) { throw new Error("Google Drive did not answer properly"); }
 if (d.error) throw new Error(d.error);
 return d;
 } finally { clearTimeout(t); }
@@ -940,98 +960,119 @@ async get(name) {
 try { await this.ready; if (!this.cfg) return null; const d = await this.call({ action: "get", name: name }); return d.none ? null : d; } catch (e) { return null; }
 },
 // One upload at a time, and only when the data differs from the last copy.
-push(name, data) {
+push(name, data, always) {
 return this.chain = this.chain.then(async () => {
 await this.ready;
 if (!this.cfg) return;
 const cfg = this.cfg, v = name === "live" ? Object.assign({}, data, { fetched: 0 }) : data, h = hash(JSON.stringify(v));
-if (cfg.sent[name] === h) return;
+if (!always && cfg.sent[name] === h) return;
 await this.call({ action: "save", name: name, data: data });
-if (this.cfg !== cfg) return;
-cfg.sent[name] = h; cfg.last = Date.now(); cfg.what = name; this.err = "";
+cfg.sent[name] = h; this.err = "";
 await SAVED.set("drive", cfg);
-}).catch(e => { this.err = e.message; }).then(() => this.show());
+}).catch(e => { this.err = e.message; });
 },
 entries() {
 const o = {};
 for (const k of Object.keys(localStorage).sort()) if (ENTRY_KEY.test(k)) o[k] = localStorage.getItem(k);
 return o;
+}
+};
+// ---------- Figures typed in the app: shared by everyone through Google Drive ----------
+// Each figure is one record with a time, so two people can type together and the newest one wins.
+const FIG = {
+ready() { return localStorage.getItem("figures-ready") === "1"; },
+split(k, txt) {
+const o = {};
+if (txt === null || txt === undefined) return o;
+if (k === "payroll_cut_day") { o[k] = txt; return o; }
+let v; try { v = JSON.parse(txt); } catch (e) { return o; }
+if (k === "partner_ledger") for (const x of v) { const r = k + "|" + JSON.stringify([x.partner, x.type, x.amount, x.date, x.note || ""]); o[r] = (o[r] || 0) + 1; }
+else for (const n in v) o[k + "|" + n] = v[n];
+return o;
 },
-entriesSoon() { clearTimeout(this.timer); this.timer = setTimeout(() => this.pushEntries(), 4000); },
-pushEntries() {
-if (!this.cfg) return;
-const e = this.entries();
-if (Object.keys(e).length) return this.push("entries-" + this.cfg.dev, e);
+mine() { const o = {}, e = DRIVE.entries(); for (const k in e) Object.assign(o, this.split(k, e[k])); return o; },
+changed(k, was, now) {
+const a = this.split(k, was), b = this.split(k, now);
+for (const r of new Set([...Object.keys(a), ...Object.keys(b)])) if (a[r] !== b[r]) WORK.set("figures", r, { v: b[r] === undefined ? null : b[r] });
 },
-async connect() {
-const msg = $("gdMsg"), cfg = { url: $("gdUrl").value.trim(), key: $("gdKey").value.trim(), sent: {} };
-if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url)) { msg.textContent = "The address should start with https://script.google.com/ and end in /exec."; return; }
-if (!cfg.key) { msg.textContent = "Enter the secret key."; return; }
-const base = $("gdName").value.replace(/[^A-Za-z0-9 _-]/g, "").trim() || "Device";
-msg.textContent = "Connecting to Google Drive…";
-try {
-const used = (await this.call({ action: "list" }, cfg)).devices.map(d => d.name.toLowerCase());
-let n = base, i = 2;
-while (used.includes(n.toLowerCase())) n = base + " " + i++;     // never write over another device's copy
-cfg.dev = n;
-await SAVED.set("drive", cfg);
-this.cfg = cfg; $("gdKey").value = "";
-msg.textContent = "Connected. Making the first copy…";
-this.show();
-await this.copyNow();
-} catch (e) { msg.textContent = "Could not connect: " + e.message; }
+// The first time on a browser: bring its own figures in, and ask if they differ from the shared ones.
+first(theirs) {
+const mine = this.mine(), F = WORK.load("figures"), diff = [];
+localStorage.setItem("figures-before-sharing", JSON.stringify(DRIVE.entries()));
+let add = false;
+for (const r in mine) {
+if (F[r]) continue;
+if (!theirs[r]) { F[r] = { v: mine[r], t: 1, by: window.WHO || "" }; add = true; }
+else if (theirs[r].v !== null && String(theirs[r].v) !== String(mine[r])) diff.push(r);
+}
+if (diff.length && !confirm(diff.length + " figure" + (diff.length === 1 ? "" : "s") + " typed on this device " + (diff.length === 1 ? "is" : "are") + " different from the shared figures in Google Drive.\n\nOK = use the shared figures\nCancel = use the figures from this device for everyone")) for (const r of diff) WORK.set("figures", r, { v: mine[r] });
+WORK.keep("figures"); localStorage.setItem("figures-ready", "1");
+if (add) WORK.dirty("figures");
+WORK.merge("figures", theirs); this.apply();
+return true;
 },
-async copyNow() {
-this.cfg.sent = {};
-this.pushEntries();
-const l = await SAVED.get("live");
-if (l) this.push("live", l.v);
-const st = cacheGet(JSON.stringify({ pend: 1 }));
-if (st) this.push("stock", st);
-await this.chain;
-$("gdMsg").textContent = this.err ? "Copy failed: " + this.err : "Copied to Google Drive.";
-this.devices();
-},
-async devices() {
-try {
-const d = (await this.call({ action: "list" })).devices.filter(x => !WORK_FILE.test(x.name));
-$("gdFrom").innerHTML = d.length ? d.map(x => '<option value="' + esc(x.name) + '">' + esc(x.name) + " — " + whenTxt(x.t) + "</option>").join("") : "<option value=''>No device copies yet</option>";
-} catch (e) {}
-},
-// Fill gaps only: a figure already on this device always wins.
-async restore() {
-const dev = $("gdFrom").value, msg = $("gdMsg");
-if (!dev) return;
-msg.textContent = "Reading the copy from " + dev + "…";
-try {
-const g = await this.call({ action: "get", name: "entries-" + dev });
-if (g.none) throw new Error("no copy found");
-let n = 0;
-for (const k in g.v) {
+apply() {
+const F = WORK.load("figures"), st = {}, led = [];
+for (const r in F) {
+const i = r.indexOf("|"), k = i < 0 ? r : r.slice(0, i), n = r.slice(i + 1), v = F[r].v;
 if (!ENTRY_KEY.test(k)) continue;
-const here = localStorage.getItem(k);
-if (k === "payroll_cut_day" || k === "partner_ledger") {
-if (here === null || here === "[]") { putLocal(k, g.v[k]); n++; }
-continue;
+if (i < 0) { if (v !== null) localStorage.setItem(k, v); continue; }
+if (k === "partner_ledger") { const [partner, type, amount, date, note] = JSON.parse(n); for (let c = 0; c < (v || 0); c++) led.push({ partner: partner, type: type, amount: amount, date: date, note: note }); continue; }
+const o = st[k] || (st[k] = getStore(k));
+if (v === null) delete o[n]; else o[n] = v;
 }
-const a = getStore(k), b = JSON.parse(g.v[k]);
-let c = 0;
-for (const x in b) if (a[x] === undefined) { a[x] = b[x]; c++; }
-if (c) { putLocal(k, JSON.stringify(a)); n += c; }
-}
+for (const k in st) localStorage.setItem(k, JSON.stringify(st[k]));
+if (led.length || localStorage.getItem("partner_ledger")) localStorage.setItem("partner_ledger", JSON.stringify(led.sort((a, b) => a.date < b.date ? -1 : 1)));
 $("cutDay").value = getCutDay(); recomputeMonths(); dirty.pay = true;
-msg.textContent = n ? n + " missing item" + (n === 1 ? "" : "s") + " brought in from " + dev + "." : "Nothing was missing on this device.";
-} catch (e) { msg.textContent = "Could not read the copy: " + e.message; }
+if (curTab === "pay" && !$("payView").contains(document.activeElement)) drawTab();
+if (curTab === "part" && !$("partView").contains(document.activeElement)) PARTNERS.draw();
 },
-show() {
-const c = this.cfg;
-$("gdSetup").style.display = c ? "none" : ""; $("gdOn").style.display = c ? "" : "none";
-$("gdState").textContent = !c ? "Not connected" : this.err ? "Last copy failed" : "Connected";
-$("gdState").className = "value " + (!c ? "" : this.err ? "c-red" : "c-green");
-$("gdDev").textContent = c ? (this.err || "this device: " + c.dev) : "";
-$("gdLast").textContent = c && c.last ? whenTxt(c.last) : "–";
-$("gdWhat").textContent = c && c.last ? c.what : "";
-if (c && curTab === "drive" && !$("gdFrom").options.length) this.devices();
+async sync() {
+await DRIVE.ready;
+if (!DRIVE.cfg) return;
+try { await WORK.pull("figures"); WORK.err = ""; } catch (e) { WORK.err = e.message; }
+if (WORK.dirty().length) await WORK.push();
+WORK.msg();
+},
+soon() { if (Date.now() - (WORK.at.figures || 0) > 45000) this.sync(); }
+};
+setInterval(() => { if (!document.hidden && DRIVE.cfg && (curTab === "pay" || curTab === "part")) FIG.soon(); }, 60000);
+// ---------- Dispatch and stock worked out from the Zoho copy in Google Drive ----------
+const LOCAL = {
+day: r => r.dd || (r.d < "2026-11-27" ? r.d : ""),
+process() {
+const m = {};
+for (const x of DASH.d.items || []) m[x.name + "|" + (x.pat || "")] = x.pr || "";
+return l => String(l[8] || m[l[0] + "|" + l[2]] || "").trim();      // the item's process, unless the line carries its own
+},
+row: (l, pr, o) => Object.assign({ pn: l[0], nm: l[1], pat: l[2], mat: l[3], pr: pr(l), q: l[4], wt: l[5], amt: l[6] }, o),
+// null = the parts of some invoice are not in Drive yet, so Zoho has to be asked
+get(p) { const D = DASH.d; return !D.invoices || !D.lines ? null : p.disp ? this.dispatch(p.from, p.to) : p.pend ? this.stock() : null; },
+dispatch(from, to, part) {
+const L = DASH.d.lines.inv, pr = this.process(), out = [];
+for (const r of DASH.d.invoices) {
+if (r.st === "void" || r.st === "draft") continue;
+const t = this.day(r); if (!t || t < from || t > to) continue;
+if (!L[r.id]) { if (!part) return null; out.wait = (out.wait || 0) + 1; continue; }
+for (const l of L[r.id].l) out.push(this.row(l, pr, { inv: r.no, date: t, idate: r.d, est: !r.dd, po: r.po, st: r.st }));
+}
+return out;
+},
+stock() {
+const L = DASH.d.lines, pr = this.process(), out = [], when = {};
+if (!DASH.d.salesorders) return null;
+for (const r of DASH.d.salesorders) {
+when[r.po || r.no] = r.d;
+if (/^(void|invoiced|closed|cancelled)$/.test(r.st)) continue;
+if (!L.so[r.id]) return null;
+for (const l of L.so[r.id].l) if (l[4] - l[7] > 0) out.push(this.row(l, pr, { po: r.po || r.no, date: r.d, st: r.st, qi: l[7], rem: l[4] - l[7], hq: 0 }));
+}
+for (const r of DASH.d.invoices) {              // invoiced, but no dispatch date yet: still in the shop
+if (r.st === "void" || r.st === "draft" || this.day(r)) continue;
+if (!L.inv[r.id]) return null;
+for (const l of L.inv[r.id].l) out.push(this.row(l, pr, { po: r.po, date: when[r.po] || r.d, st: "invoiced", qi: 0, rem: l[4], hq: l[4] }));
+}
+return out;
 }
 };
 function getStore(key) { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; } }
@@ -1370,15 +1411,21 @@ if (!this.pw) { const g = await SAVED.get("pw"); if (g && !this.pw) { this.pw = 
 await DASH.saved(); this.draw(); DASH.refresh();
 if (Date.now() - Math.max(this.at, this.tried) > 30 * 60000) this.load();
 },
-async load() {
+async load(now) {
 if (this.busy) return;
 this.busy = true; this.tried = Date.now(); this.err = ""; this.msg();
+if (!now) {
+const g = await DRIVE.get("entries-work pw");
+if (g && g.t > this.at) { try { this.pw = JSON.parse(g.v.w); this.at = g.t; SAVED.set("pw", this.pw); this.draw(); } catch (e) {} }
+if (this.pw && Date.now() - this.at < 6 * 3600e3) { this.busy = false; this.msg(); return; }
+}
 try {
 const r = await fetch(apiUrl({ pw: 1 }), { headers: { "x-app-key": window.CFG.key } });
 if (!r.ok && r.status !== 500) throw new Error("Data service returned " + r.status);
 const d = await r.json();
 if (d.error) throw new Error(d.error);
 this.pw = d.rows || []; this.at = Date.now(); SAVED.set("pw", this.pw);
+DRIVE.push("entries-work pw", { w: JSON.stringify(this.pw) }, true);
 } catch (e) { this.err = e.message; }
 this.busy = false; this.draw();
 },
@@ -1419,7 +1466,7 @@ card("To make both equal", gap < 1 ? "✓ Equal" : fmt(gap), gap < 1 ? "c-green"
 const kinds = ["exp", "bill", "dep"], tin = p => S(e => e.in && e.k !== "typed", p), out = p => S(e => e.k === "wd", p), noBills = !DASH.d.vendorpayments;
 const row = (t, f, c) => { const x = f("Ganesh"), y = f("Sagar"); return `<tr class="${c || ""}"><td>${t}</td><td>${sg(x)}</td><td>${sg(y)}</td><td>${Math.abs(x - y) < .5 ? "Same" : (x > y ? "Ganesh " : "Sagar ") + fmt(Math.abs(x - y))}</td></tr>`; };
 let h = '<div class="dscroll"><table class="cmp"><thead><tr><th></th><th>Ganesh</th><th>Sagar</th><th>Higher by</th></tr></thead><tbody>';
-for (const k of kinds) if (k !== "dep" || l.some(e => e.k === "dep")) h += k === "bill" && noBills ? '<tr><td>Vendor bills paid</td><td colspan="3" style="text-align:left" class="muted">Connect this device on the Google Drive copy screen to see these</td></tr>' : row({ exp: "Business expenses paid", bill: "Vendor bills paid", dep: "Money deposited" }[k], p => S(e => e.k === k, p));
+for (const k of kinds) if (k !== "dep" || l.some(e => e.k === "dep")) h += k === "bill" && noBills ? '<tr><td>Vendor bills paid</td><td colspan="3" style="text-align:left" class="muted">Waiting for Google Drive</td></tr>' : row({ exp: "Business expenses paid", bill: "Vendor bills paid", dep: "Money deposited" }[k], p => S(e => e.k === k, p));
 h += row("Total put in", tin, "sum");
 h += this.pw ? row("Total taken out", out, "sum") + row("Put in less taken out", p => tin(p) - out(p), "sum") : '<tr class="sum"><td>Total taken out</td><td colspan="3" style="text-align:left" class="muted">Not read from Zoho yet</td></tr>';
 const rest = p => zb[p] - (tin(p) - out(p));
@@ -1634,7 +1681,15 @@ return rows;
 // Show the last saved copy at once (if any), then replace it with live figures.
 async function loadRows(params, msg, label, draw) {
 const ck = JSON.stringify(params);
-delete msg.dataset.saved;
+delete msg.dataset.saved; delete msg.dataset.secs;
+await DRIVE.ready;
+if (DRIVE.cfg) {
+await DASH.saved();
+const quick = LOCAL.get(params); if (quick) draw(quick);
+else msg.textContent = "Reading " + label + " from Google Drive…";
+await DASH.refresh();
+const now = LOCAL.get(params); if (now) { draw(now); return true; }
+}
 const old = cacheGet(ck) ? null : await SAVED.get("r:" + ck);
 if (old) { draw(old.v); msg.dataset.saved = "Showing SAVED copy from " + whenTxt(old.t) + ". "; }
 try { draw(await fetchAll(params, msg, label)); return true; }
@@ -1642,6 +1697,11 @@ catch (e) {
 if (!old) {
 const g = await DRIVE.get(driveName(params));
 if (g) { draw(g.v); msg.dataset.saved = "Showing GOOGLE DRIVE copy from " + whenTxt(g.t) + ". "; }
+}
+if (DRIVE.cfg && params.disp && DASH.d.lines) {              // Zoho did not answer: show the parts that are in Drive and say what is missing
+const p = LOCAL.dispatch(params.from, params.to, true); draw(p);
+msg.textContent = p.length + " part lines from Google Drive. " + (p.wait || 0) + " more invoice" + (p.wait === 1 ? " of this date is" : "s of this date are") + " not copied yet, and Zoho Books did not answer (" + e.message + ").";
+return false;
 }
 msg.textContent = (msg.dataset.saved || "") + "Could not load live " + label + ": " + e.message; return false;
 }
@@ -1670,7 +1730,7 @@ $("dKg").textContent = fmtKg(tkg); $("dPc").textContent = num(tpc) + " pieces ·
 let h = "";
 if (mode === "day") {
 $("dTitle").textContent = "Dispatched on " + from;
-$("dHead").innerHTML = `<tr><th>Invoice</th><th>Inv. date</th><th class="l">PO</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th class="l">Process</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr>`;
+$("dHead").innerHTML = `<tr><th>Invoice</th><th>Inv. date</th><th class="l">PO</th><th class="l">Part</th><th class="l">Name</th><th class="l">Pattern</th><th class="l">Material</th><th class="l" title="Taken from the item list in Zoho Books. The process typed on the invoice can be different.">Process (item)</th><th>Qty</th><th>Wt/pc</th><th>Total kg</th><th>Value</th></tr>`;
 const sorted = dispRows.slice().sort((a, b) => String(a.inv).localeCompare(String(b.inv)));
 for (const r of sorted) {
 const idc = (r.idate && r.idate !== r.date) ? `<td style="color:#b45309">${esc(r.idate)}</td>` : `<td class="muted">${esc(r.idate || r.date)}</td>`;
@@ -1737,14 +1797,13 @@ $("printMeta").innerHTML = "<b>The Balaji Industries</b><br>" + esc(view) + "<br
 }
 window.addEventListener("beforeprint", stampPrintMeta);
 document.getElementById("btnPrint").addEventListener("click", () => { stampPrintMeta(); window.print(); });
-$("pwLoad").addEventListener("click", busy("pwLoad", async () => { await Promise.all([PARTNERS.load(), refreshLive()]); }));
+$("pwLoad").addEventListener("click", busy("pwLoad", async () => { await Promise.all([PARTNERS.load(true), refreshLive()]); }));
 $("dLoad").addEventListener("click", busy("dLoad", loadDispatch));
 $("dStock").addEventListener("click", busy("dStock", loadStock));
 $("dDay").value = new Date().toISOString().slice(0, 10);
 $("dMon").value = new Date().toISOString().slice(0, 7);
 // ---------- Work weight: who finished which part, kg per employee per month ----------
 // Kept in Google Drive as "entries-work YYYY-MM" (tags) and "entries-work setup" (employees, rates).
-const WORK_FILE = /^work (setup|\d{4}-\d\d)$/;
 const WORK = {
 m: "", mem: {}, at: {}, timer: 0, saving: null, err: "", imp: null, more: false,
 // ---- storage: every record has a time, and the newest one wins, so two people can tag together ----
@@ -1769,8 +1828,9 @@ return ch;
 async pull(n) {
 const d = await DRIVE.call({ action: "get", name: "entries-work " + n });
 this.at[n] = Date.now();
-if (d.none) return false;
+if (d.none) return n === "figures" && !FIG.ready() ? FIG.first({}) : false;
 let v; try { v = JSON.parse(d.v.w); } catch (e) { throw new Error("the saved copy for " + n + " could not be read"); }
+if (n === "figures") { if (!FIG.ready()) return FIG.first(v); if (this.merge(n, v)) FIG.apply(); return false; }
 return this.merge(n, v);
 },
 set(n, k, v) {
@@ -1787,7 +1847,7 @@ try {
 for (const n of this.dirty()) {
 if (await this.pull(n)) ch = true;                      // take in what others tagged before writing
 const txt = JSON.stringify(this.load(n));
-await DRIVE.call({ action: "save", name: "entries-work " + n, data: { w: txt } });
+await DRIVE.call({ action: "save", name: "entries-work " + n, data: Object.assign({ w: txt }, n === "figures" ? DRIVE.entries() : {}) });
 if (JSON.stringify(this.load(n)) === txt) this.dirty(null, n);
 }
 this.err = "";
@@ -1796,8 +1856,9 @@ if (ch && curTab === "work" && !$("workView").contains(document.activeElement)) 
 },
 msg() {
 const w = this.dirty().length;
-$("wkMsg").textContent = this.saving && w ? "Saving to Google Drive…" : this.err ? "Not saved to Google Drive yet: " + this.err + ". Your entries are safe on this computer; press Refresh to try again." : w ? (DRIVE.cfg ? "Saving…" : "Saved on this computer only") : "All entries saved";
+$("wkMsg").textContent = this.saving && w ? "Saving to Google Drive…" : this.err ? "Not saved to Google Drive yet: " + this.err + ". Your entries are safe on this device; press Refresh to try again." : w ? (DRIVE.cfg ? "Saving…" : "Saved on this device only") : "All entries saved";
 $("wkMsg").style.color = this.err ? "#b91c1c" : "";
+$("saveMsg").textContent = w || this.err ? $("wkMsg").textContent : ""; $("saveMsg").style.color = $("wkMsg").style.color;
 },
 // ---- employees: type and rate are kept by month, so a new rate never changes an old month ----
 emps() { const s = this.load("setup"); return Object.keys(s).filter(n => !s[n].off).sort(); },
@@ -1886,7 +1947,7 @@ this.msg();
 draw() {
 const ms = this.months();
 $("wkNone").style.display = ms.length ? "none" : ""; $("wkBox").style.display = ms.length ? "" : "none";
-$("wkNone").textContent = DRIVE.cfg ? "Reading your invoices from Google Drive…" : "This page reads your invoices from Google Drive. Open the ⋯ menu, choose Google Drive copy and connect this computer first.";
+$("wkNone").textContent = DRIVE.cfg ? "Reading your invoices from Google Drive…" : "The Google Drive setting did not load. Close this page and open it again.";
 if (!ms.length) return;
 if (!this.m) this.m = ms[0];
 if ($("wkMon").options.length !== ms.length || $("wkMon").value !== this.m) $("wkMon").innerHTML = ms.map(m => `<option value="${m}"${m === this.m ? " selected" : ""}>${this.label(m)}</option>`).join("");
@@ -2081,11 +2142,10 @@ else if (t.dataset.kg) WORK.put(k, o.p, { s: "kg", c: Object.assign({}, o.c, { [
 });
 $("wkFile").addEventListener("change", async () => { const f = $("wkFile").files[0]; if (!f) return; try { WORK.read(await f.text()); } catch (e) { $("wkMap").textContent = e.message; } $("wkFile").value = ""; });
 $("wkMap").addEventListener("click", async e => { if (e.target.id !== "wkImpGo") return; e.target.disabled = true; try { await WORK.bring(); } catch (x) { e.target.disabled = false; alert("Nothing was brought in: " + x.message); } });
-const TAB_TITLES = { dash: "Dashboard", pay: "Monthly Payroll", ov: "All-time Overview", work: "Work Weight", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation", drive: "Google Drive copy" };
+const TAB_TITLES = { dash: "Dashboard", pay: "Monthly Payroll", ov: "All-time Overview", work: "Work Weight", part: "Partners", disp: "Dispatch & Stock", auto: "PO Automation" };
 const TAB_SUBS = {
 work: "Parts and kg finished by each employee, month by month",
 dash: "Your whole Zoho Books, read from Google Drive",
-drive: "A second copy of your data in your own Google Drive",
 pay: "Salary due, actual paid and advance recovery, month by month",
 ov: "Every salary and advance entry ever recorded, per employee",
 part: "What each partner put in, took out, and the 50-50 position",
@@ -2094,7 +2154,7 @@ auto: "Turn the KSB PO mail into sales order lines, ready to check"
 };
 const LAST = {};
 function showTab(which) {
-const tabs = { dash: ["tabDash", "dashView"], pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], work: ["tabWork", "workView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"], drive: ["tabDrive", "driveView"] };
+const tabs = { dash: ["tabDash", "dashView"], pay: ["tabPay", "payView"], ov: ["tabOv", "ovView"], work: ["tabWork", "workView"], part: ["tabPart", "partView"], disp: ["tabDisp", "dispView"], auto: ["tabAuto", "autoView"] };
 for (const k in tabs) {
 $(tabs[k][0]).classList.toggle("on", k === which);
 $(tabs[k][1]).style.display = k === which ? "" : "none";
@@ -2117,9 +2177,9 @@ $("tabPay").addEventListener("click", () => showTab("pay"));
 $("tabOv").addEventListener("click", () => showTab("ov"));
 $("tabWork").addEventListener("click", () => { showTab("work"); WORK.open(); });
 $("tabPart").addEventListener("click", () => { showTab("part"); PARTNERS.open(); });
-$("tabDisp").addEventListener("click", () => showTab("disp"));
+$("tabDisp").addEventListener("click", () => { showTab("disp"); if (DRIVE.cfg && !DISP_SEEN) { DISP_SEEN = true; loadDispatch(); loadStock(); } });
+let DISP_SEEN = false;
 $("tabAuto").addEventListener("click", () => showTab("auto"));
-$("tabDrive").addEventListener("click", () => { showTab("drive"); DRIVE.show(); });
 // ---------- PO mail -> sales order lines ----------
 const QCP_FIELDS = 12;
 function splitDesc(desc) {
@@ -2220,7 +2280,7 @@ const msg = $("aMsg");
 msg.textContent = "Fetching mail…";
 try {
 await DRIVE.ready;
-if (!DRIVE.cfg) throw new Error("connect this browser on the Google Drive copy screen first");
+if (!DRIVE.cfg) throw new Error("the Google Drive setting did not load; close this page and open it again");
 const r = await DRIVE.call({ action: "get", name: "z-po" });
 if (r.none) throw new Error("no mail file in Google Drive yet");
 mailFile = r.v;
@@ -2316,13 +2376,6 @@ $("aIn").value = ["Material","06.11.2026 EXAMPLE ONLY","PO Qty","WT/PC","Total W
 "1000003","1000003-VOL-UG1000003-WCB-UPG","2","35","70","12.11.2026","1100","1200000003","4500000002","Domestic","0000ZN00","Example"].join("\n");
 renderAuto(parseQcp($("aIn").value));
 });
-$("gdConnect").addEventListener("click", busy("gdConnect", () => DRIVE.connect()));
-$("gdNow").addEventListener("click", busy("gdNow", () => DRIVE.copyNow()));
-$("gdRestore").addEventListener("click", busy("gdRestore", () => DRIVE.restore()));
-$("gdOff").addEventListener("click", async () => {
-if (!confirm("Stop copying from this browser? Copies already in Google Drive stay there.")) return;
-DRIVE.cfg = null; await SAVED.run("readwrite", o => o.delete("drive")); DRIVE.show(); $("gdMsg").textContent = "Disconnected.";
-});
 showTab("disp");
 document.querySelectorAll("#ovView thead th[data-k]").forEach(th => th.addEventListener("click", () => {
 const k = th.dataset.k;
@@ -2332,13 +2385,77 @@ render();
 ["q", "dFrom", "dTo"].forEach(id => $(id).addEventListener("input", later(render)));
 $("clearF").addEventListener("click", () => { $("q").value = $("dFrom").value = $("dTo").value = ""; render(); });
 document.getElementById("btnRefresh").addEventListener("click", () => {
-if (curTab === "dash") $("dbNow").click();
+FIG.sync();
+if (curTab === "dash") { DASH.refresh(true).then(() => loadLive()); return; }
+if (curTab === "disp" && DRIVE.cfg) { $("dMsg").textContent = "Fetching the latest from Zoho Books…"; memCache.clear(); DASH.refresh(true).then(() => Promise.all([loadDispatch(), loadStock()])); return; }
 if (curTab === "part") { $("pwLoad").click(); return; }
 if (curTab === "work") { WORK.refresh(); return; }
 memCache.clear();
 const s = document.getElementById("status");
 s.className = ""; s.textContent = "Refreshing from Zoho Books...";
 refreshLive();
-});</script>
+});
+// ---------- Phone view: each table row becomes a card, so nothing is hidden to the right ----------
+const CARD_MAIN = { dBody: "Total kg", sBody: "Pending kg", pBody: "Advance Outstanding", tbody: "Total", wkBody: "Weight", wkList: "Total kg", ptBody: "Put in|Taken out", aBody: "Total kg", dbRows: "" };
+const PHONE = window.matchMedia("(max-width:700px)");
+function cardRows() {
+if (!PHONE.matches) return;
+for (const tb of document.querySelectorAll(".page tbody, #panelBody tbody")) {
+const t = tb.closest("table");
+if (t.classList.contains("cmp") || (!(tb.id in CARD_MAIN) && t.closest(".dbox"))) continue;
+t.classList.add("ct");
+let ths = null;
+for (const tr of tb.rows) {
+if (tr.dataset.c) continue;
+tr.dataset.c = 1;
+if (tr.querySelector("td[colspan]")) continue;
+ths = ths || [...t.querySelectorAll("thead th")].map(h => h.textContent.replace(/\(editable\)|[\u25b2\u25bc]/g, "").trim());
+const main = tb.id in CARD_MAIN ? CARD_MAIN[tb.id] : "Amount"; let has = false, prev = tr.previousElementSibling;
+[...tr.cells].forEach((td, i) => {
+const l = ths[i] || "", ctl = td.querySelector("input,select,button");
+if (i && !ctl && !td.textContent.trim()) { td.classList.add("ce"); return; }
+if (tb.id === "aBody" && i === 1 && /^["\u2033\u201d\u3003]$/.test(td.textContent.trim()) && prev) td.innerHTML = prev.cells[1].innerHTML;   // no ditto marks on cards
+if (i && main && main.split("|").includes(l)) { td.classList.add("cm"); has = true; if (tb.id === "pBody") td.dataset.l = "To recover"; if (tb.id === "ptBody") td.dataset.l = l; return; }
+if (i) td.dataset.l = l;
+if (td.classList.contains("wdone") || l === "Details" || l === "Note") td.classList.add("cw");
+});
+if (!has) tr.classList.add("nm");
+}
+}
+}
+for (const q of [".page", "#panelBody"]) new MutationObserver(cardRows).observe(document.querySelector(q), { childList: true, subtree: true });
+PHONE.addEventListener("change", cardRows); cardRows();
+
+// ---------- Owner: new passwords for everyone, with the Google Drive connection locked inside ----------
+// Everything is made in this browser. The file it saves (data.js) holds locked text only.
+const LOGINS = {
+rnd(n) { return crypto.getRandomValues(new Uint8Array(n)); },
+b64: x => btoa(String.fromCharCode(...x)),
+word() { const A = "abcdefghjkmnpqrstuvwxyz23456789"; let o = ""; while (o.length < 12) for (const v of this.rnd(24)) if (v < A.length * 8 && o.length < 12) o += A[v % A.length]; return o.match(/.{4}/g).join("-"); },
+async lock(key, bytes) { const iv = this.rnd(12); return [this.b64(iv), this.b64(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, bytes)))]; },
+async make() {
+const t = new TextEncoder(), raw = this.rnd(32), K = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt"]), list = [], users = [];
+for (const u of window.ENC.users) {
+const pw = this.word(), s = this.rnd(16), km = await crypto.subtle.importKey("raw", t.encode(pw), "PBKDF2", false, ["deriveKey"]);
+const kek = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: s, iterations: 200000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+const [i, k] = await this.lock(kek, raw);
+users.push({ u: u.u, s: this.b64(s), i: i, k: k }); list.push([u.u, pw]);
+}
+const [iv, ct] = await this.lock(K, t.encode(JSON.stringify(window.CFG))), [di, dc] = await this.lock(K, t.encode(JSON.stringify({ u: DRIVE.cfg.url, k: DRIVE.cfg.key })));
+return { list: list, file: "window.ENC=" + JSON.stringify({ iv: iv, ct: ct, users: users, drive: { iv: di, ct: dc } }) + ";\n" };
+},
+async open() {
+if (!DRIVE.cfg) return alert("Google Drive is not connected in this browser. Open the app in the browser where the Dashboard shows your data, and try again there.");
+if (!confirm("Make new passwords for all " + window.ENC.users.length + " people?\n\nThe old passwords keep working until the new file is put on the website.")) return;
+const r = await this.make(), d = $("lgBox");
+$("lgList").innerHTML = r.list.map(x => `<tr><td>${esc(x[0])}</td><td style="font-family:ui-monospace,Consolas,monospace;font-size:16px;user-select:all">${esc(x[1])}</td></tr>`).join("");
+$("lgSave").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r.file], { type: "text/javascript" })); a.download = "data.js"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400); $("lgDone").disabled = false; };
+$("lgDone").disabled = true; d.showModal();
+}
+};
+$("btnLogins").addEventListener("click", () => { $("menu").open = false; LOGINS.open().catch(e => alert("Could not make the passwords: " + e.message)); });
+$("lgDone").addEventListener("click", () => { if (confirm("Have you written down all the passwords? They cannot be shown again.")) { $("lgBox").close(); $("lgList").innerHTML = ""; } });
+$("lgBox").addEventListener("cancel", e => e.preventDefault());
+</script>
 </body>
 </html>
