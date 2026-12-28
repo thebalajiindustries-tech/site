@@ -148,6 +148,8 @@ body{padding:0}.page td:first-child,.page th:first-child{min-width:104px;max-wid
 .wwarn{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:7px 12px;margin-bottom:8px;font-size:12.5px}.wwarn div+div{margin-top:5px}.wwarn button{padding:2px 8px;font-size:12.5px;margin-right:4px}
 #workView td select{padding:2px 5px;font-size:12.5px}#workView .note{margin-bottom:0}
 @media screen and (max-width:820px){.wchip button,.wadd,.wask button{min-height:34px}.page .wchip input,.page .wask input,#workView td select,#workView td input{font-size:16px;min-height:34px}.page .wchip input{width:56px}.seg button{padding:5px 6px}}
+.wtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.dbox .wtiles button{display:block;text-align:left;padding:7px 10px;border:1px solid #d6dbe2;border-radius:8px;background:#fff;min-width:0}.wtiles span{display:block;font-size:11.5px;color:#566070;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wtiles b{display:block;font-size:16px;line-height:1.35;color:#b91c1c;white-space:nowrap}.dbox .wtiles button.on{background:#eef2ff;border-color:#1d4ed8;box-shadow:inset 0 0 0 1px #1d4ed8}
+@media screen and (max-width:420px){.wtiles{gap:5px}.dbox .wtiles button{padding:7px}.wtiles b{font-size:14px}}
 /* ---- phone, v11 ---- */
 @media screen and (max-width:820px){
 .side{padding:0 6px 0 12px;height:50px;gap:8px}.brand{display:flex}.side .sp{display:block}
@@ -304,8 +306,8 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 </div>
 <div class="cards" id="ptTop"></div>
 <div class="dgrid">
+<div class="dbox" id="ptWd"><h3>Total withdrawals</h3><div class="muted" id="ptChartSub"></div><div class="wtiles" id="ptTiles"></div><div id="ptChart"></div></div>
 <div class="dbox"><h3>Put in and taken out</h3><div class="muted" id="ptCmpSub"></div><div id="ptCmp"></div></div>
-<div class="dbox"><h3>Withdrawals by month</h3><div class="muted" id="ptChartSub"></div><div id="ptChart"></div></div>
 </div>
 <details class="dbox"><summary>Add an entry that is not in Zoho Books</summary>
 <div class="muted" style="margin:8px 0">Saved in this app only. Delete it here once you have booked it in Zoho, so it is not counted twice.</div>
@@ -327,6 +329,8 @@ Click an employee's Active / Inactive badge to change it. Status is set by hand 
 <select id="ptWho" aria-label="Partner"><option value="">Both partners</option><option>Ganesh</option><option>Sagar</option></select>
 <select id="ptKind" aria-label="Kind"><option value="">All kinds</option><option value="wd">Withdrawals</option><option value="exp">Business expenses paid</option><option value="bill">Vendor bills paid</option><option value="dep">Money deposited</option><option value="typed">Typed in this app</option></select>
 <input id="ptQ" placeholder="Search note, vendor or amount" style="min-width:200px">
+<button id="ptMon" style="display:none"></button>
+<button id="ptClear" style="display:none">Clear filters</button>
 <span class="muted" id="ptCnt"></span>
 </div>
 <table>
@@ -519,7 +523,7 @@ catch (x) { err.textContent = "Please enter your password."; await this.clear();
 }
 };
 // Tells an open page that a newer version of the app has been uploaded.
-const APP_VER = "26 Dec 2026, v13";
+const APP_VER = "27 Dec 2026, v14";
 async function checkVersion() {
 try {
 const m = (await (await fetch(location.pathname, { cache: "no-store" })).text()).match(/const APP_VER = "([^"]+)"/);
@@ -1474,18 +1478,28 @@ if (whole && this.pw && !noBills && dataReady) { if (PEOPLE.some(p => Math.abs(r
 if (l.some(e => e.k === "typed")) h += row("Typed in this app, not in Zoho", p => S(e => e.k === "typed" && e.in, p) - S(e => e.k === "typed" && !e.in, p));
 $("ptCmp").innerHTML = h + "</tbody></table></div>";
 $("ptCmpSub").textContent = whole ? "All dates, from Zoho Books" : $("ptPer").value === "c" ? "For the dates chosen" : $("ptPer").selectedOptions[0].textContent;
-// withdrawals by month
-const w = l.filter(e => e.k === "wd"), by = p => { const o = {}; for (const e of w) if (e.p === p) o[e.d.slice(0, 7)] = (o[e.d.slice(0, 7)] || 0) + e.amt; return o; }, G = by("Ganesh"), Y = by("Sagar"), ms = [];
-const first = w.length ? w[w.length - 1].d.slice(0, 7) : "", last = w.length ? w[0].d.slice(0, 7) : "";
-if (first) for (let [y, m] = first.split("-").map(Number); ms.length < 120;) { const k = y + "-" + String(m).padStart(2, "0"); ms.push(k); if (k >= last) break; if (++m > 12) { m = 1; y++; } }
-const mm = ms.slice(-14);
-$("ptChartSub").textContent = w.length ? num(w.length) + " withdrawals" + (ms.length > 14 ? ", last 14 months shown" : "") : "";
-$("ptChart").innerHTML = this.pw ? DASH.cols(mm, [["Ganesh", "#257de0", mm.map(k => G[k] || 0)], ["Sagar", "#f47230", mm.map(k => Y[k] || 0)]], short) : '<div class="muted">Not read from Zoho yet</div>';
-this.rows = l; this.list(); this.msg();
+this.rows = l; this.wd(); this.list(); this.msg();
+},
+isWd: e => e.k === "wd" || (e.k === "typed" && !e.in),
+// Total withdrawals: the tiles follow the period and the month; the graph follows the partner
+wd() {
+const all = this.rows.filter(this.isWd), who = $("ptWho").value, on = $("ptKind").value === "wd", long = k => new Date(k + "-01T00:00:00").toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+if (this.wm && !all.some(e => e.d.slice(0, 7) === this.wm)) this.wm = "";
+const now = this.wm ? all.filter(e => e.d.slice(0, 7) === this.wm) : all, sum = l => l.reduce((a, e) => a + e.amt, 0), typed = sum(now.filter(e => e.k === "typed"));
+const per = this.wm ? long(this.wm) : $("ptPer").value === "all" ? "All dates" : $("ptPer").value === "c" ? "Dates chosen" : $("ptPer").selectedOptions[0].textContent;
+$("ptChartSub").textContent = !this.pw ? "Withdrawals are not read from Zoho Books yet" : per + (typed ? ", with " + fmt(typed) + " typed in this app" : "") + ". Press a partner or a month to filter.";
+$("ptTiles").innerHTML = !this.pw && !all.length ? "" : [["", "Both partners"], ["Ganesh", "Ganesh"], ["Sagar", "Sagar"]].map(([v, t]) => { const x = v ? now.filter(e => e.p === v) : now; return `<button data-w="${v}" class="${who === v && (v || on) ? "on" : ""}" aria-pressed="${who === v && (!!v || on)}"><span>${t}</span><b>${fmt(sum(x))}</b><span>${num(x.length)} withdrawal${x.length === 1 ? "" : "s"}</span></button>`; }).join("");
+const ms = [], ds = all.map(e => e.d.slice(0, 7)).sort(), by = p => { const o = {}; for (const e of all) if (e.p === p) o[e.d.slice(0, 7)] = (o[e.d.slice(0, 7)] || 0) + e.amt; return o; };
+if (ds.length) for (let [y, m] = ds[0].split("-").map(Number); ms.length < 120;) { const k = y + "-" + String(m).padStart(2, "0"); ms.push(k); if (k >= ds[ds.length - 1]) break; if (++m > 12) { m = 1; y++; } }
+const mm = ms.slice(-14), ser = [["Ganesh", "#257de0"], ["Sagar", "#f47230"]].filter(x => !who || x[0] === who).map(x => { const o = by(x[0]); return [x[0], x[1], mm.map(k => o[k] || 0)]; });
+$("ptChart").innerHTML = this.pw || all.length ? DASH.cols(mm, ser, short, { click: true, w: Math.max(300, Math.min(640, $("ptChart").clientWidth || 520)) }) + (ms.length > 14 ? '<div class="muted">Last 14 months shown</div>' : "") : "";
+$("ptChart").querySelectorAll("[data-ship]").forEach(g => { g.style.opacity = this.wm && g.dataset.ship !== this.wm ? .3 : 1; });
+const mb = $("ptMon"); mb.style.display = this.wm ? "" : "none"; mb.textContent = this.wm ? long(this.wm) + " \u00d7" : ""; mb.setAttribute("aria-label", "Remove month filter");
+$("ptClear").style.display = who || $("ptKind").value || $("ptQ").value || this.wm ? "" : "none";
 },
 shown() {
 const who = $("ptWho").value, k = $("ptKind").value, q = $("ptQ").value.trim().toLowerCase().replace(/,/g, "");
-return (this.rows || []).filter(e => (!who || e.p === who) && (!k || e.k === k) && (!q || (e.t + " " + e.d + " " + e.p + " " + KINDS[e.k] + " " + e.amt).toLowerCase().replace(/,/g, "").includes(q)));
+return (this.rows || []).filter(e => (!who || e.p === who) && (!k || (k === "wd" ? this.isWd(e) : e.k === k)) && (!this.wm || e.d.slice(0, 7) === this.wm) && (!q || (e.t + " " + e.d + " " + e.p + " " + KINDS[e.k] + " " + e.amt).toLowerCase().replace(/,/g, "").includes(q)));
 },
 list(more) {
 const l = this.shown(), n = more ? l.length : 100, tin = l.reduce((s, e) => s + (e.in ? e.amt : 0), 0), out = l.reduce((s, e) => s + (e.in ? 0 : e.amt), 0);
@@ -1516,10 +1530,24 @@ led.splice(b.dataset.i, 1); saveLedger(led); PARTNERS.draw();
 });
 $("ptMore").addEventListener("click", () => PARTNERS.list(true));
 $("ptPdf").addEventListener("click", () => { if (!PARTNERS.shown().length) return alert("Nothing to print"); PARTNERS.list(true); printReport("ptBody", "Partner entries"); });
-$("ptPer").addEventListener("change", () => PARTNERS.draw());
+$("ptPer").addEventListener("change", () => { PARTNERS.wm = ""; PARTNERS.draw(); });
 for (const id of ["pwFrom", "pwTo"]) $(id).addEventListener("change", () => PARTNERS.draw());
-for (const id of ["ptWho", "ptKind"]) $(id).addEventListener("change", () => PARTNERS.list());
-$("ptQ").addEventListener("input", later(() => PARTNERS.list()));
+const ptFilter = () => { PARTNERS.wd(); PARTNERS.list(); };
+for (const id of ["ptWho", "ptKind"]) $(id).addEventListener("change", ptFilter);
+$("ptQ").addEventListener("input", later(ptFilter));
+$("ptTiles").addEventListener("click", e => {
+const b = e.target.closest("[data-w]"); if (!b) return;
+const off = b.classList.contains("on");
+$("ptWho").value = off ? "" : b.dataset.w; $("ptKind").value = off ? "" : "wd"; ptFilter();
+});
+$("ptChart").addEventListener("click", e => {
+const g = e.target.closest("[data-ship]"); if (!g) return;
+PARTNERS.wm = PARTNERS.wm === g.dataset.ship ? "" : g.dataset.ship; $("dashTip").style.display = "none";
+if (PARTNERS.wm) $("ptKind").value = "wd";
+ptFilter();
+});
+$("ptMon").addEventListener("click", () => { PARTNERS.wm = ""; ptFilter(); });
+$("ptClear").addEventListener("click", () => { PARTNERS.wm = ""; for (const id of ["ptWho", "ptKind", "ptQ"]) $(id).value = ""; ptFilter(); });
 $("ptCsv").addEventListener("click", () => {
 const l = PARTNERS.shown(); if (!l.length) return alert("Nothing to export");
 downloadCsv("partner-entries", [["Date", "Partner", "Kind", "Details", "Put in", "Taken out"], ...l.map(e => [e.d, e.p, KINDS[e.k], e.t, e.in ? e.amt : "", e.in ? "" : e.amt])].map(r => r.map(csvCell).join(",")).join("\r\n"), "Partner entries");
