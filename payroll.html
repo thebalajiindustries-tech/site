@@ -523,7 +523,7 @@ catch (x) { err.textContent = "Please enter your password."; await this.clear();
 }
 };
 // Tells an open page that a newer version of the app has been uploaded.
-const APP_VER = "27 Dec 2026, v14";
+const APP_VER = "28 Dec 2026, v15";
 async function checkVersion() {
 try {
 const m = (await (await fetch(location.pathname, { cache: "no-store" })).text()).match(/const APP_VER = "([^"]+)"/);
@@ -736,7 +736,9 @@ vendorpayments: ["Payments made", [["no","Payment"],["d","Date"],["ven","Vendor"
 creditnotes: ["Credit notes", [["no","Credit note"],["d","Date"],["cust","Customer"],["st","Status"],["tot","Total",1],["bal","Balance",1]]],
 contacts: ["Customers and vendors", [["name","Name"],["type","Type"],["st","Status"],["rec","To receive",1],["pay","To pay",1]]],
 items: ["Items", [["name","Part"],["part","Name"],["pat","Pattern"],["mat","Material"],["pr","Process"],["wt","Wt/pc",1],["rate","Rate",1]]],
-bank: ["Bank and cash", [["name","Account"],["type","Type"],["bal","Balance in Zoho",1]]]
+bank: ["Bank and cash", [["name","Account"],["type","Type"],["bal","Balance in Zoho",1]]],
+draws: ["Partner withdrawals", [["d","Date"],["p","Partner"],["via","Paid from"],["desc","Note"],["amt","Amount",1]]],
+puts: ["Partner deposits", [["d","Date"],["p","Partner"],["via","Paid into"],["desc","Note"],["amt","Amount",1]]]
 };
 const isoLocal = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const short = n => { const a = Math.abs(n); return "₹" + (a >= 1e7 ? (n / 1e7).toFixed(2) + " Cr" : a >= 1e5 ? (n / 1e5).toFixed(2) + " L" : NF0.format(n)); };
@@ -1412,10 +1414,18 @@ pw: null, at: 0, tried: 0, busy: false, err: "",
 async open() {
 this.draw();
 if (!this.pw) { const g = await SAVED.get("pw"); if (g && !this.pw) { this.pw = g.v; this.at = g.t; this.draw(); } }
-await DASH.saved(); this.draw(); DASH.refresh();
-if (Date.now() - Math.max(this.at, this.tried) > 30 * 60000) this.load();
+await DASH.saved(); this.draw(); await DASH.refresh(); this.draw();
+if (!DASH.d.draws && Date.now() - Math.max(this.at, this.tried) > 30 * 60000) this.load();
+},
+// The whole list, copied from Zoho Books to Google Drive by the script. The older feed (pw) stops after some months.
+full() {
+const D = DASH.d; if (!D.draws) return false;
+const row = kind => r => ({ p: r.p, date: r.d, kind, desc: r.desc, via: r.via, amt: r.amt });
+this.pw = [...D.draws.map(row("withdrawal")), ...(D.puts || []).map(row("investment"))]; this.at = DASH.t.draws || this.at; this.err = "";
+return true;
 },
 async load(now) {
+if (DASH.d.draws) { if (now) await DASH.refresh(true); this.draw(); return; }
 if (this.busy) return;
 this.busy = true; this.tried = Date.now(); this.err = ""; this.msg();
 if (!now) {
@@ -1446,6 +1456,7 @@ const put = (p, d, amt) => { const k = p + d + Math.round(amt * 100); seen[k] = 
 for (const z of window.EMB_PART || []) { l.push({ d: z.date, p: z.p, k: "exp", t: [z.head, z.desc].filter(Boolean).join(" · "), amt: z.amt, in: true }); put(z.p, z.date, z.amt); }
 for (const v of DASH.d.vendorpayments || []) if (PEOPLE.includes(v.via)) { l.push({ d: v.d, p: v.via, k: "bill", t: [v.ven, v.mode].filter(Boolean).join(" · "), amt: v.amt, in: true }); put(v.via, v.d, v.amt); }
 for (const e of this.pw || []) {
+if (!PEOPLE.includes(e.p)) continue;
 const wd = e.kind === "withdrawal", k = e.p + e.date + Math.round((e.amt || 0) * 100);
 if (!wd && seen[k]) { seen[k]--; continue; }       // the same payment is already listed above
 l.push({ d: e.date, p: e.p, k: wd ? "wd" : "dep", t: [e.src, e.desc, e.via].filter(Boolean).join(" · "), amt: e.amt || 0, in: !wd });
@@ -1455,6 +1466,7 @@ return l.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
 },
 draw() {
 if (curTab !== "part") return;
+this.full();
 const [a, z] = this.range(), every = this.all(), l = every.filter(e => e.d >= a && e.d <= z), whole = $("ptPer").value === "all";
 $("ptDates").style.display = $("ptPer").value === "c" ? "" : "none";
 const S = (f, p) => l.reduce((s, e) => s + (e.p === p && f(e) ? e.amt : 0), 0), typed = p => every.reduce((s, e) => s + (e.p === p && e.k === "typed" ? (e.in ? e.amt : -e.amt) : 0), 0);
